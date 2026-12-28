@@ -56,6 +56,22 @@ export function organizationSchema() {
   };
 }
 
+export function blogSchema(input: { name: string; description: string; url: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: input.name,
+    description: input.description,
+    url: canonicalUrl(input.url),
+    inLanguage: 'en-US',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'DotaCheats',
+      url: `${SITE_ORIGIN}/`,
+    },
+  };
+}
+
 export function collectionPageSchema(input: { name: string; description: string; url: string }) {
   return {
     '@context': 'https://schema.org',
@@ -169,6 +185,42 @@ export function productSchema(input: {
         name: 'DotaCheats',
       },
     },
+  };
+}
+
+export function productSchemaWithOffers(input: {
+  name: string;
+  description: string;
+  url: string;
+  offers: { price: string; priceCurrency: string; description: string }[];
+  image?: string;
+  sku?: string;
+}) {
+  const sku = input.sku ?? input.url.replace(/\//g, '-');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: input.name,
+    description: input.description,
+    sku,
+    url: canonicalUrl(input.url),
+    brand: {
+      '@type': 'Brand',
+      name: 'DotaCheats',
+    },
+    ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
+    offers: input.offers.map((offer) => ({
+      '@type': 'Offer',
+      price: offer.price,
+      priceCurrency: offer.priceCurrency,
+      description: offer.description,
+      url: canonicalUrl(input.url),
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: 'DotaCheats',
+      },
+    })),
   };
 }
 

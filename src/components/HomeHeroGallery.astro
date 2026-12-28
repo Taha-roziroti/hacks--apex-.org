@@ -1,0 +1,20 @@
+---
+import ImageSlider from './ImageSlider.astro';
+import { homeHeroSlides } from '../data/cs2ProductImages';
+---
+
+<section
+  id="hero-gallery"
+  class="relative overflow-hidden border-b border-border bg-muted/10 py-10 md:py-14"
+  aria-label="CS2 product gallery"
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--primary)_0%,transparent_55%)] opacity-15"
+    aria-hidden="true"
+  />
+  <div class="relative mx-auto max-w-6xl px-5">
+    <div class="mx-auto max-w-4xl">
+      <ImageSlider images={homeHeroSlides} id="home-hero-gallery" variant="hero" />
+    </div>
+  </div>
+</section>

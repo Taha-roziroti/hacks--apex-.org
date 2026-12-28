@@ -601,5 +601,5 @@ export const productHub = {
   title: t.products.title,
   subtitle: t.products.subtitle,
   description: 'Elite dota cheats, HWID spoofer, UGC recovery, and cosmetic utilities for Dota 2 on PC.',
-  buyUrl: checkoutPath('dota2'),
+  buyUrl: checkoutPath('cs2Faceit'),
 };

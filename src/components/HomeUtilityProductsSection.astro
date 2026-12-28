@@ -1,0 +1,57 @@
+---
+import '../styles/product-cheat-page.css';
+import SectionHeader from './SectionHeader.astro';
+import CatalogCard from './CatalogCard.astro';
+import Icon from './icons/Icon.astro';
+import { homeUtilityProducts, homeUtilityProductsSection } from '../data/homeUtilityProducts';
+---
+
+<section id="products" class="border-y border-border bg-background py-16 md:py-24" aria-labelledby="products-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader
+      eyebrow={homeUtilityProductsSection.eyebrow}
+      title={homeUtilityProductsSection.title}
+      desc={homeUtilityProductsSection.subtitle}
+      titleId="products-title"
+      centered
+      wide
+    />
+
+    <p class="section-header__subtitle mx-auto mt-4 max-w-3xl text-center text-sm text-muted-foreground">
+      Main plan:
+      <a href="/cs2-faceit-cheats/" class="font-medium text-primary hover:underline">CS2 FACEIT Cheats</a>
+      — aimbot, visuals and misc controls on the dedicated product page.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        homeUtilityProducts.map((product) => (
+          <CatalogCard
+            label={product.label}
+            title={product.title}
+            href={product.href}
+            buyUrl={product.buyUrl}
+            features={product.features}
+            more={product.more}
+            icon={product.icon}
+            badge={product.badge}
+            variant={product.variant}
+            buyLabel={product.buyLabel}
+            viewLabel={product.viewLabel}
+            maxFeatures={5}
+          />
+        ))
+      }
+    </div>
+
+    <p class="mt-10 text-center">
+      <a
+        href={homeUtilityProductsSection.shopAllHref}
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
+      >
+        {homeUtilityProductsSection.shopAllLabel}
+        <Icon name="arrowRight" size={16} />
+      </a>
+    </p>
+  </div>
+</section>

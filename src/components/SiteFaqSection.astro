@@ -8,6 +8,12 @@ import {
   faqFilterTopicsForItems,
 } from '../data/faq';
 
+interface FaqSectionCopy {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
 interface Props {
   items: SiteFaqItem[];
   id?: string;
@@ -16,6 +22,9 @@ interface Props {
   /** Full /faq/ experience — all topics chip bar */
   variant?: 'full' | 'contextual';
   filterTopics?: FaqTopic[];
+  copy?: FaqSectionCopy;
+  topicLabels?: Partial<Record<FaqTopic, string>>;
+  centered?: boolean;
 }
 
 const {
@@ -25,9 +34,13 @@ const {
   class: className,
   variant = 'contextual',
   filterTopics: filterTopicsProp,
+  copy: copyOverride,
+  topicLabels,
+  centered = false,
 } = Astro.props;
 
-const copy = variant === 'full' ? SITE_FAQ_SECTION_COPY : CONTEXTUAL_FAQ_SECTION_COPY;
+const copy =
+  copyOverride ?? (variant === 'full' ? SITE_FAQ_SECTION_COPY : CONTEXTUAL_FAQ_SECTION_COPY);
 const filterTopics =
   filterTopicsProp ?? (variant === 'full' ? SITE_FAQ_FILTER_TOPICS : faqFilterTopicsForItems(items));
 const showFilters = filterTopics.length > 1;
@@ -42,5 +55,7 @@ const showFilters = filterTopics.length > 1;
   titleId={titleId}
   showFilters={showFilters}
   filterTopics={filterTopics}
+  topicLabels={topicLabels}
+  centered={centered}
   class={className}
 />

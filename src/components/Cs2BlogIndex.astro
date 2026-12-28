@@ -1,0 +1,40 @@
+---
+import '../styles/blog-pages.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+import BlogCard from './BlogCard.astro';
+import SectionHeader from './SectionHeader.astro';
+import type { BlogPost } from '../i18n/types';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  hubTitle: string;
+  hubDescription: string;
+  posts: BlogPost[];
+}
+
+const { breadcrumbs, hubTitle, hubDescription, posts } = Astro.props;
+---
+
+<section class="border-b border-border bg-background py-8 md:py-12" aria-labelledby="blog-index-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <SectionHeader
+      eyebrow="CS Hacks — Blog"
+      title={hubTitle}
+      desc={hubDescription}
+      titleId="blog-index-title"
+      centered
+      wide
+    />
+
+    <div id="blog-grid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        posts.map((post, index) => (
+          <BlogCard post={post} index={index} eager={index < 3} showDate />
+        ))
+      }
+    </div>
+  </div>
+</section>

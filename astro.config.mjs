@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://dotacheats.com',
   trailingSlash: 'always',
   redirects: {
-    '/cheats/': '/products/dota-2-cheats/',
+    '/cheats/': '/products/',
     '/cheats/lite/': '/products/dota-2-cheats/',
     '/cheats/pro/': '/products/dota-2-cheats/',
     '/cheats/elite/': '/products/dota-2-cheats/elite/',

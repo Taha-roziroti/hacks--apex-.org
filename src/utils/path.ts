@@ -1,4 +1,7 @@
-import { PRODUCT_BASE } from '../config/site';
+import { CS2_PRODUCT_HUB, PRODUCT_BASE } from '../config/site';
+
+/** Legacy Dota cheat tier and utility pages (unchanged routes). */
+export const DOTA_PRODUCT_BASE = PRODUCT_BASE;
 
 /** Normalize internal paths to match trailingSlash: 'always' and canonical URLs. */
 export function withTrailingSlash(path: string): string {
@@ -12,14 +15,14 @@ export function withTrailingSlash(path: string): string {
 
 /** Former /cheats/* URLs → current routes (301 targets match astro.config + scripts/redirects.mjs). */
 export const LEGACY_PATH_MAP: Record<string, string> = {
-  '/cheats': PRODUCT_BASE,
-  '/cheats/': PRODUCT_BASE,
-  '/cheats/lite': PRODUCT_BASE,
-  '/cheats/lite/': PRODUCT_BASE,
-  '/cheats/pro': PRODUCT_BASE,
-  '/cheats/pro/': PRODUCT_BASE,
-  '/cheats/elite': `${PRODUCT_BASE}elite/`,
-  '/cheats/elite/': `${PRODUCT_BASE}elite/`,
+  '/cheats': CS2_PRODUCT_HUB,
+  '/cheats/': CS2_PRODUCT_HUB,
+  '/cheats/lite': CS2_PRODUCT_HUB,
+  '/cheats/lite/': CS2_PRODUCT_HUB,
+  '/cheats/pro': CS2_PRODUCT_HUB,
+  '/cheats/pro/': CS2_PRODUCT_HUB,
+  '/cheats/elite': `${DOTA_PRODUCT_BASE}elite/`,
+  '/cheats/elite/': `${DOTA_PRODUCT_BASE}elite/`,
   '/cheats/compare': '/blog/dota-2-lite-vs-pro/',
   '/cheats/compare/': '/blog/dota-2-lite-vs-pro/',
   '/contact': '/support/',
@@ -45,9 +48,9 @@ export const ROUTES = {
   home: '/',
   blog: '/blog/',
   forum: '/forum/',
-  products: PRODUCT_BASE,
-  productsElite: `${PRODUCT_BASE}elite/`,
-  productsUtilities: `${PRODUCT_BASE}utilities/`,
+  products: CS2_PRODUCT_HUB,
+  productsElite: `${DOTA_PRODUCT_BASE}elite/`,
+  productsUtilities: `${DOTA_PRODUCT_BASE}utilities/`,
   faq: '/faq/',
   terms: '/terms/',
   about: '/about/',
@@ -65,5 +68,5 @@ export function cheatPath(slug: string): string {
 }
 
 export function productPath(slug: string): string {
-  return `${PRODUCT_BASE}${slug}/`;
+  return `${DOTA_PRODUCT_BASE}${slug}/`;
 }

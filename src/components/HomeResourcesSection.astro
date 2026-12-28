@@ -1,0 +1,45 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import Icon from './icons/Icon.astro';
+import { homeResourceCards, homeResourcesSection } from '../data/homeFeatures';
+---
+
+<section id="resources" class="border-b border-border bg-muted/20 py-16 md:py-24" aria-labelledby="resources-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader
+      eyebrow={homeResourcesSection.eyebrow}
+      title={homeResourcesSection.title}
+      desc={homeResourcesSection.subtitle}
+      titleId="resources-title"
+      centered
+      wide
+    />
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2">
+      {
+        homeResourceCards.map((card) => (
+          <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-primary/35">
+            <div class="flex flex-1 flex-col gap-4 p-6 sm:flex-row sm:items-start sm:gap-5">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-inset ring-primary/20">
+                <Icon name={card.icon} size={22} />
+              </span>
+              <div class="min-w-0 space-y-2">
+                <h2 class="font-[family-name:var(--font-heading)] text-lg font-bold text-foreground">
+                  {card.title}
+                </h2>
+                <p class="text-sm leading-relaxed text-muted-foreground">{card.desc}</p>
+                <a
+                  href={card.href}
+                  class="inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-primary hover:underline"
+                >
+                  {card.cta}
+                  <Icon name="arrowRight" size={16} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,38 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSection from '../components/HeroSection.astro';
-import FeaturesSection from '../components/FeaturesSection.astro';
-import WhySetupSection from '../components/WhySetupSection.astro';
-import ProductsSection from '../components/ProductsSection.astro';
-import ContentSections from '../components/ContentSections.astro';
-import { t } from '../i18n';
-import { resolvePageSeo } from '../config/seo';
-import { faqPageSchema, organizationSchema, websiteSchema } from '../utils/schema';
-import { getLandingFaqs } from '../data/faq';
-import { webpSrc } from '../utils/responsiveImage';
+import FeatureBentoSection from '../components/FeatureBentoSection.astro';
+import HomeUtilityProductsSection from '../components/HomeUtilityProductsSection.astro';
+import WhyCompareSection from '../components/WhyCompareSection.astro';
+import { homeWhyUs } from '../data/homeWhyUs';
+import HomeHeroSection from '../components/HomeHeroSection.astro';
+import HomeResourcesSection from '../components/HomeResourcesSection.astro';
+import {
+  homeFeatureBentoItems,
+  homeFeaturesSection,
+} from '../data/homeFeatures';
+import { homeHeroSlides } from '../data/cs2ProductImages';
+import {
+  buildContentPageJsonLd,
+  getAllContentPages,
+  getContentPageById,
+  normalizePageSlug,
+} from '../utils/contentPages';
 
-const seo = resolvePageSeo('/');
-const homeFaqs = getLandingFaqs();
-const heroLcpImage = webpSrc('/images/gameplay/dota-2-map-hack.png', 512);
+const page =
+  (await getAllContentPages()).find(
+    (entry) => normalizePageSlug(entry.data.slug) === '/',
+  ) ?? (await getContentPageById('home'));
+
+if (!page) {
+  throw new Error('Missing content page: content/pages/home.md');
+}
+
+const breadcrumbs = [{ name: 'Home', path: '/' }];
+const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
+const heroLcp = homeHeroSlides[0]?.src;
 ---
 
-<BaseLayout
-  title={seo.title}
-  description={seo.description}
-  jsonLd={[websiteSchema(), organizationSchema(), faqPageSchema(homeFaqs.map((f, i) => ({ num: String(i + 1).padStart(2, '0'), q: f.q, a: f.a.replace(/<[^>]+>/g, '') })))]}
->
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    href={heroLcpImage}
-    type="image/webp"
-    media="(min-width: 1024px)"
-    fetchpriority="high"
+<BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
+  {
+    heroLcp && (
+      <link
+        slot="head"
+        rel="preload"
+        as="image"
+        href={heroLcp}
+        type="image/webp"
+        fetchpriority="high"
+      />
+    )
+  }
+  <HomeHeroSection />
+  <FeatureBentoSection
+    eyebrow={homeFeaturesSection.eyebrow}
+    title={homeFeaturesSection.title}
+    subtitle={homeFeaturesSection.subtitle}
+    items={homeFeatureBentoItems}
   />
-  <HeroSection />
-  <FeaturesSection />
-  <ProductsSection />
-  <WhySetupSection />
-  <ContentSections />
+  <HomeUtilityProductsSection />
+  <WhyCompareSection
+    eyebrow={homeWhyUs.eyebrow}
+    title={homeWhyUs.title}
+    subtitle={homeWhyUs.subtitle}
+    usLabel={homeWhyUs.usLabel}
+    otherLabel={homeWhyUs.otherLabel}
+    rows={[...homeWhyUs.rows]}
+    metrics={[...homeWhyUs.metrics]}
+  />
+  <HomeResourcesSection />
 </BaseLayout>

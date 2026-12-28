@@ -1,0 +1,26 @@
+---
+import ImageSlider from './ImageSlider.astro';
+import type { Cs2Slide } from '../data/cs2ProductImages';
+
+interface Props {
+  images: Cs2Slide[];
+  id: string;
+  title?: string;
+}
+
+const { images, id, title = 'Product screenshots' } = Astro.props;
+---
+
+{
+  images.length > 0 && (
+    <aside class="cs2-page-gallery" aria-label={title}>
+      <ImageSlider images={images} id={id} variant="default" />
+    </aside>
+  )
+}
+
+<style>
+  .cs2-page-gallery {
+    margin-bottom: 2rem;
+  }
+</style>

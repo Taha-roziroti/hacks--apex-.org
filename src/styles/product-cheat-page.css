@@ -1,5 +1,29 @@
 @import './product-experience-section.css';
 
+/* Catalog card — keep CTAs inside rounded card bounds */
+.catalog-card {
+  min-width: 0;
+}
+
+.catalog-card [data-slot='card-header'],
+.catalog-card [data-slot='card-content'] {
+  min-width: 0;
+}
+
+.catalog-card__footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.catalog-card__btn {
+  height: auto;
+  min-height: 2.25rem;
+  padding-block: 0.5rem;
+  line-height: 1.25;
+  white-space: normal;
+  text-align: center;
+}
+
 /* Catalog card — compact badges under title */
 .catalog-card__badge {
   padding: 0.125rem 0.5rem;

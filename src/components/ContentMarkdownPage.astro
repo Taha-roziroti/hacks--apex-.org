@@ -1,0 +1,77 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Cs2PageGallery from './Cs2PageGallery.astro';
+import { Prose } from '@/components/starwind/prose';
+import type { Cs2Slide } from '../data/cs2ProductImages';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs?: BreadcrumbItem[];
+  eyebrow?: string;
+  class?: string;
+  galleryImages?: Cs2Slide[];
+  galleryId?: string;
+}
+
+const { breadcrumbs, eyebrow, class: className, galleryImages, galleryId } = Astro.props;
+---
+
+<article class:list={['content-markdown-page border-b border-border bg-muted/10 py-8 md:py-12', className]}>
+  <div
+    class:list={[
+      'mx-auto px-5',
+      galleryImages?.length ? 'max-w-4xl' : 'max-w-3xl',
+    ]}
+  >
+    {
+      breadcrumbs && breadcrumbs.length > 0 && (
+        <div class="text-left">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+      )
+    }
+    {eyebrow && <p class:list={['section-header__eyebrow', breadcrumbs && 'mt-6']}>{eyebrow}</p>}
+    {
+      galleryImages && galleryId && (
+        <div class:list={[eyebrow || breadcrumbs ? 'mt-6' : '']}>
+          <Cs2PageGallery images={galleryImages} id={galleryId} />
+        </div>
+      )
+    }
+    <Prose
+      class:list={[
+        'content-markdown-page__prose max-w-none text-left',
+        eyebrow || breadcrumbs || galleryImages?.length ? 'mt-6' : '',
+      ]}
+    >
+      <slot />
+    </Prose>
+  </div>
+</article>
+
+<style>
+  .content-markdown-page__prose :global(.support-md-card) {
+    margin-top: 1.25rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .content-markdown-page__prose :global(.support-md-card p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .home-page-content .content-markdown-page__prose :global(> h1:first-child) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import Icon from './icons/Icon.astro';
+import { Badge } from '@/components/starwind/badge';
+import { homeCatalogCards, homeCatalogSection } from '../data/homeFeatures';
+---
+
+<section id="catalog" class="border-b border-border bg-background py-16 md:py-24" aria-labelledby="catalog-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <SectionHeader
+      eyebrow={homeCatalogSection.eyebrow}
+      title={homeCatalogSection.title}
+      desc={homeCatalogSection.subtitle}
+      titleId="catalog-title"
+      centered
+      wide
+    />
+
+    <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        homeCatalogCards.map((card) => (
+          <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-colors hover:border-primary/35">
+            <header class="card-title-band flex items-start gap-3 px-5 py-4">
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                <Icon name={card.icon} size={20} />
+              </span>
+              <div class="min-w-0 space-y-2">
+                <Badge variant="secondary" class="text-[10px] uppercase tracking-wide">
+                  {card.tag}
+                </Badge>
+                <h2 class="font-[family-name:var(--font-heading)] text-lg font-bold leading-tight text-foreground">
+                  <a href={card.href} class="hover:text-primary">
+                    {card.title}
+                  </a>
+                </h2>
+              </div>
+            </header>
+            <p class="flex-1 px-5 py-4 text-sm leading-relaxed text-muted-foreground">{card.desc}</p>
+            <div class="card-footer-band px-5 py-3">
+              <a
+                href={card.href}
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+              >
+                View product page
+                <Icon name="arrowRight" size={16} />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

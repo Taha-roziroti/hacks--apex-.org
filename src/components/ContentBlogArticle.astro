@@ -1,0 +1,37 @@
+---
+import '../styles/blog-pages.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { Prose } from '@/components/starwind/prose';
+import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { ROUTES } from '../utils/path';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { breadcrumbs } = Astro.props;
+---
+
+<article class="py-8 md:py-12">
+  <div class="mx-auto max-w-6xl px-5">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="blog-article__layout mt-6 min-w-0">
+      <Prose class="blog-article__prose prose-headings:scroll-mt-24 max-w-none text-left">
+        <slot />
+      </Prose>
+
+      <nav class="blog-article__actions" aria-label="Continue reading">
+        <Button as="a" href={ROUTES.blog} variant="outline">
+          More articles
+          <Icon name="arrowRight" size={17} />
+        </Button>
+        <Button as="a" href={ROUTES.home} variant="outline">
+          Back to home
+        </Button>
+      </nav>
+    </div>
+  </div>
+</article>

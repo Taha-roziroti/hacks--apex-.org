@@ -1,0 +1,33 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import SiteFaqSection from './SiteFaqSection.astro';
+import {
+  CS2_FAQ_FILTER_TOPICS,
+  CS2_FAQ_PAGE_COPY,
+  cs2FaqTopicLabels,
+  cs2SiteFaqs,
+} from '../data/cs2Faq';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { breadcrumbs } = Astro.props;
+---
+
+<div class="bg-background">
+  <div class="mx-auto max-w-6xl px-5 pt-8 md:pt-10">
+    <Breadcrumbs items={breadcrumbs} />
+  </div>
+  <SiteFaqSection
+    id="faq"
+    items={cs2SiteFaqs}
+    variant="full"
+    filterTopics={CS2_FAQ_FILTER_TOPICS}
+    copy={CS2_FAQ_PAGE_COPY}
+    topicLabels={cs2FaqTopicLabels}
+    centered
+    class="border-t border-border bg-muted/10"
+  />
+</div>

@@ -1,0 +1,18 @@
+/* Scroll-linked opacity fade (--reveal-p: 0 → 1) */
+
+[data-scroll-reveal] {
+  --reveal-p: 0;
+  opacity: var(--reveal-p);
+  will-change: opacity;
+}
+
+html.scroll-reveal-ready [data-scroll-reveal] {
+  transition: opacity 0.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

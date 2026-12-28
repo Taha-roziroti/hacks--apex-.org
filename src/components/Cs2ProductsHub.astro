@@ -1,0 +1,59 @@
+---
+import '../styles/product-cheat-page.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CatalogCard from './CatalogCard.astro';
+import type { Cs2CatalogProduct } from '../data/cs2ProductsCatalog';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  hubTitle: string;
+  hubSubtitle: string;
+  products: Cs2CatalogProduct[];
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { hubTitle, hubSubtitle, products, breadcrumbs } = Astro.props;
+---
+
+<section class="border-b border-border bg-background py-8 md:py-12">
+  <div class="mx-auto max-w-6xl px-5">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="section-header section-header--wide mt-6 max-w-3xl">
+      <p class="section-header__eyebrow">Products</p>
+      <h1 class="section-header__title text-3xl uppercase md:text-4xl">{hubTitle}</h1>
+      <p class="section-header__subtitle text-base md:text-lg">{hubSubtitle}</p>
+    </div>
+
+    <p class="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+      Start with the
+      <a href="/cs2-faceit-cheats/" class="font-medium text-primary hover:underline">CS2 FACEIT product page</a>
+      for aimbot and ESP details, or read the
+      <a href="/faq/" class="font-medium text-primary hover:underline">CS2 product FAQ</a>
+      and
+      <a href="/blog/cs2-faceit-version/" class="font-medium text-primary hover:underline">FACEIT version guide</a>
+      before checkout.
+    </p>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+      {
+        products.map((product) => (
+          <CatalogCard
+            label={product.label}
+            title={product.title}
+            href={product.href}
+            buyUrl={product.buyUrl}
+            features={product.features}
+            more={product.more}
+            icon={product.icon}
+            badge={product.badge}
+            variant={product.variant}
+            buyLabel={product.buyLabel}
+            viewLabel={product.viewLabel}
+            maxFeatures={5}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -76,24 +76,36 @@
 :root {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand purple (deep violet — not blue) */
+  --brand-purple-950: #3b0764;
+  --brand-purple-900: #581c87;
+  --brand-purple-800: #6b21a8;
+  --brand-purple-700: #7e22ce;
+  --brand-purple-600: #9333ea;
+  --brand-purple-500: #a855f7;
+  --brand-purple-400: #c084fc;
+  --brand-purple-100: #f3e8ff;
+  --brand-purple-50: #faf5ff;
+
   --background: var(--color-white);
   --foreground: var(--color-neutral-950);
   --card: var(--color-white);
   --card-foreground: var(--color-neutral-950);
   --popover: var(--color-white);
   --popover-foreground: var(--color-neutral-950);
-  --primary: #7f3dee;
+  --primary: var(--brand-purple-900);
   --primary-foreground: #ffffff;
-  --primary-accent: #9654ff;
-  --secondary: var(--color-neutral-200);
-  --secondary-foreground: var(--color-neutral-950);
-  --secondary-accent: var(--color-neutral-950);
-  --muted: var(--color-neutral-100);
+  --primary-accent: var(--brand-purple-500);
+  --secondary: color-mix(in oklch, var(--brand-purple-100) 55%, var(--color-neutral-200));
+  --secondary-foreground: var(--brand-purple-950);
+  --secondary-accent: var(--brand-purple-700);
+  --muted: color-mix(in oklch, var(--brand-purple-50) 40%, var(--color-neutral-100));
   --muted-foreground: var(--color-neutral-600);
-  --accent: var(--color-neutral-100);
-  --accent-foreground: var(--color-neutral-900);
-  --info: var(--color-sky-300);
-  --info-foreground: var(--color-sky-950);
+  --accent: var(--brand-purple-100);
+  --accent-foreground: var(--brand-purple-950);
+  --info: var(--brand-purple-400);
+  --info-foreground: var(--brand-purple-950);
   --success: var(--color-green-300);
   --success-foreground: var(--color-green-950);
   --warning: var(--color-amber-300);
@@ -101,14 +113,14 @@
   --error: var(--color-red-700);
   --error-foreground: var(--color-neutral-50);
   --border: var(--color-neutral-200);
-  --input: var(--color-neutral-200);
-  --outline: var(--color-neutral-400);
+  --input: color-mix(in oklch, var(--brand-purple-100) 35%, var(--color-neutral-200));
+  --outline: color-mix(in oklch, var(--brand-purple-600) 22%, var(--color-neutral-400));
   --radius: 0.625rem;
 
   /* sidebar variables */
   --sidebar-background: var(--color-neutral-50);
   --sidebar-foreground: var(--color-neutral-950);
-  --sidebar-primary: #7f3dee;
+  --sidebar-primary: var(--brand-purple-900);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--color-neutral-100);
   --sidebar-accent-foreground: var(--color-neutral-900);
@@ -119,22 +131,22 @@
 .dark {
   --background: var(--color-neutral-950);
   --foreground: var(--color-neutral-50);
-  --card: var(--color-neutral-900);
+  --card: color-mix(in oklch, var(--brand-purple-950) 18%, var(--color-neutral-900));
   --card-foreground: var(--color-neutral-50);
-  --popover: var(--color-neutral-900);
+  --popover: color-mix(in oklch, var(--brand-purple-950) 18%, var(--color-neutral-900));
   --popover-foreground: var(--color-neutral-50);
-  --primary: #7f3dee;
+  --primary: var(--brand-purple-800);
   --primary-foreground: #ffffff;
-  --primary-accent: #9654ff;
-  --secondary: var(--color-neutral-800);
+  --primary-accent: var(--brand-purple-400);
+  --secondary: color-mix(in oklch, var(--brand-purple-900) 35%, var(--color-neutral-800));
   --secondary-foreground: var(--color-neutral-50);
-  --secondary-accent: var(--color-neutral-50);
-  --muted: var(--color-neutral-800);
+  --secondary-accent: var(--brand-purple-400);
+  --muted: color-mix(in oklch, var(--brand-purple-950) 28%, var(--color-neutral-800));
   --muted-foreground: var(--color-neutral-400);
-  --accent: var(--color-neutral-700);
+  --accent: color-mix(in oklch, var(--brand-purple-800) 32%, var(--color-neutral-800));
   --accent-foreground: var(--color-neutral-50);
-  --info: var(--color-sky-300);
-  --info-foreground: var(--color-sky-950);
+  --info: var(--brand-purple-500);
+  --info-foreground: var(--brand-purple-100);
   --success: var(--color-green-300);
   --success-foreground: var(--color-green-950);
   --warning: var(--color-amber-300);
@@ -143,12 +155,12 @@
   --error-foreground: var(--color-neutral-50);
   --border: --alpha(var(--color-neutral-50) / 10%);
   --input: --alpha(var(--color-neutral-50) / 15%);
-  --outline: var(--color-neutral-500);
+  --outline: color-mix(in oklch, var(--brand-purple-500) 28%, var(--color-neutral-500));
 
   /* sidebars variables */
   --sidebar-background: var(--color-neutral-900);
   --sidebar-foreground: var(--color-neutral-50);
-  --sidebar-primary: #7f3dee;
+  --sidebar-primary: var(--brand-purple-900);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: var(--color-neutral-800);
   --sidebar-accent-foreground: var(--color-neutral-100);

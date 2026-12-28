@@ -1,0 +1,236 @@
+---
+import '../styles/forum.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './icons/Icon.astro';
+import {
+  cs2ForumCategories,
+  cs2ForumGuidelines,
+  cs2ForumHubCopy,
+  type Cs2ForumThread,
+} from '../data/cs2Forum';
+import type { BreadcrumbItem } from '../utils/schema';
+import { ROUTES } from '../utils/path';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  threads: Cs2ForumThread[];
+}
+
+const { breadcrumbs, threads } = Astro.props;
+const { eyebrow, titleLead, titleAccent, subtitle, supportHref } = cs2ForumHubCopy;
+const discussionCount = threads.length;
+const topicCount = cs2ForumCategories.length;
+---
+
+<section class="forum-page py-8 md:py-12" data-forum-hub>
+  <div class="mx-auto max-w-6xl px-5">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="forum-hero">
+      <div class="min-w-0 flex-1">
+        <p class="section-header__eyebrow">{eyebrow}</p>
+        <h1>{titleLead} <span>{titleAccent}</span></h1>
+        <p class="forum-hero__copy max-w-2xl">{subtitle}</p>
+      </div>
+      <a href={supportHref} class="forum-create shrink-0">
+        <Icon name="messageCircle" size={18} />
+        Open Support
+      </a>
+    </header>
+
+    <div class="forum-layout">
+      <main class="forum-main">
+        <div class="forum-toolbar">
+          <div class="forum-sort" role="tablist" aria-label="Sort discussions">
+            <button type="button" class="is-active" data-forum-sort="popular">Popular</button>
+            <button type="button" data-forum-sort="latest">Latest</button>
+            <button type="button" data-forum-sort="discussed">Most discussed</button>
+          </div>
+          <label class="forum-search">
+            <Icon name="search" size={16} />
+            <input
+              type="search"
+              data-forum-search
+              placeholder="Search discussions"
+              aria-label="Search discussions"
+            />
+          </label>
+        </div>
+
+        <div
+          class="forum-category-filters"
+          role="tablist"
+          aria-label="Filter discussions by topic"
+        >
+          <button type="button" class="is-active" data-forum-category="all">
+            <Icon name="layers" size={14} />
+            All topics
+          </button>
+          {
+            cs2ForumCategories.map((cat) => (
+              <button type="button" data-forum-category={cat.id}>
+                <Icon name={cat.icon} size={14} />
+                {cat.label}
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="forum-results-count" data-forum-results-count></p>
+
+        <div class="forum-post-list" data-forum-list>
+          {
+            threads.map((thread) => (
+              <article
+                class="forum-post-card"
+                data-forum-card
+                data-forum-card-slug={thread.slug}
+                data-category={thread.category.id}
+                data-title={thread.title}
+                data-excerpt={thread.excerpt}
+                data-popular={thread.popularScore}
+                data-latest={thread.latestTs}
+                data-discussed={thread.discussedScore}
+                data-upvotes={thread.upvotes}
+              >
+                <div class="forum-vote" aria-label="Discussion voting">
+                  <button
+                    class="forum-vote__up"
+                    type="button"
+                    data-vote-up
+                    aria-label="Upvote this discussion"
+                  >
+                    <Icon name="chevronDown" size={17} />
+                  </button>
+                  <strong data-vote-count>{thread.upvotes}</strong>
+                  <button type="button" disabled aria-label="Downvoting is unavailable">
+                    <Icon name="chevronDown" size={17} />
+                  </button>
+                </div>
+                <div class="forum-post-card__body">
+                  <div class="forum-post-meta">
+                    <span class={`forum-community-avatar tone-${thread.category.tone}`}>
+                      <Icon name={thread.category.icon} size={15} />
+                    </span>
+                    <span class="forum-community-name">c/{thread.category.id}</span>
+                    <span>·</span>
+                    <span>
+                      <Icon name="userRound" size={13} /> u/{thread.author}
+                    </span>
+                    <span>·</span>
+                    <span>{thread.age}</span>
+                    <span class={`forum-flair tone-${thread.category.tone}`}>{thread.flair}</span>
+                  </div>
+                  <a href={thread.href} class="forum-post-title">{thread.title}</a>
+                  <p class="forum-post-excerpt">{thread.excerpt}</p>
+                  <div class="forum-post-actions">
+                    <span class={`forum-flair tone-${thread.category.tone}`}>{thread.footerTag}</span>
+                    <span>
+                      <Icon name="messageCircle" size={15} /> {thread.commentsCount} comments
+                    </span>
+                    <a href={thread.href}>
+                      Read thread <Icon name="arrowRight" size={14} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="forum-empty" data-forum-empty hidden>No discussions match your search or filter.</p>
+      </main>
+
+      <aside class="forum-sidebar">
+        <section class="forum-side-card forum-about">
+          <div class="forum-side-card__banner" />
+          <div class="forum-about__content">
+            <div class="forum-about__title">
+              <span class="forum-community-avatar forum-community-avatar--brand tone-purple">CS</span>
+              <h2>Reference community</h2>
+            </div>
+            <p>
+              Curated threads for CS2 FACEIT features, Misc controls and Cloud DMA—aligned with catalog
+              pages and CS2 guides.
+            </p>
+            <div class="forum-stats">
+              <span>
+                <i /> <b>{discussionCount}</b> discussions
+              </span>
+              <span>
+                <i /> <b>{topicCount}</b> topics
+              </span>
+            </div>
+            <a href={supportHref} class="forum-join">
+              <Icon name="headphones" size={16} />
+              Contact Support
+            </a>
+          </div>
+        </section>
+
+        <section class="forum-side-card">
+          <h2 class="forum-side-heading">Communities</h2>
+          <ul class="forum-community-list">
+            {
+              cs2ForumCategories.map((cat) => (
+                <li>
+                  <button type="button" data-forum-category={cat.id} class="w-full text-left">
+                    <span class={`forum-community-avatar tone-${cat.tone}`}>
+                      <Icon name={cat.icon} size={14} />
+                    </span>
+                    <span>
+                      <b>{cat.label}</b>
+                      <small>c/{cat.id}</small>
+                    </span>
+                    <Icon name="chevronRight" size={16} />
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="forum-side-card forum-rules">
+          <h2 class="forum-side-heading">Community guidelines</h2>
+          <ol>
+            {cs2ForumGuidelines.map((rule) => <li>{rule}</li>)}
+          </ol>
+          <a href={supportHref} class="forum-rules__link forum-text-link">
+            Need official help? <Icon name="arrowRight" size={14} />
+          </a>
+        </section>
+
+        <p class="forum-sidebar-foot">
+          <a href={ROUTES.about}>About</a> · <a href={ROUTES.privacy}>Privacy</a> ·{' '}
+          <a href={ROUTES.terms}>Terms</a>
+          <br />
+          CS Hacks reference forum
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initForumHub } from '../scripts/forum-hub.ts';
+  initForumHub();
+</script>
+
+<style>
+  .forum-community-list button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.52rem 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--muted-foreground);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .forum-community-list button:hover {
+    background: var(--muted);
+  }
+</style>

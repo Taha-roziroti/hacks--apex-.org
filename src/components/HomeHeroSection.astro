@@ -1,0 +1,113 @@
+---
+import ImageSlider from './ImageSlider.astro';
+import Icon from './icons/Icon.astro';
+import { homeHeroSlides } from '../data/cs2ProductImages';
+import {
+  homeHeroCopy,
+  homeHeroMarqueePills,
+  homeHeroMetrics,
+} from '../data/homeHero';
+import { Button } from '@/components/starwind/button';
+import { Badge } from '@/components/starwind/badge';
+---
+
+<section
+  id="hero"
+  class="home-hero relative overflow-hidden border-b border-border"
+  aria-labelledby="hero-title"
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_50%_-15%,color-mix(in_oklab,var(--primary)_42%,transparent),transparent_58%)] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/[0.07] via-transparent to-background"
+    aria-hidden="true"
+  />
+
+  <div class="relative mx-auto flex max-w-6xl flex-col justify-center px-5 py-12 md:py-16 lg:py-20">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-14">
+      <div class="w-full max-w-xl space-y-6 text-left md:space-y-7 lg:max-w-2xl">
+        <Badge variant="secondary" class="uppercase tracking-wider">{homeHeroCopy.eyebrow}</Badge>
+
+        <h1
+          id="hero-title"
+          class="font-[family-name:var(--font-heading)] text-4xl font-bold uppercase leading-[1.05] tracking-tight md:text-5xl lg:text-[3.25rem]"
+        >
+          <span class="block text-foreground">{homeHeroCopy.titleLine1}</span>
+          <span class="mt-1 block text-primary">{homeHeroCopy.titleLine2}</span>
+        </h1>
+
+        <p class="max-w-xl text-sm leading-relaxed text-neutral-500 dark:text-neutral-400 md:text-base">
+          {homeHeroCopy.subtitle}
+        </p>
+
+        <div class="flex flex-wrap justify-start gap-3 sm:gap-4">
+          <Button
+            as="a"
+            href={homeHeroCopy.productsHref}
+            variant="primary"
+            size="lg"
+            class="rounded-xl px-6"
+          >
+            {homeHeroCopy.ctaPrimary}
+            <Icon name="arrowRight" size={18} />
+          </Button>
+        </div>
+      </div>
+
+      <div class="mx-auto flex w-full max-w-xl flex-col items-center gap-5 lg:mx-0 lg:max-w-none lg:items-stretch">
+        <div class="home-hero__gallery w-full">
+          <ImageSlider images={homeHeroSlides} id="home-hero-gallery" variant="hero" />
+        </div>
+        <div class="grid w-full grid-cols-2 gap-2.5 sm:gap-3">
+          {homeHeroMetrics.map((m) => (
+            <div class="flex min-w-0 items-center gap-3 rounded-xl border border-border/80 bg-card/75 px-3 py-3 shadow-sm shadow-black/10 backdrop-blur-sm transition-colors hover:border-primary/40">
+              <span
+                class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/15 ring-1 ring-inset ring-primary/25"
+                aria-hidden="true"
+              >
+                <Icon name={m.icon} size={18} />
+              </span>
+              <div class="min-w-0">
+                <p class="font-[family-name:var(--font-heading)] text-base font-bold leading-none tracking-tight text-foreground">
+                  {m.strong}
+                </p>
+                <p class="mt-1 text-xs leading-tight text-muted-foreground">{m.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-status-marquee relative mt-10 md:mt-12 lg:mt-14" aria-label="CS2 features and platform support">
+      <div
+        class="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent"
+        aria-hidden="true"
+      />
+      <div class="hero-status-marquee-track flex w-max gap-2">
+        {[...homeHeroMarqueePills, ...homeHeroMarqueePills].map((pill) => (
+          <Badge variant="outline" class="group/badge shrink-0 gap-1 py-0.5 pl-1.5 pr-2.5 text-xs whitespace-nowrap">
+            <Icon name={pill.icon} size={13} />
+            {pill.label}
+          </Badge>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hero__gallery :global(.rounded-xl) {
+    border-color: color-mix(in oklab, var(--primary) 28%, var(--border));
+    background: color-mix(in oklab, var(--card) 88%, var(--primary) 12%);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 12%, transparent),
+      0 22px 48px -20px color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+</style>

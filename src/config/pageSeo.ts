@@ -15,6 +15,11 @@ export const PAGE_SEO: Record<string, PageSeoEntry> = {
     description:
       'Dota 2 cheats for PC ranked: scripts, map hack, zoom hack, and skin changer tiers updated every patch at dotacheats.com.',
   },
+  '/products/': {
+    title: 'CS2 Products | FACEIT Cheats, Cloud DMA & Utilities',
+    description:
+      'Browse CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts (UGC)—features, requirements and checkout for each catalog listing.',
+  },
   '/products/dota-2-cheats/': {
     title: 'Dota 2 Elite Cheats & Utility Products',
     description:

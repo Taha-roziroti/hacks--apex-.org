@@ -54,9 +54,9 @@ const robotsContent = noindex
     <script is:inline>
       (function () {
         try {
-          var stored = localStorage.getItem('colorTheme') || localStorage.getItem('starwind-theme');
-          if (stored === 'light') document.documentElement.classList.remove('dark');
-          else if (stored === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.classList.add('dark');
+          localStorage.removeItem('colorTheme');
+          localStorage.removeItem('starwind-theme');
         } catch (e) {}
         document.documentElement.classList.add('fonts-pending');
       })();
@@ -67,7 +67,7 @@ const robotsContent = noindex
     <meta name="author" content={t.site.name} />
     <meta name="robots" content={robotsContent} />
     <meta name="googlebot" content={robotsContent} />
-    <meta name="theme-color" content="#7F3DEE" />
+    <meta name="theme-color" content="#581C87" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />

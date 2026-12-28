@@ -1,9 +1,18 @@
 ---
+import { render } from 'astro:content';
 import '../../styles/blog-pages.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentBlogArticle from '../../components/ContentBlogArticle.astro';
 import { t } from '../../i18n';
 import { getAllBlogSlugs, getBlogPost, getRelatedBlogPosts } from '../../data/blog';
 import { pageTitle } from '../../config/seo';
+import {
+  buildContentPageJsonLd,
+  blogArticleParamFromSlug,
+  getBlogArticlePages,
+  getContentPageBySlug,
+  normalizePageSlug,
+} from '../../utils/contentPages';
 import {
   articleSchema,
   breadcrumbSchema,
@@ -18,31 +27,64 @@ import { getBlogFaqs } from '../../data/faq';
 import SiteFaqSection from '../../components/SiteFaqSection.astro';
 import Icon from '../../components/icons/Icon.astro';
 import type { BlogBlock } from '../../data/blog';
-import { Badge } from '@/components/starwind/badge';
 import { Button } from '@/components/starwind/button';
 import { Prose } from '@/components/starwind/prose';
 import BlogPostCta from '../../components/BlogPostCta.astro';
 import { normalizeInternalPath, ROUTES } from '../../utils/path';
 
-export function getStaticPaths() {
-  return getAllBlogSlugs().map((slug) => ({ params: { slug } }));
+export async function getStaticPaths() {
+  const markdownArticles = await getBlogArticlePages();
+  const markdownSlugs = new Set(
+    markdownArticles.map((entry) => blogArticleParamFromSlug(entry.data.slug)),
+  );
+
+  const paths = markdownArticles.map((entry) => ({
+    params: { slug: blogArticleParamFromSlug(entry.data.slug) },
+  }));
+
+  for (const slug of getAllBlogSlugs()) {
+    if (!markdownSlugs.has(slug)) {
+      paths.push({ params: { slug } });
+    }
+  }
+
+  return paths;
 }
 
 const { slug } = Astro.params;
-const post = getBlogPost(slug!);
+const markdownPage = await getContentPageBySlug(`/blog/${slug}/`);
 
-if (!post) {
+let MarkdownContent: Awaited<ReturnType<typeof render>>['Content'] | null = null;
+let markdownJsonLd: Record<string, unknown>[] | undefined;
+let markdownBreadcrumbs: { name: string; path: string }[] = [];
+if (markdownPage) {
+  const markdownPath = normalizePageSlug(markdownPage.data.slug);
+  markdownBreadcrumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: markdownPage.data.title, path: markdownPath },
+  ];
+  const rendered = await render(markdownPage);
+  MarkdownContent = rendered.Content;
+  markdownJsonLd = buildContentPageJsonLd(markdownPage, { breadcrumbs: markdownBreadcrumbs });
+}
+
+const post = markdownPage ? null : getBlogPost(slug!);
+
+if (!markdownPage && !post) {
   return Astro.redirect('/blog/');
 }
 
-const postPath = `/blog/${post.slug}/`;
-const breadcrumbs = [
-  { name: 'Home', path: '/' },
-  { name: 'Blog', path: '/blog/' },
-  { name: post.title, path: postPath },
-];
+const postPath = post ? `/blog/${post.slug}/` : '';
+const breadcrumbs = post
+  ? [
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog/' },
+      { name: post.title, path: postPath },
+    ]
+  : [];
 
-const related = getRelatedBlogPosts(post.slug, 3);
+const related = post ? getRelatedBlogPosts(post.slug, 3) : [];
 
 function linkify(text: string): string {
   return text
@@ -64,9 +106,25 @@ function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
-const published = parseBlogDate(post.date);
+const published = post ? parseBlogDate(post.date) : '';
 ---
 
+{
+  markdownPage && (
+    <BaseLayout
+      title={markdownPage.data.title}
+      description={markdownPage.data.description}
+      ogType="article"
+      jsonLd={markdownJsonLd}
+    >
+      <ContentBlogArticle breadcrumbs={markdownBreadcrumbs}>
+        {MarkdownContent && <MarkdownContent />}
+      </ContentBlogArticle>
+    </BaseLayout>
+  )
+}
+
+{post && (
 <BaseLayout
   title={pageTitle(post.title)}
   description={post.desc}
@@ -179,8 +237,8 @@ const published = parseBlogDate(post.date);
           </Prose>
 
           <nav class="blog-article__actions" aria-label="Continue reading">
-            <Button as="a" href={checkoutPath('dota2')} variant="primary" aria-label={t.ui.checkoutAria}>
-              Buy Dota 2 Cheats
+            <Button as="a" href={checkoutPath('cs2Faceit')} variant="primary" aria-label={t.ui.checkoutAria}>
+              Buy CS2 FACEIT Cheats
               <Icon name="arrowRight" size={17} />
             </Button>
             <Button as="a" href={ROUTES.products} variant="outline">
@@ -202,3 +260,4 @@ const published = parseBlogDate(post.date);
     class="border-t border-border bg-muted/20"
   />
 </BaseLayout>
+)}

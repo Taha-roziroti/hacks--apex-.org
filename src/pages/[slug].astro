@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentMarkdownPage from '../components/ContentMarkdownPage.astro';
+import {
+  buildContentPageJsonLd,
+  getAllContentPages,
+  normalizePageSlug,
+} from '../utils/contentPages';
+import { cs2GalleryForPath } from '../data/cs2ProductImages';
+import type { BreadcrumbItem } from '../utils/schema';
+
+export async function getStaticPaths() {
+  const pages = await getAllContentPages();
+  const reserved = new Set(['/', '/faq/', '/support/', '/blog/', '/forum/']);
+
+  return pages
+    .filter((page) => {
+      const path = normalizePageSlug(page.data.slug);
+      return (
+        !reserved.has(path) &&
+        !path.startsWith('/blog/') &&
+        !path.startsWith('/forum/')
+      );
+    })
+    .map((page) => {
+      const slug = normalizePageSlug(page.data.slug).replace(/^\/|\/$/g, '');
+      return { params: { slug } };
+    });
+}
+
+const { slug } = Astro.params;
+const pages = await getAllContentPages();
+const page = pages.find((entry) => {
+  const entrySlug = normalizePageSlug(entry.data.slug).replace(/^\/|\/$/g, '');
+  return entrySlug === slug;
+});
+
+if (!page) {
+  return Astro.redirect('/404/');
+}
+
+const path = normalizePageSlug(page.data.slug);
+const breadcrumbs: BreadcrumbItem[] = [
+  { name: 'Home', path: '/' },
+  { name: page.data.title.split(' | ')[0] ?? page.data.title, path },
+];
+
+const { Content } = await render(page);
+const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
+const galleryImages = cs2GalleryForPath(path);
+const galleryId = `product-gallery-${slug}`;
+---
+
+<BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
+  <ContentMarkdownPage breadcrumbs={breadcrumbs} galleryImages={galleryImages} galleryId={galleryId}>
+    <Content />
+  </ContentMarkdownPage>
+</BaseLayout>

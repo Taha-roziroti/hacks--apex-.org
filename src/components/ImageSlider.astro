@@ -74,10 +74,14 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
         </CarouselItem>
       ))}
     </CarouselContent>
-    {!isHero && images.length > 1 && (
+    {images.length > 1 && (
       <>
-        <CarouselPrevious class="left-2" />
-        <CarouselNext class="right-2" />
+        <CarouselPrevious
+          class:list={[isHero ? 'hero-gallery__arrow hero-gallery__arrow--prev' : 'left-2']}
+        />
+        <CarouselNext
+          class:list={[isHero ? 'hero-gallery__arrow hero-gallery__arrow--next' : 'right-2']}
+        />
       </>
     )}
   </Carousel>
@@ -110,6 +114,40 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
     </div>
   )}
 </div>
+
+<style>
+  .hero-gallery__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 20;
+    display: inline-flex;
+    size: 2.5rem;
+    height: 2.5rem;
+    width: 2.5rem;
+    translate: 0 -50%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in oklab, var(--border) 80%, white 20%);
+    background: color-mix(in oklab, var(--background) 75%, transparent);
+    color: var(--foreground);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-gallery__arrow:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .hero-gallery__arrow--prev {
+    left: 0.75rem;
+  }
+
+  .hero-gallery__arrow--next {
+    right: 0.75rem;
+  }
+</style>
 
 {isHero && (
   <script>

@@ -1,0 +1,140 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import { Prose } from '@/components/starwind/prose';
+import SupportMarkdownCard from './SupportMarkdownCard.astro';
+import { layoutSupportPageSegments, parseSupportPageSegments } from '../utils/supportPageContent';
+
+const { before, columns, after } = layoutSupportPageSegments(parseSupportPageSegments());
+---
+
+<article class="content-markdown-page border-b border-border bg-muted/10 py-8 md:py-12">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="text-left">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Support', path: '/support/' },
+        ]}
+      />
+    </div>
+
+    <div class="mt-6 space-y-2">
+      {
+        before.map((segment) =>
+          segment.kind === 'card' ? (
+            <SupportMarkdownCard html={segment.html} />
+          ) : (
+            <Prose class="support-markdown-segment max-w-none text-left" set:html={segment.html} />
+          ),
+        )
+      }
+
+      {
+        columns.length > 0 && (
+          <ul class="support-page-cards" aria-label="Support resources">
+            {columns.map((column) => (
+              <li class="support-page-cards__item">
+                <div class="support-page-cards__label-slot">
+                  {column.labelHtml ? (
+                    <Prose
+                      class="support-page-cards__label max-w-none text-left"
+                      set:html={column.labelHtml}
+                    />
+                  ) : (
+                    <span class="support-page-cards__label-placeholder" aria-hidden="true" />
+                  )}
+                </div>
+                <SupportMarkdownCard html={column.cardHtml} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        after.map((segment) =>
+          segment.kind === 'card' ? (
+            <SupportMarkdownCard html={segment.html} />
+          ) : (
+            <Prose class="support-markdown-segment max-w-none text-left" set:html={segment.html} />
+          ),
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .support-markdown-segment :global(h1) {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+
+  .support-markdown-segment :global(h2) {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .support-markdown-segment :global(p) {
+    line-height: 1.625;
+  }
+
+  .support-page-cards {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .support-page-cards {
+      flex-wrap: nowrap;
+      gap: 1.5rem;
+    }
+  }
+
+  .support-page-cards__item {
+    display: flex;
+    flex: 1 1 calc(50% - 0.625rem);
+    flex-direction: column;
+    align-items: stretch;
+    min-width: min(100%, 14rem);
+  }
+
+  @media (min-width: 1024px) {
+    .support-page-cards__item {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  .support-page-cards__label-slot {
+    display: flex;
+    min-height: 2.75rem;
+    flex-shrink: 0;
+    align-items: flex-end;
+    margin-bottom: 0.75rem;
+  }
+
+  .support-page-cards__label :global(h2) {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--foreground);
+  }
+
+  .support-page-cards__label-placeholder {
+    display: block;
+    width: 100%;
+    height: 0;
+  }
+</style>

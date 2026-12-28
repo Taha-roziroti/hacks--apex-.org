@@ -1,0 +1,42 @@
+---
+import '../styles/forum.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { Prose } from '@/components/starwind/prose';
+import Icon from './icons/Icon.astro';
+import { ROUTES } from '../utils/path';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { breadcrumbs } = Astro.props;
+---
+
+<section class="forum-page py-8 md:py-12">
+  <div class="mx-auto max-w-6xl px-5">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="forum-layout forum-layout--detail forum-layout--single mt-6">
+      <main class="forum-main w-full min-w-0">
+        <article class="forum-detail-card forum-detail-card--article">
+          <div class="forum-detail-content forum-detail-content--article">
+            <Prose class="forum-detail-copy forum-detail-prose max-w-none text-left">
+              <slot />
+            </Prose>
+            <div class="forum-post-actions forum-post-actions--detail mt-8">
+              <a href={ROUTES.forum}>
+                <Icon name="messageCircle" size={16} />
+                Back to forum
+              </a>
+              <a href={ROUTES.blog}>
+                <Icon name="navBlog" size={15} />
+                CS2 guides library
+              </a>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+</section>

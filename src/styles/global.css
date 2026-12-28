@@ -1,4 +1,4 @@
-@import './theme-switch.css';
+@import './scroll-reveal.css';
 
 /* Site-specific globals (Tailwind + Starwind live in starwind.css).
    Page CSS is imported only where used to keep inlined HTML smaller. */
@@ -68,6 +68,12 @@ html.dark .section-header__subtitle {
   .section-header__subtitle {
   margin-inline: auto;
 }
+}
+
+:root,
+html.dark {
+  --prose-link-color: var(--primary);
+  --prose-link-hover-color: var(--primary-accent);
 }
 
 :root {
@@ -271,6 +277,18 @@ html.dark a.nav-link[data-nav-link]:hover .icon-app {
 
 [data-faq-topic][data-hidden] {
   display: none;
+}
+
+.faq-accordion [data-slot='accordion-item'] {
+  border-bottom: none;
+}
+
+.faq-accordion__trigger [data-slot='accordion-trigger'] {
+  width: 100%;
+}
+
+.faq-accordion__content [data-slot='accordion-content'] {
+  padding-top: 0;
 }
 
 .faq-filter-chip.is-active {

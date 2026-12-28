@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cs2ProductsHub from '../../components/Cs2ProductsHub.astro';
+import {
+  cs2AllCatalogProducts,
+  cs2ProductHub,
+} from '../../data/cs2ProductsCatalog';
+import { breadcrumbSchema, collectionPageSchema, itemListSchema } from '../../utils/schema';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: cs2ProductHub.path },
+];
+---
+
+<BaseLayout
+  title={cs2ProductHub.seoTitle}
+  description={cs2ProductHub.seoDescription}
+  jsonLd={[
+    collectionPageSchema({
+      name: cs2ProductHub.title,
+      description: cs2ProductHub.seoDescription,
+      url: cs2ProductHub.path,
+    }),
+    breadcrumbSchema(breadcrumbs),
+    itemListSchema(
+      cs2AllCatalogProducts.map((product) => ({
+        name: product.title,
+        url: product.href,
+      })),
+    ),
+  ]}
+>
+  <Cs2ProductsHub
+    hubTitle={cs2ProductHub.title}
+    hubSubtitle={cs2ProductHub.subtitle}
+    products={cs2AllCatalogProducts}
+    breadcrumbs={breadcrumbs}
+  />
+</BaseLayout>

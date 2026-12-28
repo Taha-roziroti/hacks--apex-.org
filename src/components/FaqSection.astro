@@ -22,6 +22,7 @@ interface Props {
   contentAlign?: 'left' | 'center';
   id?: string;
   class?: string;
+  topicLabels?: Partial<Record<FaqTopic, string>>;
 }
 
 const {
@@ -36,9 +37,10 @@ const {
   contentAlign = 'center',
   id: sectionId,
   class: className,
+  topicLabels: topicLabelsOverride,
 } = Astro.props;
 
-const topicLabels: Record<FaqTopic, string> = {
+const defaultTopicLabels: Record<FaqTopic, string> = {
   all: 'All',
   plans: 'Plans',
   esp: 'Map hack / ESP',
@@ -49,12 +51,14 @@ const topicLabels: Record<FaqTopic, string> = {
   setup: 'Setup',
 };
 
+const topicLabels = { ...defaultTopicLabels, ...topicLabelsOverride };
+
 const filters = filterTopics ?? (['all', 'plans', 'esp', 'scripts', 'safety', 'products'] as FaqTopic[]);
 ---
 
 <section
   id={sectionId}
-  class:list={['py-16 md:py-24', className]}
+  class:list={['border-b border-border py-16 md:py-24', className]}
   aria-labelledby={titleId}
   data-faq-section={showFilters ? '' : undefined}
 >
@@ -93,18 +97,24 @@ const filters = filterTopics ?? (['all', 'plans', 'esp', 'scripts', 'safety', 'p
       )
     }
 
-    <Accordion type="single" collapsible class="mt-8 w-full" data-faq-list>
+    <Accordion type="single" collapsible class="faq-accordion mt-8 w-full space-y-3" data-faq-list>
       {items.map((faq, i) => (
         <div data-faq-topic={faq.topic}>
-          <AccordionItem value={`faq-${i}`}>
-            <AccordionTrigger class="text-left">
+          <AccordionItem
+            value={`faq-${i}`}
+            class="faq-accordion__item overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+          >
+            <AccordionTrigger class="faq-accordion__trigger px-4 py-4 text-left hover:no-underline sm:px-5">
               <span class="flex items-center gap-2">
                 <Icon name={faq.icon} size={16} class="shrink-0" />
                 <span>{faq.q}</span>
               </span>
             </AccordionTrigger>
-            <AccordionContent>
-              <div class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground" set:html={faq.aHtml ?? faq.a} />
+            <AccordionContent class="faq-accordion__content px-4 pb-5 sm:px-5">
+              <div
+                class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground"
+                set:html={faq.aHtml ?? faq.a}
+              />
             </AccordionContent>
           </AccordionItem>
         </div>

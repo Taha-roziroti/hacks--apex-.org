@@ -831,7 +831,7 @@ export const blogPosts: BlogPostFull[] = [
       { type: 'p', text: "Unsure? Read [Lite vs Pro](/blog/dota-2-lite-vs-pro/) and [features guide](/blog/dota-2-cheats-features-guide/) before checkout—tier upgrades available without new loader install." },
       { type: 'h2', text: "Step 2: secure checkout" },
       { type: 'p', text: "Click checkout on your tier page—you redirect to secure checkout payment. Complete purchase with the email you will use for support tickets." },
-      { type: 'p', text: "dotacheats.com does not store card data; license delivery happens on the partner receipt page and follow-up email. Save receipt PDF for portal login issues." },
+      { type: 'p', text: "dotacheats.com does not store card data; license delivery happens on the checkout receipt page and follow-up email. Save receipt PDF for portal login issues." },
       { type: 'h2', text: "Step 3: Operator portal access" },
       { type: 'p', text: "Portal unlocks loader download, setup guide, config library, and HWID reset tools. Log in with checkout email." },
       { type: 'p', text: "Download latest patch build—never third-party mirrors. Portal access also includes cloud config sync credentials here." },

@@ -1,3 +1,5 @@
+import { initScrollReveal } from './scroll-reveal.ts';
+
 function initFonts() {
   const root = document.documentElement;
 
@@ -88,17 +90,30 @@ function initFaqFilters() {
   });
 }
 
-function initThemeMetaColor() {
-  const metaTheme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (!metaTheme) return;
+function initPurchaseDialog() {
+  const dialog = document.getElementById('purchase-product-dialog') as HTMLDialogElement | null;
+  if (!dialog) return;
 
-  const update = () => {
-    metaTheme.content = document.documentElement.classList.contains('dark') ? '#7F3DEE' : '#f5f7fa';
+  const open = () => {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
   };
 
-  update();
-  const observer = new MutationObserver(update);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  const close = () => dialog.close();
+
+  document.querySelectorAll<HTMLElement>('[data-purchase-open]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      open();
+    });
+  });
+
+  dialog.querySelectorAll<HTMLElement>('[data-purchase-close]').forEach((trigger) => {
+    trigger.addEventListener('click', close);
+  });
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close();
+  });
 }
 
 function bootSite() {
@@ -107,7 +122,8 @@ function bootSite() {
   initNavHighlight();
   initInPageScroll();
   initSkipLink();
-  initThemeMetaColor();
+  initPurchaseDialog();
+  initScrollReveal();
 }
 
 if (document.readyState === 'loading') {
@@ -115,3 +131,7 @@ if (document.readyState === 'loading') {
 } else {
   bootSite();
 }
+
+document.addEventListener('astro:after-swap', () => {
+  initScrollReveal();
+});

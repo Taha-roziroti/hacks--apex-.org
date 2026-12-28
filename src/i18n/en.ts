@@ -1,12 +1,13 @@
 import type { Translations } from './types';
 import { PRIMARY_CHECKOUT_PATH } from '../config/checkout';
-import { PRODUCT_BASE } from '../config/site';
+import { CS2_PRODUCT_HUB, PRODUCT_BASE } from '../config/site';
 
 const productBase = PRODUCT_BASE;
+const cs2ProductHub = CS2_PRODUCT_HUB;
 
 export const en: Translations = {
   site: {
-    name: 'DotaCheats',
+    name: 'CS2 Hacks',
     domain: 'dotacheats.com',
     title: 'Dota Cheats & Hacks | Dota 2 Scripts, Map Hack & ESP',
     description:
@@ -14,7 +15,7 @@ export const en: Translations = {
     discord: PRIMARY_CHECKOUT_PATH,
   },
   nav: [
-    { href: `${productBase}`, label: 'Products' },
+    { href: cs2ProductHub, label: 'Products' },
     { href: '/blog/', label: 'Blog' },
     { href: '/forum/', label: 'Forum' },
     { href: '/faq/', label: 'FAQ' },
@@ -597,7 +598,7 @@ export const en: Translations = {
       {
         num: '06',
         q: 'Where are products and utilities listed?',
-        a: 'Cheat tiers, HWID Spoofer, UGC and Skin Changer live at dotacheats.com/products/dota-2-cheats with feature lists and checkout via our partner.',
+        a: 'Cheat tiers, HWID Spoofer, UGC and Skin Changer live at dotacheats.com/products/dota-2-cheats with feature lists and purchase links on each product page.',
       },
     ],
   },
@@ -744,14 +745,12 @@ export const en: Translations = {
   },
   ui: {
     skipLink: 'Skip to main content',
-    browseCheats: 'Try Now',
-    browseCheatsMobile: 'Start checkout',
-    homeAria: 'DotaCheats home',
+    browseCheats: 'Buy Now',
+    browseCheatsMobile: 'Buy Now',
+    homeAria: 'CS2 Hacks home',
     checkoutAria: 'Start checkout',
     discordAria: 'Join DotaCheats on Discord',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
-    themeLight: 'Switch to light mode',
-    themeDark: 'Switch to dark mode',
   },
 };
