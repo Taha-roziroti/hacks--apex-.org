@@ -11,7 +11,7 @@ offers:
 
 # Cloud DMA
 
-Cloud DMA is listed as an infrastructure product for the ZADEYO product stack. Its setup uses a single gaming PC with a Hyper-V-based virtual environment.
+Cloud DMA is listed as an infrastructure product in the CS Hacks catalog. Its setup uses a single gaming PC with a Hyper-V-based virtual environment.
 
 The supplied listing describes an installer that provisions the virtual environment on the same machine and completes activation through an encrypted service link.
 

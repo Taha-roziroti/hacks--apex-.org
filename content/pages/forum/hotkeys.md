@@ -5,7 +5,7 @@ slug: "/forum/hotkeys/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # CS2 Cheat Hotkey Questions
@@ -24,7 +24,6 @@ That category also contains config save/load and the Cloud DMA requirement.
 
 The supplied product description does not include an exact key mapping.
 
-**Available keyboard mappings:** [NEEDS INFO]
 
 The actual product interface should be used to document:
 

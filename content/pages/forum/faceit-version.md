@@ -5,7 +5,7 @@ slug: "/forum/faceit-version/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # CS2 FACEIT Version Questions
@@ -24,7 +24,7 @@ The product is listed as CS2 FACEIT Version. Its features are organized under th
 
 The Aimbot section lists smooth aim, FOV control, bone selection and visible check.
 
-The Visuals section lists player ESP, skeleton, box, health, radar and stream-proof overlay.
+The Visuals section lists player ESP, skeleton, box, health and stream-proof overlay.
 
 The Misc section lists config save/load, Cloud DMA and hotkeys.
 

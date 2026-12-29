@@ -5,7 +5,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    const checkout = resolveCheckoutPathRedirect(url.pathname);
+    const checkout = resolveCheckoutPathRedirect(url.pathname, url.search);
     if (checkout) {
       return Response.redirect(checkout, 302);
     }

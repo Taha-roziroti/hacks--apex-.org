@@ -15,25 +15,21 @@ This page focuses on those four listed controls.
 
 Smooth aim is one of the options included in the product's Aimbot section.
 
-**Further control explanation:** [NEEDS INFO]
 
 ## FOV control
 
 FOV control is listed as a separate aimbot option.
 
-**Further control explanation:** [NEEDS INFO]
 
 ## Bone selection
 
 Bone selection appears in the product's aimbot feature list.
 
-**Available selection details:** [NEEDS INFO]
 
 ## Visible check
 
 Visible check is the fourth option identified under Aimbot.
 
-**Further control explanation:** [NEEDS INFO]
 
 ## CS2 product details
 

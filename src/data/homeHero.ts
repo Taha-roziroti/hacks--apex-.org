@@ -3,18 +3,18 @@ import { heroStatusPills } from './sectionIcons';
 
 export const homeHeroCopy = {
   eyebrow: 'Counter-Strike 2',
-  titleLine1: 'CS Hacks',
-  titleLine2: 'CS2 Cheats',
+  title: 'CS2 Hacks',
   subtitle:
-    'CS2 cheats built around the FACEIT product—aimbot controls, player ESP, radar overlay, stream-proof visuals and misc hotkeys on Windows, with Cloud DMA, Skin Changer and utilities in the same catalog.',
+    'Buy CS2 FACEIT Cheats with aimbot, player ESP and stream-proof visuals—30-day or lifetime access on Windows 10 and 11. Shop Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts from one catalog with secure checkout.',
   ctaPrimary: 'View products',
   productsHref: '/products/',
+  ctaCheckout: 'Buy now',
 } as const;
 
 export const homeHeroMetrics: { label: string; strong: string; icon: IconName }[] = [
   { strong: 'Steam', label: 'PC client', icon: 'reqSteam' },
   { strong: 'Windows', label: '10 & 11 64-bit', icon: 'reqWindows' },
-  { strong: 'Radar', label: 'Overlay ESP', icon: 'featureRadar' },
+  { strong: 'Visuals', label: 'Overlay ESP', icon: 'featureMinimap' },
   { strong: 'Configs', label: 'Save & load', icon: 'toolkitProfiles' },
 ];
 

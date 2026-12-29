@@ -5,7 +5,7 @@ slug: "/forum/aimbot-controls/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # CS2 Aimbot Settings Discussion

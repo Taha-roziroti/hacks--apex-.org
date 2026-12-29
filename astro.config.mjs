@@ -4,40 +4,30 @@ import sitemap from '@astrojs/sitemap';
 import { sitemapSerialize } from './src/config/sitemap.ts';
 
 export default defineConfig({
-  site: 'https://dotacheats.com',
+  site: 'https://hacks-cs.org',
   trailingSlash: 'always',
   redirects: {
     '/cheats/': '/products/',
-    '/cheats/lite/': '/products/dota-2-cheats/',
-    '/cheats/pro/': '/products/dota-2-cheats/',
-    '/cheats/elite/': '/products/dota-2-cheats/elite/',
-    '/cheats/compare/': '/blog/dota-2-lite-vs-pro/',
+    '/cheats/lite/': '/products/',
+    '/cheats/pro/': '/products/',
+    '/cheats/elite/': '/products/',
+    '/cheats/compare/': '/blog/cs2-faceit-version/',
     '/contact/': '/support/',
+    '/products/dota-2-cheats/': '/products/',
+    '/products/dota-2-cheats/utilities/': '/products/',
+    '/products/dota-2-cheats/elite/': '/cs2-faceit-cheats/',
   },
   compressHTML: true,
   prefetch: {
     prefetchAll: false,
     defaultStrategy: 'hover',
   },
-  devToolbar: {
-    enabled: false,
-  },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/go/'),
       serialize: sitemapSerialize,
     }),
   ],
   vite: {
     plugins: [tailwindcss()],
-    build: {
-      cssMinify: true,
-      minify: 'esbuild',
-      target: 'es2022',
-      modulePreload: { polyfill: false },
-    },
-  },
-  build: {
-    inlineStylesheets: 'always',
   },
 });

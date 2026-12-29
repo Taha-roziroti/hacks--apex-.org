@@ -1,4 +1,4 @@
-import type { FaqTopic, SiteFaqItem } from './faq';
+import type { FaqTopic, SiteFaqItem } from './faqTypes';
 import { normalizeInternalPath } from '../utils/path';
 
 function a(text: string): string {
@@ -78,7 +78,7 @@ export const cs2SiteFaqs: SiteFaqItem[] = [
     topic: 'plans',
     icon: 'rankedSafe',
     q: 'What does the CS2 FACEIT version mean on the product page?',
-    a: `“FACEIT version” on ${faceit} refers to the dedicated Counter-Strike 2 build named on the listing—not a separate third-party client download page on this site. The product page organizes that build into Aimbot, Visuals and Misc feature groups. For field-by-field detail, pair ${faceit} with ${aimbot} (aim controls), ${esp} (overlays and radar-related Visuals) and the Misc articles linked from this FAQ.`,
+    a: `“FACEIT version” on ${faceit} refers to the dedicated Counter-Strike 2 build named on the listing—not a separate third-party client download page on this site. The product page organizes that build into Aimbot, Visuals and Misc feature groups. For field-by-field detail, pair ${faceit} with ${aimbot} (aim controls), ${esp} (Visuals overlays) and the Misc articles linked from this FAQ.`,
   },
   {
     id: 'cs2-access-options',
@@ -113,14 +113,7 @@ export const cs2SiteFaqs: SiteFaqItem[] = [
     topic: 'esp',
     icon: 'faqWhatIsEsp',
     q: 'Where are CS2 visual features listed?',
-    a: `${esp} documents the Visuals group from the FACEIT listing: player ESP, skeleton or bone overlays, box styles, health information, radar-style overlays and related options named on the product page. Use it when you need feature names and how they are grouped before changing in-game settings. Pair it with ${link('player ESP guide', '/blog/cs2-player-esp/')} for a feature-focused article and ${forum} threads under ESP topics for quick cross-links.`,
-  },
-  {
-    id: 'cs2-radar',
-    topic: 'esp',
-    icon: 'featureRadar',
-    q: 'Where is the radar overlay documented?',
-    a: `The radar module is part of Visuals on ${esp} and is expanded in ${link('CS2 radar overlay guide', '/blog/cs2-radar-overlay/')}. That article explains how the radar overlay fits next to box ESP and map awareness features without replacing the authoritative feature list on the product page. For a discussion-style recap, see ${link('radar overlay forum thread', '/forum/radar-overlay/')}.`,
+    a: `${esp} documents the Visuals group from the FACEIT listing: player ESP, skeleton or bone overlays, box styles, health information, stream-proof overlay and related options named on the product page. Use it when you need feature names and how they are grouped before changing in-game settings. Pair it with ${link('player ESP guide', '/blog/cs2-player-esp/')} for a feature-focused article and ${forum} threads under ESP topics for quick cross-links.`,
   },
   {
     id: 'cs2-stream-proof',
@@ -184,7 +177,7 @@ export const cs2SiteFaqs: SiteFaqItem[] = [
     icon: 'faqAfterBuy',
     q: 'How does checkout work on CS Hacks?',
     a: a(
-      'Checkout uses internal /go/ URLs (for example /go/cs2-faceit/) that redirect to the configured storefront for that product—hovering a Buy button on the site shows the friendly path, not the external retailer URL. You can start from the Products hub, a product detail page, or the header Buy Now control for the main FACEIT plan. After payment, follow whatever delivery flow the storefront provides; CS Hacks pages describe product scope, not order email content.',
+      'Use the Checkout button on the product card or detail page for the listing you want—CS2 FACEIT, Cloud DMA, Skin Changer, HWID Spoofer or Game Accounts. You can also start from the Products hub or the header Buy Now control for the main FACEIT plan. CS Hacks pages describe product scope and requirements; delivery steps are shown after you complete purchase.',
     ),
   },
   {
@@ -201,7 +194,7 @@ export const cs2SiteFaqs: SiteFaqItem[] = [
     topic: 'blog',
     icon: 'faqDiscordHelp',
     q: 'Where can I find longer guides and discussions?',
-    a: `${blog} hosts long-form CS2 guides (aimbot, ESP, radar, DMA, Windows, and more) aligned with catalog features. ${forum} organizes shorter reference threads by topic—version notes, configs, hotkeys, Cloud DMA—each linking back to product or guide pages. ${support} is the hub that routes you to product details, this FAQ, forum and guides in one screen; use it when you are unsure which resource fits your question.`,
+    a: `${blog} hosts long-form CS2 guides (aimbot, ESP, DMA, Windows, and more) aligned with catalog features. ${forum} organizes shorter reference threads by topic—version notes, configs, hotkeys, Cloud DMA—each linking back to product or guide pages. ${support} is the hub that routes you to product details, this FAQ, forum and guides in one screen; use it when you are unsure which resource fits your question.`,
   },
   {
     id: 'cs2-blog-vs-pages',

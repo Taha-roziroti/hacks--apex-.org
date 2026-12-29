@@ -9,14 +9,22 @@ import type { BreadcrumbItem } from '../utils/schema';
 
 interface Props {
   breadcrumbs: BreadcrumbItem[];
+  readTime?: string;
 }
 
-const { breadcrumbs } = Astro.props;
+const { breadcrumbs, readTime } = Astro.props;
 ---
 
 <article class="py-8 md:py-12">
   <div class="mx-auto max-w-6xl px-5">
     <Breadcrumbs items={breadcrumbs} />
+    {
+      readTime && (
+        <p class="mt-4 text-sm text-muted-foreground" aria-label="Estimated read time">
+          {readTime}
+        </p>
+      )
+    }
 
     <div class="blog-article__layout mt-6 min-w-0">
       <Prose class="blog-article__prose prose-headings:scroll-mt-24 max-w-none text-left">

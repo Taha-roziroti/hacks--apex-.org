@@ -5,7 +5,7 @@ slug: "/forum/stream-proof-overlay/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # CS2 Stream-Proof Overlay Questions
@@ -18,13 +18,12 @@ This reference discussion covers the single overlay option identified in the sup
 
 The product's Visuals section explicitly lists stream-proof overlay.
 
-It appears as a separate entry alongside player ESP, skeleton, box, health and radar.
+It appears as a separate entry alongside player ESP, skeleton, box and health.
 
 ## What is included in the overlay feature?
 
 The supplied source confirms the feature name but does not provide a detailed explanation of its layout, controls or display options.
 
-**Overlay details:** [NEEDS INFO]
 
 The following information should be added from the product documentation:
 

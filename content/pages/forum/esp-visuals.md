@@ -5,7 +5,7 @@ slug: "/forum/esp-visuals/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # CS2 ESP Features Discussion
@@ -51,7 +51,7 @@ These details should use the actual interface labels and documented behavior.
 
 ## Where are the full visual features listed?
 
-The [CS2 ESP product information](/cs2-esp/) groups all the named visual features, including radar and stream-proof overlay.
+The [CS2 ESP product information](/cs2-esp/) groups all the named visual features, including stream-proof overlay.
 
 The [player ESP guide](/blog/cs2-player-esp/) covers the four subjects in this discussion.
 

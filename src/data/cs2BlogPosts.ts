@@ -1,9 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import type { BlogPost } from '../i18n/types';
+import { countMarkdownWords, formatBlogReadTime } from '../utils/blogReadTime';
 import {
   blogArticleParamFromSlug,
   getBlogArticlePages,
   type ContentPageEntry,
 } from '../utils/contentPages';
+
+const blogContentDir = path.join(process.cwd(), 'content/pages/blog');
 
 export interface Cs2BlogPostMeta {
   tag: string;
@@ -25,12 +30,6 @@ export const cs2BlogPostMeta: Record<string, Cs2BlogPostMeta> = {
     date: 'Dec 16, 2026',
     readTime: '7 min read',
     image: '/images/cs2/overpass-esp-smoke.webp',
-  },
-  'cs2-radar-overlay': {
-    tag: 'Features',
-    date: 'Dec 14, 2026',
-    readTime: '6 min read',
-    image: '/images/cs2/nuke-outdoor-esp.webp',
   },
   'cs2-stream-proof-overlay': {
     tag: 'Setup',
@@ -88,6 +87,16 @@ export const cs2BlogPostMeta: Record<string, Cs2BlogPostMeta> = {
   },
 };
 
+function readTimeForSlug(slug: string, fallback: string): string {
+  const filePath = path.join(blogContentDir, `${slug}.md`);
+  try {
+    const markdown = fs.readFileSync(filePath, 'utf8');
+    return formatBlogReadTime(countMarkdownWords(markdown));
+  } catch {
+    return fallback;
+  }
+}
+
 function toBlogPost(entry: ContentPageEntry): BlogPost | null {
   const slug = blogArticleParamFromSlug(entry.data.slug);
   const meta = cs2BlogPostMeta[slug];
@@ -100,7 +109,7 @@ function toBlogPost(entry: ContentPageEntry): BlogPost | null {
     image: meta.image,
     desc: entry.data.description,
     date: meta.date,
-    readTime: meta.readTime,
+    readTime: readTimeForSlug(slug, meta.readTime),
   };
 }
 

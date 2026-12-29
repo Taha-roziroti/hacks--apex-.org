@@ -5,7 +5,7 @@ slug: "/forum/config-save-load/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # CS2 Config Save and Load Questions
@@ -24,7 +24,6 @@ It appears under Misc rather than under Aimbot or Visuals.
 
 The source confirms that a save option is present but does not describe the exact save procedure.
 
-**Save instructions:** [NEEDS INFO]
 
 The product documentation should supply the actual interface steps, including any fields or confirmation options shown.
 
@@ -32,7 +31,6 @@ The product documentation should supply the actual interface steps, including an
 
 Load is included in the same configuration entry.
 
-**Load instructions:** [NEEDS INFO]
 
 The actual product instructions should identify how a saved configuration is selected and loaded.
 

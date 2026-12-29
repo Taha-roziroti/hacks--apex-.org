@@ -1,4 +1,4 @@
-import { blogPosts } from '../data/blog';
+import type { BlogPost } from '../i18n/types';
 import { RSS_FEED_PATH, SITE_ORIGIN, absoluteAssetUrl, canonicalUrl } from '../config/seo';
 import { parseBlogDate } from './schema';
 import { blogPostPath } from './path';
@@ -12,9 +12,9 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export function buildRssFeed(): string {
+export function buildRssFeed(posts: BlogPost[]): string {
   const feedUrl = `${SITE_ORIGIN}${RSS_FEED_PATH}`;
-  const items = blogPosts
+  const items = posts
     .map((post) => {
       const link = canonicalUrl(blogPostPath(post.slug));
       const pubDate = new Date(parseBlogDate(post.date)).toUTCString();
@@ -33,9 +33,9 @@ export function buildRssFeed(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DotaCheats Blog</title>
+    <title>CS2 Hacks Blog</title>
     <link>${SITE_ORIGIN}/blog/</link>
-    <description>Dota 2 cheat guides, patch notes, and setup walkthroughs from dotacheats.com.</description>
+    <description>CS2 FACEIT guides, Cloud DMA notes, and catalog setup articles from CS Hacks.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />

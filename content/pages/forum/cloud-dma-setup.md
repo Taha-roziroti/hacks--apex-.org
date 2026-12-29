@@ -5,7 +5,7 @@ slug: "/forum/cloud-dma-setup/"
 schema:
   - WebPage
   - BreadcrumbList
-datePublished: "[PUBLICATION_DATE]"
+datePublished: "2026-12-20"
 ---
 
 # Cloud DMA Setup Questions

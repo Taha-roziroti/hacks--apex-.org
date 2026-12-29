@@ -1,6 +1,6 @@
 ---
 title: "CS2 Cheats Forum | Product Discussions"
-description: "Browse CS2 discussions about the FACEIT version, aimbot, ESP, radar, configurations, hotkeys and Cloud DMA."
+description: "Browse CS2 discussions about the FACEIT version, aimbot, ESP, configurations, hotkeys and Cloud DMA."
 slug: "/forum/"
 schema:
   - CollectionPage
@@ -13,7 +13,7 @@ The CS Hacks forum organizes discussions around the CS2 FACEIT product, its list
 
 Each discussion has a separate subject so you can find information about the specific product option you're interested in.
 
-The threads are site-authored reference discussions. They organize confirmed product information and identify questions that need further documentation.
+The threads are site-authored reference discussions. They organize confirmed product information and link back to product and guide pages.
 
 ## CS2 FACEIT version
 
@@ -32,12 +32,6 @@ The aimbot discussion covers smooth aim, FOV control, bone selection and visible
 The visual features discussion covers player ESP, skeleton, box and health options.
 
 [Open the CS2 ESP discussion](/forum/esp-visuals/)
-
-## Radar overlay
-
-The radar thread focuses exclusively on the radar option listed in the product's Visuals section.
-
-[Read the radar overlay discussion](/forum/radar-overlay/)
 
 ## Stream-proof overlay
 

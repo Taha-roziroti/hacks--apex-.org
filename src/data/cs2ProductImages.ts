@@ -56,7 +56,7 @@ export const homeHeroSlides: Cs2Slide[] = [
     'ancient-temple-esp.webp',
     'CS2 Ancient temple lane with player ESP indicators',
     'Ancient',
-    'Lane vision and radar support',
+    'Lane vision and overlay support',
   ),
 ];
 

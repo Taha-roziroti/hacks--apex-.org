@@ -16,21 +16,21 @@ export const homeFeaturesSection = {
   eyebrow: 'Features',
   title: 'Everything you need in one package',
   subtitle:
-    'CS2 cheats organized around the FACEIT product—aimbot controls, player ESP, radar overlay and misc options on Windows, with related catalog listings on their own pages.',
+    'CS2 cheats organized around the FACEIT product—aimbot controls, player ESP and misc options on Windows, with related catalog listings on their own pages.',
 } as const;
 
 export const homeFeatureBentoItems: HomeFeatureBentoItem[] = [
   {
     title: 'CS2 ESP',
     subtitle: 'See opponents before they swing.',
-    desc: 'The ESP page covers the visual options listed for the CS2 FACEIT product, including player ESP, skeleton, box, health and radar.',
+    desc: 'The ESP page covers the visual options listed for the CS2 FACEIT product, including player ESP, skeleton, box, health and stream-proof overlay.',
     bullets: [
       'Player ESP with name, distance and weapon readouts',
       'Skeleton and 2D box overlays for tracking through cover',
       'Health and armor bars beside each target',
-      'Radar overlay for minimap-style awareness',
+      'Stream-proof overlay modes for capture software',
     ],
-    tags: ['player esp', 'skeleton', 'box esp', 'radar'],
+    tags: ['player esp', 'skeleton', 'box esp', 'stream proof'],
     icon: 'featureEsp',
     hero: true,
     cta: { label: 'Explore CS2 ESP features', href: '/cs2-esp/' },

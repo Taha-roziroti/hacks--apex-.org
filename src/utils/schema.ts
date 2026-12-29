@@ -24,11 +24,11 @@ export function websiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'DotaCheats',
+    name: 'CS2 Hacks',
     url: `${SITE_ORIGIN}/`,
     inLanguage: 'en-US',
     description:
-      'Dota 2 cheats with scripts, map hack, zoom hack, Skin Changer and ranked-safe tiers for PC.',
+      'CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts on Windows.',
   };
 }
 
@@ -38,7 +38,7 @@ export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'DotaCheats',
+    name: 'CS2 Hacks',
     url: `${SITE_ORIGIN}/`,
     logo: `${SITE_ORIGIN}/logo.svg`,
     email: SUPPORT_EMAIL,
@@ -66,7 +66,7 @@ export function blogSchema(input: { name: string; description: string; url: stri
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -82,7 +82,7 @@ export function collectionPageSchema(input: { name: string; description: string;
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -98,7 +98,7 @@ export function webPageSchema(input: { name: string; description: string; url: s
     inLanguage: 'en-US',
     isPartOf: {
       '@type': 'WebSite',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
       url: `${SITE_ORIGIN}/`,
     },
   };
@@ -147,7 +147,7 @@ export function discussionForumPostingSchema(input: {
     url: canonicalUrl(input.url),
     author: { '@type': 'Person', name: input.author },
     commentCount: input.comments,
-    isPartOf: { '@type': 'CollectionPage', name: 'DotaCheats Community Forum', url: canonicalUrl('/forum/') },
+    isPartOf: { '@type': 'CollectionPage', name: 'CS Hacks Forum', url: canonicalUrl('/forum/') },
   };
 }
 
@@ -172,7 +172,7 @@ export function productSchema(input: {
     sku: input.sku ?? input.url.replace(/\//g, '-'),
     brand: {
       '@type': 'Brand',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
     offers: {
@@ -182,7 +182,7 @@ export function productSchema(input: {
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',
-        name: 'DotaCheats',
+        name: 'CS2 Hacks',
       },
     },
   };
@@ -206,7 +206,7 @@ export function productSchemaWithOffers(input: {
     url: canonicalUrl(input.url),
     brand: {
       '@type': 'Brand',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
     offers: input.offers.map((offer) => ({
@@ -218,7 +218,7 @@ export function productSchemaWithOffers(input: {
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',
-        name: 'DotaCheats',
+        name: 'CS2 Hacks',
       },
     })),
   };
@@ -261,11 +261,11 @@ export function articleSchema(input: {
     inLanguage: 'en-US',
     author: {
       '@type': 'Organization',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'DotaCheats',
+      name: 'CS2 Hacks',
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_ORIGIN}/logo.svg`,

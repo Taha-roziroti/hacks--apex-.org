@@ -1,6 +1,5 @@
 /**
  * Central titles/descriptions for high-traffic routes.
- * After Search Console shows impressions, edit the matching path here and redeploy.
  */
 
 export interface PageSeoEntry {
@@ -10,64 +9,46 @@ export interface PageSeoEntry {
 
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   '/': {
-    // gscNote: Keep primary keyword "dota 2 cheats" near front; trim if title truncates in SERP.
-    title: 'Dota 2 Cheats & Hacks | Scripts, Map Hack & ESP',
+    title: 'CS2 Hacks | FACEIT Cheats, Cloud DMA & Utilities',
     description:
-      'Dota 2 cheats for PC ranked: scripts, map hack, zoom hack, and skin changer tiers updated every patch at dotacheats.com.',
+      'CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts—catalog features, Windows requirements and product guides.',
   },
   '/products/': {
     title: 'CS2 Products | FACEIT Cheats, Cloud DMA & Utilities',
     description:
       'Browse CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts (UGC)—features, requirements and checkout for each catalog listing.',
   },
-  '/products/dota-2-cheats/': {
-    title: 'Dota 2 Elite Cheats & Utility Products',
-    description:
-      'Elite dota 2 cheats plus HWID spoofer, UGC tools, and Skin Changer utilities for Steam ranked on dotacheats.com.',
-  },
-  '/products/dota-2-cheats/elite/': {
-    title: 'Dota 2 Elite Cheats | Bots & Full Map Hack',
-    description:
-      'Elite tier: auto farm bot, kill steal, skin changer, full map hack suite, and priority patch delivery.',
-  },
-  '/products/dota-2-cheats/utilities/': {
-    title: 'Dota 2 Utilities | HWID, UGC & Skin Changer',
-    description:
-      'Choose HWID Spoofer, UGC, or Skin Changer—when each utility fits and links to full product pages.',
-  },
   '/blog/': {
-    title: 'Dota 2 Cheats Guides & Patch Notes',
+    title: 'CS2 Guides | Setup, Features & Product Notes',
     description:
-      'Setup guides, Lite vs Pro comparisons, VAC patch checklists, and ranked config tips for dota cheats.',
+      'Long-form guides for CS2 FACEIT features, Cloud DMA requirements, ESP, aimbot controls, configs and Windows compatibility.',
   },
   '/forum/': {
-    title: 'Dota 2 Community Forum | DotaCheats',
-    description: 'Join Dota players to discuss heroes, builds, patch changes, guides, and community moments.',
+    title: 'CS Hacks Forum | Product & Setup Reference',
+    description:
+      'Reference discussions for the CS2 FACEIT build, Visuals, Misc controls and Cloud DMA—aligned with catalog product pages.',
   },
   '/faq/': {
-    title: 'FAQ | Dota 2 Cheats, Products & Setup',
+    title: 'FAQ | CS2 Products, Checkout & Setup',
     description:
-      'Answers on cheat tiers, map hack, scripts, HWID tools, checkout, and blog guides at dotacheats.com.',
+      'Answers on CS2 FACEIT features, utilities, checkout, Windows requirements, and where to find each catalog listing.',
   },
   '/terms/': {
-    title: 'Terms & Conditions | DotaCheats',
-    description:
-      'Purchase terms, license use, and refund policy for DotaCheats products sold through dotacheats.com.',
+    title: 'Terms & Conditions | CS Hacks',
+    description: 'Purchase terms, license use, and refund policy for CS Hacks catalog products.',
   },
   '/privacy/': {
-    title: 'Privacy Policy | DotaCheats',
-    description:
-      'How dotacheats.com uses analytics, cookies, and contact data when you browse or request support.',
+    title: 'Privacy Policy | CS Hacks',
+    description: 'How this site uses analytics, cookies, and contact data when you browse or request support.',
   },
   '/about/': {
-    title: 'About DotaCheats',
+    title: 'About CS Hacks',
     description:
-      'What DotaCheats publishes: Dota 2 cheat tiers, utilities, guides, and status notes at dotacheats.com.',
+      'What CS Hacks publishes: CS2 FACEIT product coverage, utilities, guides, and community reference threads.',
   },
   '/support/': {
-    title: 'Support | DotaCheats',
-    description:
-      'Get help with loader setup, HWID, and checkout for Dota 2 cheat tiers and utilities.',
+    title: 'Support | CS Hacks',
+    description: 'Get help with product navigation, checkout, Windows requirements, and catalog questions.',
   },
 };
 

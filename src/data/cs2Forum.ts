@@ -43,7 +43,6 @@ interface ThreadMeta {
   age: string;
   commentsCount: number;
   upvotes: number;
-  flair: string;
   footerTag: string;
   popularScore: number;
   latestTs: number;
@@ -57,7 +56,6 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '1 day ago',
     commentsCount: 2,
     upvotes: 48,
-    flair: 'Reference thread',
     footerTag: 'FACEIT',
     popularScore: 92,
     latestTs: Date.parse('2026-12-26'),
@@ -69,7 +67,6 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '2 days ago',
     commentsCount: 3,
     upvotes: 41,
-    flair: 'Reference thread',
     footerTag: 'Aimbot',
     popularScore: 84,
     latestTs: Date.parse('2026-12-24'),
@@ -81,23 +78,10 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '2 days ago',
     commentsCount: 4,
     upvotes: 37,
-    flair: 'Reference thread',
     footerTag: 'Visuals',
     popularScore: 78,
     latestTs: Date.parse('2026-12-23'),
     discussedScore: 41,
-  },
-  'radar-overlay': {
-    categoryId: 'visuals',
-    author: 'cs_hacks_team',
-    age: '3 days ago',
-    commentsCount: 2,
-    upvotes: 29,
-    flair: 'Reference thread',
-    footerTag: 'Radar',
-    popularScore: 65,
-    latestTs: Date.parse('2026-12-21'),
-    discussedScore: 31,
   },
   'stream-proof-overlay': {
     categoryId: 'visuals',
@@ -105,7 +89,6 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '4 days ago',
     commentsCount: 2,
     upvotes: 33,
-    flair: 'Reference thread',
     footerTag: 'Stream proof',
     popularScore: 70,
     latestTs: Date.parse('2026-12-19'),
@@ -117,7 +100,6 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '5 days ago',
     commentsCount: 2,
     upvotes: 22,
-    flair: 'Reference thread',
     footerTag: 'Config',
     popularScore: 58,
     latestTs: Date.parse('2026-12-17'),
@@ -129,7 +111,6 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '5 days ago',
     commentsCount: 1,
     upvotes: 19,
-    flair: 'Reference thread',
     footerTag: 'Hotkeys',
     popularScore: 52,
     latestTs: Date.parse('2026-12-16'),
@@ -141,7 +122,6 @@ const threadMeta: Record<string, ThreadMeta> = {
     age: '1 week ago',
     commentsCount: 3,
     upvotes: 45,
-    flair: 'Reference thread',
     footerTag: 'Cloud DMA',
     popularScore: 88,
     latestTs: Date.parse('2026-12-12'),
@@ -159,7 +139,6 @@ export interface Cs2ForumThread {
   age: string;
   commentsCount: number;
   upvotes: number;
-  flair: string;
   footerTag: string;
   popularScore: number;
   latestTs: number;

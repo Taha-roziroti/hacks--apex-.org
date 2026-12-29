@@ -1,7 +1,7 @@
 {
-  "name": "DotaCheats",
-  "short_name": "DotaCheats",
-  "description": "Dota 2 cheats with scripts, map hack, zoom hack and skin changer for PC.",
+  "name": "CS2 Hacks",
+  "short_name": "CS2 Hacks",
+  "description": "CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

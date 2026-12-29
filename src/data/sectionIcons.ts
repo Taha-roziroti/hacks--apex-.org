@@ -3,7 +3,7 @@ import type { IconName } from '../components/icons/types';
 export const featureIcons: Record<string, IconName> = {
   Scripts: 'stepCrosshair',
   'Map Hack / ESP': 'featureEsp',
-  'Minimap & Runes': 'featureRadar',
+  'Minimap & Runes': 'featureMinimap',
   'Auto Combo': 'featureAimbot',
   'Utility Suite': 'featureUtilitySuite',
   'Auto Farm Bot': 'compareAutoFarm',
@@ -19,7 +19,7 @@ export const setupStepIcons: IconName[] = ['acqPackage', 'acqSettings', 'acqChec
 export const toolkitIcons: Record<string, IconName> = {
   Combat: 'toolkitCombat',
   Vision: 'toolkitVision',
-  Radar: 'toolkitRadar',
+  Overview: 'toolkitMap',
   Weapons: 'toolkitWeapons',
   Movement: 'toolkitMovement',
   Profiles: 'toolkitProfiles',
@@ -44,7 +44,7 @@ export const blogTagIcons: Record<string, IconName> = {
 
 export const heroStatusPills: { icon: IconName; label: string }[] = [
   { icon: 'espActive', label: 'ESP Active' },
-  { icon: 'radarOnline', label: 'Radar Online' },
+  { icon: 'mapOnline', label: 'Map Online' },
   { icon: 'seasonBuild', label: 'Season Build' },
   { icon: 'undetected', label: 'Undetected' },
   { icon: 'softAim', label: 'Soft Aim Ready' },
@@ -52,7 +52,7 @@ export const heroStatusPills: { icon: IconName; label: string }[] = [
   { icon: 'streamProof', label: 'Stream Proof' },
   { icon: 'lootEsp', label: 'Loot ESP' },
   { icon: 'skeletonEsp', label: 'Skeleton ESP' },
-  { icon: 'uavRadar', label: 'UAV Radar' },
+  { icon: 'uavScan', label: 'UAV Scan' },
   { icon: 'mapHack', label: 'Map Hack' },
   { icon: 'support247', label: '24/7 Support' },
   { icon: 'instantDelivery', label: 'Instant Delivery' },

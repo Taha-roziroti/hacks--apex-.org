@@ -35,7 +35,7 @@ export const cs2FaceitCatalogProduct: Cs2CatalogProduct = {
   features: [
     'CS2 FACEIT Version with Aimbot, Visuals and Misc groups',
     'Smooth aim, FOV, bone selection and visible check',
-    'Player ESP, skeleton, box, health and radar overlays',
+    'Player ESP, skeleton, box, health and stream-proof overlay',
     'Windows 10 and 11 with HVCI, Core Isolation and TPM listed',
     'Monthly ($35) and lifetime ($150) access on the product page',
   ],

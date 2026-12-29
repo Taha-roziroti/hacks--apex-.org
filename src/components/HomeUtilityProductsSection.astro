@@ -3,7 +3,8 @@ import '../styles/product-cheat-page.css';
 import SectionHeader from './SectionHeader.astro';
 import CatalogCard from './CatalogCard.astro';
 import Icon from './icons/Icon.astro';
-import { homeUtilityProducts, homeUtilityProductsSection } from '../data/homeUtilityProducts';
+import { cs2AllCatalogProducts } from '../data/cs2ProductsCatalog';
+import { homeUtilityProductsSection } from '../data/homeUtilityProducts';
 ---
 
 <section id="products" class="border-y border-border bg-background py-16 md:py-24" aria-labelledby="products-title">
@@ -17,15 +18,9 @@ import { homeUtilityProducts, homeUtilityProductsSection } from '../data/homeUti
       wide
     />
 
-    <p class="section-header__subtitle mx-auto mt-4 max-w-3xl text-center text-sm text-muted-foreground">
-      Main plan:
-      <a href="/cs2-faceit-cheats/" class="font-medium text-primary hover:underline">CS2 FACEIT Cheats</a>
-      — aimbot, visuals and misc controls on the dedicated product page.
-    </p>
-
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
       {
-        homeUtilityProducts.map((product) => (
+        cs2AllCatalogProducts.map((product) => (
           <CatalogCard
             label={product.label}
             title={product.title}

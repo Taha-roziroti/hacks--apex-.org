@@ -1,6 +1,8 @@
 ---
 import Breadcrumbs from './Breadcrumbs.astro';
 import Cs2PageGallery from './Cs2PageGallery.astro';
+import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
 import { Prose } from '@/components/starwind/prose';
 import type { Cs2Slide } from '../data/cs2ProductImages';
 import type { BreadcrumbItem } from '../utils/schema';
@@ -11,9 +13,19 @@ interface Props {
   class?: string;
   galleryImages?: Cs2Slide[];
   galleryId?: string;
+  checkoutHref?: string;
+  checkoutLabel?: string;
 }
 
-const { breadcrumbs, eyebrow, class: className, galleryImages, galleryId } = Astro.props;
+const {
+  breadcrumbs,
+  eyebrow,
+  class: className,
+  galleryImages,
+  galleryId,
+  checkoutHref,
+  checkoutLabel,
+} = Astro.props;
 ---
 
 <article class:list={['content-markdown-page border-b border-border bg-muted/10 py-8 md:py-12', className]}>
@@ -46,6 +58,16 @@ const { breadcrumbs, eyebrow, class: className, galleryImages, galleryId } = Ast
     >
       <slot />
     </Prose>
+    {
+      checkoutHref && checkoutLabel && (
+        <div class="content-markdown-page__checkout mt-8 flex flex-wrap gap-3 border-t border-border pt-8">
+          <Button as="a" href={checkoutHref} variant="primary" size="lg" class="rounded-xl px-6">
+            {checkoutLabel}
+            <Icon name="arrowRight" size={18} />
+          </Button>
+        </div>
+      )
+    }
   </div>
 </article>
 

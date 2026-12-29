@@ -31,7 +31,7 @@ The aimbot page covers the controls listed for the CS2 FACEIT product, including
 
 **CS2 ESP**
 
-The ESP page covers the visual options listed for the product, including player ESP, skeleton, box, health and radar.
+The ESP page covers the visual options listed for the product, including player ESP, skeleton, box, health and stream-proof overlay.
 
 [Explore CS2 ESP features](/cs2-esp/)
 

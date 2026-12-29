@@ -17,18 +17,25 @@ export const CHECKOUT_PATH_REDIRECTS = new Map(
     ['hwid-spoofer', CHECKOUT_URLS.hwidSpoofer],
     ['ugc', CHECKOUT_URLS.ugc],
     ['skin-changer', CHECKOUT_URLS.skinChanger],
-    /** Legacy blog /go paths → CS2 FACEIT affiliate */
     ['dota-2', CHECKOUT_URLS.cs2Faceit],
   ].flatMap(([slug, url]) => go(slug).map((path) => [path, url])),
 );
 
-export function resolveCheckoutPathRedirect(pathname) {
-  const direct = CHECKOUT_PATH_REDIRECTS.get(pathname);
-  if (direct) return direct;
+function withQuery(baseUrl, search) {
+  if (!search || search === '?') return baseUrl;
 
-  if (pathname !== '/' && !pathname.endsWith('/')) {
-    return CHECKOUT_PATH_REDIRECTS.get(`${pathname}/`) ?? null;
+  const dest = new URL(baseUrl);
+  const incoming = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+  incoming.forEach((value, key) => dest.searchParams.set(key, value));
+  return dest.toString();
+}
+
+export function resolveCheckoutPathRedirect(pathname, search = '') {
+  let base = CHECKOUT_PATH_REDIRECTS.get(pathname);
+  if (!base && pathname !== '/' && !pathname.endsWith('/')) {
+    base = CHECKOUT_PATH_REDIRECTS.get(`${pathname}/`) ?? null;
   }
+  if (!base) return null;
 
-  return null;
+  return withQuery(base, search);
 }

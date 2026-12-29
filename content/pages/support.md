@@ -9,9 +9,9 @@ schema:
 
 # CS Hacks Support
 
-The CS Hacks Support page brings the main product resources together in one place.
+**CS2 FACEIT Cheats** is the core listing: CS2 FACEIT Version with Aimbot (smooth aim, FOV, bone selection, visible check), Visuals (player ESP, skeleton, box, health, stream-proof overlay) and Misc (config save/load, hotkeys). Windows 10 and Windows 11 are required, with HVCI, Core Isolation, TPM and Secure Boot enabled on supported builds. Access options on the product page are **30-day ($35)** and **lifetime ($150)**.
 
-Start with the relevant section below. Each card leads to a different resource, depending on whether you need product information, an answer to a common question, a discussion or a longer guide.
+The catalog also includes **Cloud DMA** (single-PC Hyper-V setup), **Skin Changer**, **HWID Spoofer** (cleaner and TPM 2.0 called out on the listing) and **Game Accounts (UGC)**. Open the card that matches the product you are buying or troubleshooting.
 
 ## Product Details
 
@@ -53,8 +53,6 @@ The guides section contains longer articles about the listed product features an
 [Browse the CS2 guides library](/blog/)
 </card>
 
-## Finding the right resource
+## Before you open a ticket
 
-Use Product Details when you need information about a particular listing. Start with the FAQ when you have a common product question. The forum is organized around individual discussion topics, while the guides contain longer subject-specific articles.
-
-The four sections above provide the main self-service resources available through CS Hacks.
+Confirm which catalog product your question applies to (FACEIT build vs Cloud DMA vs a utility). Note your Windows version and whether security settings match the [CS2 FACEIT requirements](/cs2-faceit-cheats/). For checkout or access-length questions, include the product name and whether you chose monthly or lifetime access.

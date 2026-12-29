@@ -1,7 +1,17 @@
-import { CS2_PRODUCT_HUB, PRODUCT_BASE } from '../config/site';
+import { CS2_PRODUCT_HUB } from '../config/site';
 
-/** Legacy Dota cheat tier and utility pages (unchanged routes). */
-export const DOTA_PRODUCT_BASE = PRODUCT_BASE;
+const PRODUCT_PATHS: Record<string, string> = {
+  elite: '/cs2-faceit-cheats/',
+  lite: '/cs2-faceit-cheats/',
+  pro: '/cs2-faceit-cheats/',
+  'cs2-faceit-cheats': '/cs2-faceit-cheats/',
+  'cloud-dma': '/cloud-dma/',
+  'hwid-spoofer': '/hwid-spoofer/',
+  'skin-changer': '/skin-changer/',
+  'unlock-all': '/skin-changer/',
+  ugc: '/ugc/',
+  'account-recovery': '/ugc/',
+};
 
 /** Normalize internal paths to match trailingSlash: 'always' and canonical URLs. */
 export function withTrailingSlash(path: string): string {
@@ -13,7 +23,6 @@ export function withTrailingSlash(path: string): string {
   return hash ? `${normalized}#${hash}` : normalized;
 }
 
-/** Former /cheats/* URLs → current routes (301 targets match astro.config + scripts/redirects.mjs). */
 export const LEGACY_PATH_MAP: Record<string, string> = {
   '/cheats': CS2_PRODUCT_HUB,
   '/cheats/': CS2_PRODUCT_HUB,
@@ -21,10 +30,10 @@ export const LEGACY_PATH_MAP: Record<string, string> = {
   '/cheats/lite/': CS2_PRODUCT_HUB,
   '/cheats/pro': CS2_PRODUCT_HUB,
   '/cheats/pro/': CS2_PRODUCT_HUB,
-  '/cheats/elite': `${DOTA_PRODUCT_BASE}elite/`,
-  '/cheats/elite/': `${DOTA_PRODUCT_BASE}elite/`,
-  '/cheats/compare': '/blog/dota-2-lite-vs-pro/',
-  '/cheats/compare/': '/blog/dota-2-lite-vs-pro/',
+  '/cheats/elite': CS2_PRODUCT_HUB,
+  '/cheats/elite/': CS2_PRODUCT_HUB,
+  '/cheats/compare': '/blog/cs2-faceit-version/',
+  '/cheats/compare/': '/blog/cs2-faceit-version/',
   '/contact': '/support/',
   '/contact/': '/support/',
 };
@@ -49,8 +58,6 @@ export const ROUTES = {
   blog: '/blog/',
   forum: '/forum/',
   products: CS2_PRODUCT_HUB,
-  productsElite: `${DOTA_PRODUCT_BASE}elite/`,
-  productsUtilities: `${DOTA_PRODUCT_BASE}utilities/`,
   faq: '/faq/',
   terms: '/terms/',
   about: '/about/',
@@ -62,11 +69,11 @@ export function blogPostPath(slug: string): string {
   return `/blog/${slug}/`;
 }
 
-/** @deprecated Use productPath — cheat tier pages live under products. */
-export function cheatPath(slug: string): string {
-  return productPath(slug);
+export function productPath(slug: string): string {
+  return PRODUCT_PATHS[slug] ?? `/${slug}/`;
 }
 
-export function productPath(slug: string): string {
-  return `${DOTA_PRODUCT_BASE}${slug}/`;
+/** @deprecated Use productPath. */
+export function cheatPath(slug: string): string {
+  return productPath(slug);
 }

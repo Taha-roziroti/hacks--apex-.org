@@ -1,12 +1,22 @@
 import type { SitemapItem } from '@astrojs/sitemap';
-import { blogPosts } from '../data/blog';
 import { parseBlogDate } from '../utils/schema';
 
 const buildDate = new Date().toISOString();
 
-const blogLastmod = new Map(
-  blogPosts.map((post) => [`/blog/${post.slug}/`, parseBlogDate(post.date)] as const),
-);
+/** ISO dates for CS2 markdown blog routes (matches cs2BlogPostMeta). */
+const BLOG_LASTMOD: Record<string, string> = {
+  '/blog/cs2-aimbot-controls/': parseBlogDate('Dec 18, 2026'),
+  '/blog/cs2-player-esp/': parseBlogDate('Dec 16, 2026'),
+  '/blog/cs2-stream-proof-overlay/': parseBlogDate('Dec 12, 2026'),
+  '/blog/cs2-config-save-load/': parseBlogDate('Dec 10, 2026'),
+  '/blog/cs2-cheat-hotkeys/': parseBlogDate('Dec 8, 2026'),
+  '/blog/cs2-faceit-version/': parseBlogDate('Dec 6, 2026'),
+  '/blog/cloud-dma-hyper-v/': parseBlogDate('Dec 4, 2026'),
+  '/blog/cloud-dma-requirements/': parseBlogDate('Dec 2, 2026'),
+  '/blog/cs2-windows-compatibility/': parseBlogDate('Nov 28, 2026'),
+  '/blog/cs2-skeleton-bone-esp/': parseBlogDate('Nov 24, 2026'),
+  '/blog/cs2-hwid-spoofer-overview/': parseBlogDate('Nov 20, 2026'),
+};
 
 function pathnameFromUrl(url: string): string {
   const path = new URL(url).pathname;
@@ -49,7 +59,7 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
   if (path.startsWith('/blog/')) {
     item.priority = 0.7;
     item.changefreq = 'monthly';
-    item.lastmod = blogLastmod.get(path) ?? buildDate;
+    item.lastmod = BLOG_LASTMOD[path] ?? buildDate;
     return item;
   }
 

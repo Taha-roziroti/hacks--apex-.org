@@ -1,6 +1,6 @@
 ---
 title: "CS2 Cheats Guides | Articles & Product Features"
-description: "Read CS2 guides covering aimbot settings, player ESP, radar, overlays, configurations, hotkeys and Cloud DMA."
+description: "Read CS2 guides covering aimbot settings, player ESP, overlays, configurations, hotkeys and Cloud DMA."
 slug: "/blog/"
 schema:
   - Blog
@@ -25,8 +25,6 @@ The aimbot articles focus on the controls listed in the CS2 FACEIT product.
 The visual articles cover the individual options listed under Visuals. Each page focuses on a particular feature.
 
 [What is CS2 player ESP? Boxes, skeleton and health](/blog/cs2-player-esp/)
-
-[CS2 radar overlay feature guide](/blog/cs2-radar-overlay/)
 
 [CS2 stream-proof overlay explained](/blog/cs2-stream-proof-overlay/)
 

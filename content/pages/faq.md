@@ -89,6 +89,6 @@ The blog includes Misc articles for configuration profiles and hotkey bindings l
 
 [Read the config guide](/blog/cs2-config-save-load/)
 
-## Does checkout use external storefront links?
+## How do I start checkout?
 
-Product pages route through internal checkout paths that redirect to the configured storefront for each listing.
+Use the Checkout button on the product card or detail page for the listing you want. The Products hub and header Buy Now link cover the same flows for the main FACEIT plan and utilities.
