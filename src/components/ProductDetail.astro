@@ -44,7 +44,7 @@ const showDescToggle = descriptionBlocks.length > 2;
 
     <div class="product-detail-hero__grid mt-10 grid items-start gap-8">
       <ProductScreenshotGallery images={product.images} id={`gallery-${product.slug}`} />
-      <ProductCheckoutPanel product={product} />
+      <ProductCheckoutPanel productSlug={product.slug} buyUrl={product.buyUrl} />
     </div>
   </div>
 </section>

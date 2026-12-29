@@ -1,6 +1,6 @@
 ---
 import { t } from '../i18n';
-import { PRIMARY_CHECKOUT_PATH } from '../config/checkout';
+import { checkoutPath, checkoutProductForPagePath } from '../config/checkout';
 import { Button } from '@/components/starwind/button';
 import {
   Sheet,
@@ -22,7 +22,8 @@ const navIcons: Record<string, IconName> = {
   Support: 'navSupport',
 };
 
-const buyNowHref = PRIMARY_CHECKOUT_PATH;
+const pageCheckoutProduct = checkoutProductForPagePath(Astro.url.pathname);
+const directCheckoutHref = pageCheckoutProduct ? checkoutPath(pageCheckoutProduct) : null;
 ---
 
 <header class="pointer-events-none fixed inset-x-0 top-0 z-50">
@@ -63,9 +64,29 @@ const buyNowHref = PRIMARY_CHECKOUT_PATH;
 
     <div class="flex items-center gap-2">
       <div class="hidden items-center sm:flex">
-        <SlideRevealButton href={buyNowHref} class="hidden lg:inline-flex" ariaLabel={t.ui.checkoutAria}>
-          {t.ui.browseCheats}
-        </SlideRevealButton>
+        {
+          directCheckoutHref ? (
+            <SlideRevealButton
+              href={directCheckoutHref}
+              class="hidden lg:inline-flex"
+              ariaLabel={t.ui.checkoutAria}
+            >
+              {t.ui.browseCheats}
+            </SlideRevealButton>
+          ) : (
+            <button
+              type="button"
+              class="slide-reveal-btn hidden lg:inline-flex"
+              data-purchase-open
+              aria-label={t.ui.checkoutAria}
+            >
+              <span class="slide-reveal-btn__icon" aria-hidden="true">
+                <Icon name="arrowRight" size={18} class="slide-reveal-btn__svg" />
+              </span>
+              <span class="slide-reveal-btn__text">{t.ui.browseCheats}</span>
+            </button>
+          )
+        }
       </div>
 
       <Sheet class="lg:hidden">
@@ -92,15 +113,29 @@ const buyNowHref = PRIMARY_CHECKOUT_PATH;
               </a>
             ))}
           </nav>
-          <Button
-            as="a"
-            href={buyNowHref}
-            variant="primary"
-            class="w-full justify-center"
-            aria-label={t.ui.checkoutAria}
-          >
-            {t.ui.browseCheatsMobile}
-          </Button>
+          {
+            directCheckoutHref ? (
+              <Button
+                as="a"
+                href={directCheckoutHref}
+                variant="primary"
+                class="w-full justify-center"
+                aria-label={t.ui.checkoutAria}
+              >
+                {t.ui.browseCheatsMobile}
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="primary"
+                class="w-full justify-center"
+                data-purchase-open
+                aria-label={t.ui.checkoutAria}
+              >
+                {t.ui.browseCheatsMobile}
+              </Button>
+            )
+          }
         </SheetContent>
       </Sheet>
     </div>

@@ -1,5 +1,4 @@
 ---
-import type { ProductPage } from '../../data/products';
 import {
   checkoutUrlWithPlan,
   formatPlanPrice,
@@ -11,20 +10,21 @@ import { Button } from '@/components/starwind/button';
 import { RadioGroup, RadioGroupItem } from '@/components/starwind/radio-group';
 
 interface Props {
-  product: ProductPage;
+  productSlug: string;
+  buyUrl: string;
 }
 
-const { product } = Astro.props;
-const plans = getProductPlans(product.slug);
+const { productSlug, buyUrl } = Astro.props;
+const plans = getProductPlans(productSlug);
 const defaultPlan = plans[0]!;
 const isSinglePlan = plans.length === 1;
 ---
 
 <aside
   class="product-checkout text-left lg:sticky lg:top-24"
-  aria-labelledby={`checkout-${product.slug}`}
+  aria-labelledby={`checkout-${productSlug}`}
   data-product-checkout
-  data-buy-url={product.buyUrl}
+  data-buy-url={buyUrl}
   data-plans={JSON.stringify(plans)}
 >
   <div class="overflow-hidden rounded-2xl border border-primary/35 bg-card shadow-md ring-1 ring-primary/15">
@@ -32,7 +32,7 @@ const isSinglePlan = plans.length === 1;
       <ProductIconWell name="acqPackage" iconSize={20} class="bg-primary/15" />
       <div class="min-w-0 text-left">
         <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">Checkout</p>
-        <h2 id={`checkout-${product.slug}`} class="text-base font-semibold leading-snug">
+        <h2 id={`checkout-${productSlug}`} class="text-base font-semibold leading-snug">
           {isSinglePlan ? 'Purchase option' : 'Select subscription'}
         </h2>
       </div>
@@ -41,7 +41,7 @@ const isSinglePlan = plans.length === 1;
     <div class="space-y-5 px-5 pb-5 pt-5">
       <RadioGroup
         defaultValue={defaultPlan.id}
-        name={`plan-${product.slug}`}
+        name={`plan-${productSlug}`}
         legend={isSinglePlan ? 'Purchase option' : 'Select subscription'}
         class="flex flex-col gap-2"
       >
@@ -72,7 +72,7 @@ const isSinglePlan = plans.length === 1;
 
       <Button
         as="a"
-        href={checkoutUrlWithPlan(product.buyUrl, defaultPlan.id)}
+        href={checkoutUrlWithPlan(buyUrl, defaultPlan.id)}
         variant="primary"
         size="lg"
         class="w-full rounded-xl"

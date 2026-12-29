@@ -1,8 +1,8 @@
 ---
+import '../styles/product-cheat-page.css';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Cs2PageGallery from './Cs2PageGallery.astro';
-import Icon from './icons/Icon.astro';
-import { Button } from '@/components/starwind/button';
+import ProductCheckoutPanel from './product/ProductCheckoutPanel.astro';
 import { Prose } from '@/components/starwind/prose';
 import type { Cs2Slide } from '../data/cs2ProductImages';
 import type { BreadcrumbItem } from '../utils/schema';
@@ -13,8 +13,8 @@ interface Props {
   class?: string;
   galleryImages?: Cs2Slide[];
   galleryId?: string;
-  checkoutHref?: string;
-  checkoutLabel?: string;
+  checkoutProductSlug?: string;
+  checkoutBuyUrl?: string;
 }
 
 const {
@@ -23,18 +23,17 @@ const {
   class: className,
   galleryImages,
   galleryId,
-  checkoutHref,
-  checkoutLabel,
+  checkoutProductSlug,
+  checkoutBuyUrl,
 } = Astro.props;
+
+const showCheckoutPanel = Boolean(checkoutProductSlug && checkoutBuyUrl);
+const contentMaxWidth = showCheckoutPanel || galleryImages?.length ? 'max-w-6xl' : 'max-w-3xl';
+const proseMaxWidth = showCheckoutPanel ? 'max-w-none' : 'max-w-none';
 ---
 
 <article class:list={['content-markdown-page border-b border-border bg-muted/10 py-8 md:py-12', className]}>
-  <div
-    class:list={[
-      'mx-auto px-5',
-      galleryImages?.length ? 'max-w-4xl' : 'max-w-3xl',
-    ]}
-  >
+  <div class:list={['mx-auto px-5', contentMaxWidth]}>
     {
       breadcrumbs && breadcrumbs.length > 0 && (
         <div class="text-left">
@@ -50,24 +49,28 @@ const {
         </div>
       )
     }
-    <Prose
+    <div
       class:list={[
-        'content-markdown-page__prose max-w-none text-left',
-        eyebrow || breadcrumbs || galleryImages?.length ? 'mt-6' : '',
+        'content-markdown-page__body',
+        showCheckoutPanel && 'product-detail-hero__grid mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]',
+        !showCheckoutPanel && (eyebrow || breadcrumbs || galleryImages?.length ? 'mt-6' : ''),
       ]}
     >
-      <slot />
-    </Prose>
-    {
-      checkoutHref && checkoutLabel && (
-        <div class="content-markdown-page__checkout mt-8 flex flex-wrap gap-3 border-t border-border pt-8">
-          <Button as="a" href={checkoutHref} variant="primary" size="lg" class="rounded-xl px-6">
-            {checkoutLabel}
-            <Icon name="arrowRight" size={18} />
-          </Button>
-        </div>
-      )
-    }
+      <Prose
+        class:list={[
+          'content-markdown-page__prose text-left',
+          proseMaxWidth,
+          showCheckoutPanel ? '' : eyebrow || breadcrumbs || galleryImages?.length ? 'mt-0' : '',
+        ]}
+      >
+        <slot />
+      </Prose>
+      {
+        showCheckoutPanel && (
+          <ProductCheckoutPanel productSlug={checkoutProductSlug!} buyUrl={checkoutBuyUrl!} />
+        )
+      }
+    </div>
   </div>
 </article>
 

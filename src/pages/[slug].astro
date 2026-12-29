@@ -7,7 +7,11 @@ import {
   getAllContentPages,
   normalizePageSlug,
 } from '../utils/contentPages';
-import { checkoutPath, checkoutProductForPagePath } from '../config/checkout';
+import {
+  checkoutCatalogSlugForProduct,
+  checkoutPath,
+  checkoutProductForPagePath,
+} from '../config/checkout';
 import { cs2AllCatalogProducts } from '../data/cs2ProductsCatalog';
 import { cs2GalleryForPath } from '../data/cs2ProductImages';
 import type { BreadcrumbItem } from '../utils/schema';
@@ -57,10 +61,11 @@ const checkoutProduct = checkoutProductForPagePath(path);
 const catalogMatch =
   checkoutProduct &&
   cs2AllCatalogProducts.find((item) => item.buyUrl === checkoutPath(checkoutProduct));
-const checkoutHref = catalogMatch?.buyUrl ?? (checkoutProduct ? checkoutPath(checkoutProduct) : undefined);
-const checkoutLabel =
-  catalogMatch?.buyLabel ??
-  (checkoutProduct === 'cs2Faceit' ? 'Checkout CS2 FACEIT' : undefined);
+const checkoutBuyUrl =
+  catalogMatch?.buyUrl ?? (checkoutProduct ? checkoutPath(checkoutProduct) : undefined);
+const checkoutProductSlug = checkoutProduct
+  ? checkoutCatalogSlugForProduct(checkoutProduct)
+  : undefined;
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
@@ -68,8 +73,8 @@ const checkoutLabel =
     breadcrumbs={breadcrumbs}
     galleryImages={galleryImages}
     galleryId={galleryId}
-    checkoutHref={checkoutHref}
-    checkoutLabel={checkoutLabel}
+    checkoutProductSlug={checkoutProductSlug}
+    checkoutBuyUrl={checkoutBuyUrl}
   >
     <Content />
   </ContentMarkdownPage>

@@ -64,6 +64,18 @@ export function checkoutProductForPagePath(pathname: string): CheckoutProduct | 
   return PAGE_PATH_TO_PRODUCT[normalizeSeoPath(pathname)];
 }
 
+/** Slug passed to product checkout panels / plan pricing on content product pages. */
+export function checkoutCatalogSlugForProduct(product: CheckoutProduct): string {
+  const slugs: Record<CheckoutProduct, string> = {
+    cs2Faceit: 'cs2-faceit-cheats',
+    cloudDma: 'cloud-dma',
+    hwidSpoofer: 'hwid-spoofer',
+    ugc: 'ugc',
+    skinChanger: 'skin-changer',
+  };
+  return slugs[product];
+}
+
 /** Internal checkout path shown to users (hides external URL on hover). */
 export function checkoutPath(product: CheckoutProduct = 'cs2Faceit'): string {
   return `/go/${CHECKOUT_SLUGS[product]}/`;
