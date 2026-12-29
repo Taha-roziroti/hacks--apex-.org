@@ -67,5 +67,3 @@ The prices above are the amounts shown on the supplied product listing.
 ## Related product information
 
 The CS2 Aimbot and ESP pages provide separate coverage of their respective feature groups. The [CS2 product FAQ](/faq/) collects common questions about the product catalog and where to find specific information.
-
-[Purchase CS2 FACEIT Cheats](/go/cs2-faceit/)

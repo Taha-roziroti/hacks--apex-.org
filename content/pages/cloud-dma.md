@@ -53,5 +53,3 @@ Static Server and AWS are identified as two different products. They are listed 
 ## Cloud DMA access
 
 The supplied product page lists lifetime access for $50.
-
-[Purchase Cloud DMA](/go/cloud-dma/)

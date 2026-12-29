@@ -113,6 +113,16 @@ function toBlogPost(entry: ContentPageEntry): BlogPost | null {
   };
 }
 
+export async function getRelatedCs2BlogPosts(slug: string, limit = 3): Promise<BlogPost[]> {
+  const posts = await getCs2BlogListingPosts();
+  const current = posts.find((post) => post.slug === slug);
+  if (!current) return posts.filter((post) => post.slug !== slug).slice(0, limit);
+
+  const sameTag = posts.filter((post) => post.slug !== slug && post.tag === current.tag);
+  const others = posts.filter((post) => post.slug !== slug && post.tag !== current.tag);
+  return [...sameTag, ...others].slice(0, limit);
+}
+
 export async function getCs2BlogListingPosts(): Promise<BlogPost[]> {
   const articles = await getBlogArticlePages();
   const posts = articles

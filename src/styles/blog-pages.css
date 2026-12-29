@@ -292,6 +292,22 @@
   margin-top: 0.75rem;
 }
 
+.blog-article__layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .blog-article__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+  }
+}
+
+.blog-article__main {
+  min-width: 0;
+}
+
 .blog-article__actions {
   display: flex;
   flex-direction: column;

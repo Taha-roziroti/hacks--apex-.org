@@ -56,5 +56,3 @@ The source listing provides two durations.
 - $150
 
 The hardware spoofer is listed separately from the CS2 FACEIT product. Its own product details contain the information relevant to this listing.
-
-[Purchase HWID Spoofer](/go/hwid-spoofer/)

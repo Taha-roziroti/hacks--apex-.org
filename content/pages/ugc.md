@@ -55,5 +55,3 @@ The source page shows two options.
 
 - One-time lifetime access
 - $150
-
-[Purchase Game Accounts](/go/ugc/)

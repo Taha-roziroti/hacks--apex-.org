@@ -36,5 +36,3 @@ The product listing includes a stream-proof overlay under Visuals.
 The visual options described here belong to the CS2 FACEIT product.
 
 The [main product page](/cs2-faceit-cheats/) contains the product version, requirements and available access options. The [CS2 FAQ](/faq/) also links to the relevant product information.
-
-[Purchase CS2 FACEIT Cheats](/go/cs2-faceit/)

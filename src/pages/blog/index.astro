@@ -13,8 +13,9 @@ if (!page) {
 
 const posts = await getCs2BlogListingPosts();
 
-if (posts.length < 12) {
-  console.warn(`Expected 12 CS2 blog posts, found ${posts.length}.`);
+const EXPECTED_CS2_BLOG_POSTS = 11;
+if (posts.length !== EXPECTED_CS2_BLOG_POSTS) {
+  console.warn(`Expected ${EXPECTED_CS2_BLOG_POSTS} CS2 blog posts, found ${posts.length}.`);
 }
 
 const breadcrumbs: BreadcrumbItem[] = [

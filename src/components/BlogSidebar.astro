@@ -2,37 +2,24 @@
 import '../styles/blog-sidebar.css';
 import Icon from './icons/Icon.astro';
 import { blogPostPath, productPath, ROUTES } from '../utils/path';
-import { checkoutPath } from '../config/checkout';
 import { t } from '../i18n';
-import type { BlogPostFull } from '../data/blog';
+import type { BlogPost } from '../i18n/types';
+import type { MarkdownHeading } from '../utils/markdownOutline';
 import type { IconName } from './icons/types';
 import { Badge } from '@/components/starwind/badge';
 import { Button } from '@/components/starwind/button';
 
 interface Props {
-  post: BlogPostFull;
-  related: BlogPostFull[];
+  toc: MarkdownHeading[];
+  related: BlogPost[];
+  checkoutHref: string;
+  checkoutLabel: string;
   class?: string;
 }
 
-const { post, related, class: className } = Astro.props;
+const { toc, related, checkoutHref, checkoutLabel, class: className } = Astro.props;
 
-const tocCount = post.body.filter((b) => b.type === 'h2').length;
-
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
-const toc = post.body
-  .filter((block) => block.type === 'h2' || block.type === 'h3')
-  .map((block) => ({
-    level: block.type as 'h2' | 'h3',
-    text: 'text' in block ? block.text : '',
-    id: slugify('text' in block ? block.text : ''),
-  }));
+const tocCount = toc.filter((item) => item.level === 'h2').length;
 
 const productLinks: { label: string; href: string; icon: IconName }[] = [
   { label: 'Products hub', href: ROUTES.products, icon: 'sidebarHub' },
@@ -121,13 +108,13 @@ const productLinks: { label: string; href: string; icon: IconName }[] = [
     </ul>
     <Button
       as="a"
-      href={checkoutPath('cs2Faceit')}
+      href={checkoutHref}
       variant="primary"
       size="sm"
       class="blog-sidebar__cta mt-2.5 w-full min-w-0 justify-start"
       aria-label={t.ui.checkoutAria}
     >
-      <span class="truncate">Buy CS2 FACEIT</span>
+      <span class="truncate">{checkoutLabel}</span>
       <Icon name="arrowRight" size={16} class="shrink-0" />
     </Button>
   </section>

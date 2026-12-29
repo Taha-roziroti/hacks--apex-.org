@@ -12,7 +12,10 @@ import {
 } from '../../utils/contentPages';
 import fs from 'node:fs';
 import path from 'node:path';
+import { getRelatedCs2BlogPosts } from '../../data/cs2BlogPosts';
 import { countMarkdownWords, formatBlogReadTime } from '../../utils/blogReadTime';
+import { blogSidebarCheckout } from '../../utils/blogCheckout';
+import { markdownHeadingOutline } from '../../utils/markdownOutline';
 
 export async function getStaticPaths() {
   const markdownArticles = await getBlogArticlePages();
@@ -40,12 +43,18 @@ const MarkdownContent = rendered.Content;
 const markdownJsonLd = buildContentPageJsonLd(markdownPage, { breadcrumbs: markdownBreadcrumbs });
 
 let markdownReadTime: string | undefined;
+let markdownSource = '';
 const mdPath = path.join(process.cwd(), 'content/pages/blog', `${slug}.md`);
 try {
-  markdownReadTime = formatBlogReadTime(countMarkdownWords(fs.readFileSync(mdPath, 'utf8')));
+  markdownSource = fs.readFileSync(mdPath, 'utf8');
+  markdownReadTime = formatBlogReadTime(countMarkdownWords(markdownSource));
 } catch {
   markdownReadTime = undefined;
 }
+
+const toc = markdownSource ? markdownHeadingOutline(markdownSource) : [];
+const related = await getRelatedCs2BlogPosts(slug, 3);
+const { href: checkoutHref, label: checkoutLabel } = blogSidebarCheckout(slug);
 ---
 
 <BaseLayout
@@ -54,7 +63,14 @@ try {
   ogType="article"
   jsonLd={markdownJsonLd}
 >
-  <ContentBlogArticle breadcrumbs={markdownBreadcrumbs} readTime={markdownReadTime}>
+  <ContentBlogArticle
+    breadcrumbs={markdownBreadcrumbs}
+    readTime={markdownReadTime}
+    toc={toc}
+    related={related}
+    checkoutHref={checkoutHref}
+    checkoutLabel={checkoutLabel}
+  >
     <MarkdownContent />
   </ContentBlogArticle>
 </BaseLayout>

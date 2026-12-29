@@ -55,5 +55,3 @@ The product listing provides two durations.
 
 - One-time lifetime access
 - $150
-
-[Purchase Skin Changer](/go/skin-changer/)

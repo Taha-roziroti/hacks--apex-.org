@@ -17,7 +17,6 @@ export const CHECKOUT_PATH_REDIRECTS = new Map(
     ['hwid-spoofer', CHECKOUT_URLS.hwidSpoofer],
     ['ugc', CHECKOUT_URLS.ugc],
     ['skin-changer', CHECKOUT_URLS.skinChanger],
-    ['dota-2', CHECKOUT_URLS.cs2Faceit],
   ].flatMap(([slug, url]) => go(slug).map((path) => [path, url])),
 );
 

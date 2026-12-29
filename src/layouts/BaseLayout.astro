@@ -14,7 +14,6 @@ import {
 } from '../config/seo';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import PurchaseProductDialog from '../components/PurchaseProductDialog.astro';
 import JsonLd from '../components/JsonLd.astro';
 
 interface Props {
@@ -145,7 +144,6 @@ const robotsContent = noindex
       <slot />
     </main>
     <Footer />
-    <PurchaseProductDialog />
     <script>
       import '../scripts/site.ts';
     </script>

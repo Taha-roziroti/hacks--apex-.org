@@ -38,5 +38,3 @@ The aimbot options belong to the CS2 FACEIT product.
 The main product page contains the version information, Windows requirements and access options.
 
 [Review the main CS2 FACEIT product](/cs2-faceit-cheats/)
-
-[Purchase CS2 FACEIT Cheats](/go/cs2-faceit/)
