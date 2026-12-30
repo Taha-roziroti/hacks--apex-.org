@@ -3,9 +3,9 @@ import { APEX_PRODUCT_HUB } from '../config/site';
 
 export const homeQuickStart = {
   eyebrow: 'Get oriented',
-  title: 'Three steps to the right listing',
+  title: 'Orientation shortcuts',
   subtitle:
-    'Use the products page to compare sections, read the FAQ for compatibility notes, then continue to checkout for the product you need.',
+    'Jump straight to products, open a single-topic guide, or continue to checkout without re-reading the full workflow below.',
   steps: [
     {
       num: '01',
@@ -25,7 +25,7 @@ export const homeQuickStart = {
       num: '03',
       title: 'Continue to checkout',
       desc: 'Use the listing link for your product or the checkout picker when you need Skin Changer or multiple options.',
-      linkLabel: 'Apex Legends Cheats',
+      linkLabel: 'Checkout for Apex Legends Cheats',
       linkHref: PRIMARY_CHECKOUT_PATH,
     },
   ],

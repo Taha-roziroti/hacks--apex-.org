@@ -17,7 +17,7 @@ The supplied copy emphasizes three ideas:
 2. **Hyper-V-based virtualization** — the installer targets a Hyper-V role during setup.  
 3. **Activation via service link** — activation completes through an encrypted service link, with stable broadband called out for activation and ongoing connectivity.
 
-That narrative is separate from how **[Loot ESP](/blog/apex-legends-loot-esp/)** or **[No Recoil](/blog/apex-legends-no-recoil/)** are titled. Cloud DMA answers “what infrastructure does the stack expect?” while the Apex section answers “which game feature names are bundled?”
+That narrative is separate from how **[Loot ESP feature guide](/blog/apex-legends-loot-esp/)** or **[No Recoil feature guide](/blog/apex-legends-no-recoil/)** are titled. Cloud DMA answers “what infrastructure does the stack expect?” while the Apex section answers “which game feature names are bundled?”
 
 ## Windows editions, firmware, and security features
 
@@ -30,7 +30,7 @@ The Cloud DMA product page on this site lists concrete system expectations. Use 
 - **Windows Pro, Enterprise, or Education recommended** for the Hyper-V portion (with a note to follow installer guidance for your edition)  
 - **HVCI, Core Isolation, TPM, and Secure Boot** identified as system requirements in the blog-aligned Cloud DMA copy  
 
-The [FAQ](/faq/) repeats several bullets—RAM and broadband among them—for readers who start in help center articles instead of the products markdown.
+The [Cloud DMA FAQ answers](/faq/) repeats several bullets—RAM and broadband among them—for readers who start in help center articles instead of the products markdown.
 
 Apex Legends Cheats separately lists **Windows 10 and Windows 11** without re-stating Hyper-V language. Treat those OS lines as **product-specific**: Cloud DMA carries the deeper virtualization story; Apex carries the feature-name catalog.
 
@@ -52,9 +52,9 @@ The seven ESP-style names, Aimbot, and No Recoil are enumerated only under Apex 
 
 Practical reading order for a new visitor:
 
-1. Skim [Player ESP](/blog/apex-legends-player-esp/) (or whichever feature name you care about) to learn how labels appear on `/products/`.  
-2. Read this Cloud DMA article and the live [Cloud DMA section](/products/#cloud-dma) before you assume a game-only purchase covers infrastructure.  
-3. Open [Support](/support/) or the [FAQ](/faq/) when checkout, delivery, or compatibility questions remain.
+1. Skim [Player ESP feature guide](/blog/apex-legends-player-esp/) (or whichever feature name you care about) to learn how labels appear on `/products/`.  
+2. Read this Cloud DMA article and the live [Cloud DMA section (also linked above)](/products/#cloud-dma) before you assume a game-only purchase covers infrastructure.  
+3. Open [Visit the Support hub](/support/) or the [FAQ (also linked above)](/faq/) when checkout, delivery, or compatibility questions remain.
 
 Infrastructure articles do not replace HWID guidance in the [HWID Spoofer section](/products/#hwid-spoofer), which mentions TPM 2.0 and Windows 10/11 (64-bit) on its own.
 

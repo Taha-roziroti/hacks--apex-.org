@@ -2,6 +2,11 @@ import type { IconName } from '../components/icons/types';
 import { checkoutPath, type CheckoutProduct } from '../config/checkout';
 import { productsSectionImageAlts } from './apexProductImages';
 import { APEX_PRODUCT_HUB } from '../config/site';
+import {
+  productCatalogAnchors,
+  productCheckoutAnchors,
+  productSectionAnchors,
+} from '../config/linkLabels';
 
 export interface ApexCatalogProduct {
   title: string;
@@ -18,6 +23,8 @@ export interface ApexCatalogProduct {
   variant?: 'essential' | 'popular' | 'limited';
   buyLabel: string;
   viewLabel: string;
+  /** Sidebar / compact nav — must differ from `title` when both link the same href. */
+  sidebarLabel: string;
 }
 
 export const apexProductHub = {
@@ -49,8 +56,9 @@ export const apexMainCatalogProduct: ApexCatalogProduct = {
   icon: 'coreProduct',
   sidebarIcon: 'sidebarElite',
   variant: 'popular',
-  buyLabel: 'Continue to listing',
-  viewLabel: 'Read product details',
+  buyLabel: productCheckoutAnchors.apexMain,
+  viewLabel: productCatalogAnchors.apexMain,
+  sidebarLabel: `Sidebar — ${productSectionAnchors.apexCheats}`,
 };
 
 export const cloudDmaCatalogProduct: ApexCatalogProduct = {
@@ -69,8 +77,9 @@ export const cloudDmaCatalogProduct: ApexCatalogProduct = {
   more: 2,
   icon: 'cpu',
   sidebarIcon: 'sidebarPro',
-  buyLabel: 'Continue to listing',
-  viewLabel: 'Read product details',
+  buyLabel: productCheckoutAnchors.cloudDma,
+  viewLabel: productCatalogAnchors.cloudDma,
+  sidebarLabel: `Sidebar — ${productSectionAnchors.cloudDma}`,
 };
 
 export const gameAccountsCatalogProduct: ApexCatalogProduct = {
@@ -89,8 +98,9 @@ export const gameAccountsCatalogProduct: ApexCatalogProduct = {
   more: 0,
   icon: 'users',
   sidebarIcon: 'sidebarUgc',
-  buyLabel: 'Continue to listing',
-  viewLabel: 'Read product details',
+  buyLabel: productCheckoutAnchors.ugc,
+  viewLabel: productCatalogAnchors.ugc,
+  sidebarLabel: `Sidebar — ${productSectionAnchors.gameAccounts}`,
 };
 
 export const hwidSpooferCatalogProduct: ApexCatalogProduct = {
@@ -108,8 +118,9 @@ export const hwidSpooferCatalogProduct: ApexCatalogProduct = {
   more: 0,
   icon: 'shieldCheck',
   sidebarIcon: 'sidebarHwid',
-  buyLabel: 'Continue to listing',
-  viewLabel: 'Read product details',
+  buyLabel: productCheckoutAnchors.hwidSpoofer,
+  viewLabel: productCatalogAnchors.hwidSpoofer,
+  sidebarLabel: `Sidebar — ${productSectionAnchors.hwidSpoofer}`,
 };
 
 export const skinChangerCatalogProduct: ApexCatalogProduct = {
@@ -127,8 +138,9 @@ export const skinChangerCatalogProduct: ApexCatalogProduct = {
   more: 0,
   icon: 'tag',
   sidebarIcon: 'sidebarSkin',
-  buyLabel: 'Continue to Skin Changer',
-  viewLabel: 'Open checkout picker',
+  buyLabel: productCheckoutAnchors.skinChanger,
+  viewLabel: productCatalogAnchors.skinChanger,
+  sidebarLabel: 'Sidebar — Skin Changer checkout route',
 };
 
 /** Products page sections (four) plus Skin Changer checkout card. */
@@ -170,12 +182,16 @@ export function apexCatalogSidebarLinks(): {
   icon: IconName;
 }[] {
   return [
-    { label: 'Products hub', href: APEX_PRODUCT_HUB, icon: 'sidebarHub' },
+    { label: `Sidebar — ${productSectionAnchors.productsHub}`, href: APEX_PRODUCT_HUB, icon: 'sidebarHub' },
     ...apexProductsOnProductsPage.map((product) => ({
-      label: product.title,
+      label: product.sidebarLabel,
       href: product.href,
       icon: product.sidebarIcon ?? product.icon,
     })),
-    { label: 'Skin Changer', href: skinChangerCatalogProduct.buyUrl, icon: 'sidebarSkin' },
+    {
+      label: skinChangerCatalogProduct.sidebarLabel,
+      href: skinChangerCatalogProduct.buyUrl,
+      icon: 'sidebarSkin',
+    },
   ];
 }

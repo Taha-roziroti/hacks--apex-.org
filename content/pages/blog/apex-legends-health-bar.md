@@ -43,27 +43,27 @@ Health Bar shares a subsection with labels that emphasize different subjects. Us
 
 | Nearby feature | Naming pattern |
 | --- | --- |
-| [Player ESP](/blog/apex-legends-player-esp/) | Player + ESP |
-| [Weapon ESP](/blog/apex-legends-weapon-esp/) | Weapon + ESP |
-| [Distance ESP](/blog/apex-legends-distance-esp/) | Distance + ESP |
+| [Player ESP feature guide](/blog/apex-legends-player-esp/) | Player + ESP |
+| [Weapon ESP feature guide](/blog/apex-legends-weapon-esp/) | Weapon + ESP |
+| [Distance ESP feature guide](/blog/apex-legends-distance-esp/) | Distance + ESP |
 | Health Bar | Health + Bar (no ESP suffix) |
 
-**[Skeleton ESP](/blog/apex-legends-skeleton-esp/)** and **[Box ESP](/blog/apex-legends-box-esp/)** describe structural or box-oriented wording in the title. **[Loot ESP](/blog/apex-legends-loot-esp/)** shifts attention to loot. None of the supplied sentences say Health Bar aggregates data from those other lines; they are simply adjacent list items.
+**[Skeleton ESP feature guide](/blog/apex-legends-skeleton-esp/)** and **[Box ESP feature guide](/blog/apex-legends-box-esp/)** describe structural or box-oriented wording in the title. **[Loot ESP feature guide](/blog/apex-legends-loot-esp/)** shifts attention to loot. None of the supplied sentences say Health Bar aggregates data from those other lines; they are simply adjacent list items.
 
-Players researching damage trades sometimes read Health Bar alongside **[No Recoil](/blog/apex-legends-no-recoil/)**, which is filed under **Aim and recoil features** rather than the ESP list. The products page keeps those headings separate even though both names belong to the same Apex Legends Cheats section.
+Players researching damage trades sometimes read Health Bar alongside **[No Recoil feature guide](/blog/apex-legends-no-recoil/)**, which is filed under **Aim and recoil features** rather than the ESP list. The products page keeps those headings separate even though both names belong to the same Apex Legends Cheats section.
 
 ## Windows, Cloud DMA, and purchase flow
 
 Operating-system support is stated once for the Apex Legends listing: Windows 10 and Windows 11. Health Bar does not introduce its own OS line.
 
-Cloud DMA documentation—Hyper-V provisioning, firmware virtualization, memory minimums, and named setup products—lives under [Cloud DMA](/products/#cloud-dma). Review that section independently when your cart includes infrastructure products; the Health Bar heading does not summarize Cloud DMA requirements.
+Cloud DMA documentation—Hyper-V provisioning, firmware virtualization, memory minimums, and named setup products—lives under [Cloud DMA product section](/products/#cloud-dma). Review that section independently when your cart includes infrastructure products; the Health Bar heading does not summarize Cloud DMA requirements.
 
 For checkout navigation, start on the products page to confirm copy, then follow the listing continue control or [`/checkout/`](/checkout/) as described in site-wide checkout guidance. Delivery and payment run through the external checkout flow; Apex Hacks does not host card forms on blog pages.
 
 ## Where to verify and dig deeper
 
 - Confirm the label on the [Apex Legends product details](/products/#apex-legends-cheats).  
-- Use the [FAQ](/faq/) filter for product topics to see the full ESP name list in one answer.  
+- Use the [FAQ product topics](/faq/) filter for product topics to see the full ESP name list in one answer.  
 - Open the [support hub](/support/) to reach FAQ, forum, and the rest of the feature guides.  
 
-Related reading when you are mapping the entire ESP group: [Box ESP](/blog/apex-legends-box-esp/) for box-oriented naming and [Distance ESP](/blog/apex-legends-distance-esp/) for distance-specific wording—each article covers a single line item so you can compare without duplicated boilerplate across slugs.
+Related reading when you are mapping the entire ESP group: [Box ESP feature guide (also linked above)](/blog/apex-legends-box-esp/) for box-oriented naming and [Distance ESP feature guide (also linked above)](/blog/apex-legends-distance-esp/) for distance-specific wording—each article covers a single line item so you can compare without duplicated boilerplate across slugs.

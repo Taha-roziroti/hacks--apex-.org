@@ -24,7 +24,7 @@ Rectangular outlines are a common way games and overlays frame entities—but Ap
 Responsible pre-purchase research therefore looks like:
 
 1. Open `#apex-legends-cheats` and confirm **Box ESP** is still named.  
-2. Note that it is distinct from **[Skeleton ESP](/blog/apex-legends-skeleton-esp/)**, the next line in the list.  
+2. Note that it is distinct from **[Skeleton ESP feature guide](/blog/apex-legends-skeleton-esp/)**, the next line in the list.  
 3. Record questions about behavior for post-checkout seller docs or support, not for invented blog detail.
 
 ## Side-by-side with Skeleton ESP and Player ESP
@@ -33,30 +33,30 @@ Box ESP and Skeleton ESP are consecutive lines in the ESP subsection. Their titl
 
 | Feature | Distinction in the published title |
 | --- | --- |
-| [Player ESP](/blog/apex-legends-player-esp/) | Names **players** as the subject |
+| [Player ESP feature guide](/blog/apex-legends-player-esp/) | Names **players** as the subject |
 | Box ESP | Names **box** as part of the label |
 | Skeleton ESP | Names **skeleton** as part of the label |
 
-The listing does not rank one as “better” or dependent on another. **[Distance ESP](/blog/apex-legends-distance-esp/)** adds a distance subject; **[Weapon ESP](/blog/apex-legends-weapon-esp/)** adds weapons. **[Health Bar](/blog/apex-legends-health-bar/)** uses bar terminology without an ESP suffix.
+The listing does not rank one as “better” or dependent on another. **[Distance ESP feature guide](/blog/apex-legends-distance-esp/)** adds a distance subject; **[Weapon ESP feature guide](/blog/apex-legends-weapon-esp/)** adds weapons. **[Health Bar feature guide](/blog/apex-legends-health-bar/)** uses bar terminology without an ESP suffix.
 
-If you are building a comparison spreadsheet before purchase, one row per exact feature name mirrors the products page and avoids accidental merging of Box ESP with unrelated options like **[Loot ESP](/blog/apex-legends-loot-esp/)**.
+If you are building a comparison spreadsheet before purchase, one row per exact feature name mirrors the products page and avoids accidental merging of Box ESP with unrelated options like **[Loot ESP feature guide](/blog/apex-legends-loot-esp/)**.
 
 ## Aim features live in a different subsection
 
-Aimbot and **[No Recoil](/blog/apex-legends-no-recoil/)** appear under **Aim and recoil features**. Box ESP never appears there. When someone says they want “ESP and recoil options,” they are describing **two headings** on the same product section, not a single combined feature.
+Aimbot and **[No Recoil feature guide](/blog/apex-legends-no-recoil/)** appear under **Aim and recoil features**. Box ESP never appears there. When someone says they want “ESP and recoil options,” they are describing **two headings** on the same product section, not a single combined feature.
 
-The [FAQ](/faq/) answer about ESP features lists Box ESP explicitly—useful when you want a second on-site confirmation without scrolling the full products markdown.
+The [ESP feature FAQ](/faq/) answer about ESP features lists Box ESP explicitly—useful when you want a second on-site confirmation without scrolling the full products markdown.
 
 ## Cloud DMA, checkout, and hub navigation
 
-Hyper-V-based setup, virtualization in firmware, and minimum RAM figures belong to [Cloud DMA](/products/#cloud-dma). Box ESP copy does not summarize those bullets.
+Hyper-V-based setup, virtualization in firmware, and minimum RAM figures belong to [Cloud DMA product section](/products/#cloud-dma). Box ESP copy does not summarize those bullets.
 
 When you are ready to purchase Apex Legends Cheats, use the products page continue control or the checkout paths documented site-wide (`/checkout/` picker and listing-specific routes). Blog articles describe labels; they do not process orders.
 
 Need a broader map?
 
-- [Support hub](/support/) for FAQ + forum + guides  
+- [Apex Hacks Support directory](/support/) for FAQ + forum + guides  
 - [Cloud DMA for Apex Legends](/blog/cloud-dma-apex-legends/) for infrastructure prose aligned with `#cloud-dma`  
-- [Player ESP](/blog/apex-legends-player-esp/) when you want the first ESP line explained in the same style  
+- [Player ESP feature guide (also linked above)](/blog/apex-legends-player-esp/) when you want the first ESP line explained in the same style  
 
 The canonical **Box ESP** string remains on the [full Apex Legends product listing](/products/#apex-legends-cheats).

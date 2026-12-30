@@ -240,6 +240,7 @@ export interface Translations {
     explore: string;
     exploreLinks: NavLink[];
     support: string;
+    external: string;
     legal: string;
     privacy: string;
     terms: string;

@@ -1,4 +1,5 @@
 import { resolveCheckoutHref } from '../config/checkout';
+import { decorateExternalLinksInHtml } from './externalLink';
 import { slugifyHeading } from './markdownHeadingIds';
 
 function stripHtml(text: string): string {
@@ -28,5 +29,11 @@ export function postProcessPageHtml(html: string): string {
     return id ? `<h2 id="${id}">${raw}</h2>` : `<h2>${raw}</h2>`;
   });
 
+  out = decorateExternalLinksInHtml(out);
   return out;
+}
+
+/** FAQ and other rich HTML that does not use full page markdown post-processing. */
+export function postProcessRichHtml(html: string): string {
+  return decorateExternalLinksInHtml(html);
 }

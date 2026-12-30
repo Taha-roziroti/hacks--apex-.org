@@ -5,11 +5,13 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import Icon from './icons/Icon.astro';
 import {
   apexSupportChannels,
+  apexSupportExternalLinks,
   apexSupportHubCopy,
   apexSupportShare,
   apexSupportSitemap,
   apexSupportTrust,
 } from '../data/apexSupportHub';
+import ExternalLink from './ExternalLink.astro';
 import type { BreadcrumbItem } from '../utils/schema';
 import { Button } from '@/components/starwind/button';
 import {
@@ -63,6 +65,26 @@ const copy = apexSupportHubCopy;
         ))
       }
     </ul>
+
+    <section class="support-hub__external" aria-labelledby="support-external-title">
+      <h2 id="support-external-title" class="support-hub__sitemap-title">
+        {apexSupportExternalLinks.title}
+      </h2>
+      <p class="support-hub__external-sub text-sm text-muted-foreground">
+        {apexSupportExternalLinks.subtitle}
+      </p>
+      <ul class="support-hub__external-links">
+        {
+          apexSupportExternalLinks.links.map((link) => (
+            <li>
+              <ExternalLink href={link.href} ariaLabel={link.ariaLabel}>
+                {link.label}
+              </ExternalLink>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
     <div class="support-hub__trust">
     <h2 class="support-hub__trust-heading">

@@ -37,26 +37,26 @@ Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, Loot ES
 **Aim and recoil features**  
 Aimbot, No Recoil
 
-No Recoil therefore complements—not replaces—labels like **[Weapon ESP](/blog/apex-legends-weapon-esp/)** or **[Player ESP](/blog/apex-legends-player-esp/)** at the catalog level. Weapon ESP names a weapon subject in the ESP list; No Recoil names a recoil subject under aim features. The listing does not draw arrows between them.
+No Recoil therefore complements—not replaces—labels like **[Weapon ESP feature guide](/blog/apex-legends-weapon-esp/)** or **[Player ESP feature guide](/blog/apex-legends-player-esp/)** at the catalog level. Weapon ESP names a weapon subject in the ESP list; No Recoil names a recoil subject under aim features. The listing does not draw arrows between them.
 
-If you are comparing “information about opponents” versus “recoil management,” you are really comparing **headings**, not a single merged feature. **[Health Bar](/blog/apex-legends-health-bar/)** and **[Distance ESP](/blog/apex-legends-distance-esp/)** stay in the ESP group even though they inform fights.
+If you are comparing “information about opponents” versus “recoil management,” you are really comparing **headings**, not a single merged feature. **[Health Bar feature guide](/blog/apex-legends-health-bar/)** and **[Distance ESP feature guide](/blog/apex-legends-distance-esp/)** stay in the ESP group even though they inform fights.
 
 ## Cloud DMA and purchase paths
 
-Recoil features do not include Cloud DMA setup bullets. Firmware virtualization, Hyper-V role notes, and RAM minimums are under [Cloud DMA](/products/#cloud-dma). When your stack includes both Apex Legends Cheats and Cloud DMA, read `#apex-legends-cheats` for game feature names and `#cloud-dma` for infrastructure copy—two sections, two checkout routes on the site catalog.
+Recoil features do not include Cloud DMA setup bullets. Firmware virtualization, Hyper-V role notes, and RAM minimums are under [Cloud DMA product section](/products/#cloud-dma). When your stack includes both Apex Legends Cheats and Cloud DMA, read `#apex-legends-cheats` for game feature names and `#cloud-dma` for infrastructure copy—two sections, two checkout routes on the site catalog.
 
 Feature blogs such as [Cloud DMA for Apex Legends](/blog/cloud-dma-apex-legends/) unpack the virtualization listing in article form; they do not change what the No Recoil heading claims.
 
 ## FAQ, support, and checkout discipline
 
-The [FAQ](/faq/) confirms Aimbot and No Recoil sit with the ESP names on the Apex Legends section—handy when you need a single answer to send a teammate.
+The [FAQ — aim and recoil topics](/faq/) confirms Aimbot and No Recoil sit with the ESP names on the Apex Legends section—handy when you need a single answer to send a teammate.
 
 Before paying:
 
 1. Re-open [Apex Legends product details](/products/#apex-legends-cheats) and locate **No Recoil** under the aim heading.  
-2. Visit [Support](/support/) if checkout or delivery questions remain after FAQ review.  
+2. Visit [Contact Support hub](/support/) if checkout or delivery questions remain after FAQ review.  
 3. Continue via listing checkout links or [`/checkout/`](/checkout/) following on-site checkout copy.
 
-For ESP-specific reading after No Recoil, pick the subject you care about—examples include [Loot ESP](/blog/apex-legends-loot-esp/) for loot wording and [Skeleton ESP](/blog/apex-legends-skeleton-esp/) for skeleton-in-title labels—without expecting those articles to document recoil settings.
+For ESP-specific reading after No Recoil, pick the subject you care about—examples include [Loot ESP feature guide](/blog/apex-legends-loot-esp/) for loot wording and [Skeleton ESP feature guide](/blog/apex-legends-skeleton-esp/) for skeleton-in-title labels—without expecting those articles to document recoil settings.
 
 The authoritative No Recoil entry remains on the [Apex Legends product section](/products/#apex-legends-cheats).

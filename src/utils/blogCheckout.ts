@@ -2,15 +2,18 @@ import {
   checkoutHrefForProduct,
   checkoutProductForBlogSlug,
 } from '../config/checkout';
+import { productCheckoutAnchors, productSectionAnchors } from '../config/linkLabels';
 
 export function blogSidebarCheckout(slug: string): { href: string; label: string } {
   const product = checkoutProductForBlogSlug(slug);
   const href = checkoutHrefForProduct(product);
   const labels: Record<string, string> = {
-    cloudDma: 'Continue to Cloud DMA',
-    picker: 'Choose a product',
-    apexMain: 'Continue to Apex Legends Cheats',
-    ugc: 'Continue to Game Accounts',
+    cloudDma: productCheckoutAnchors.cloudDma,
+    picker: productSectionAnchors.checkoutPicker,
+    apexMain: productCheckoutAnchors.apexMain,
+    ugc: productCheckoutAnchors.ugc,
+    hwidSpoofer: productCheckoutAnchors.hwidSpoofer,
+    skinChanger: productCheckoutAnchors.skinChanger,
   };
   const label =
     product === 'picker'

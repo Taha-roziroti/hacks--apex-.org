@@ -49,7 +49,9 @@ const replyCount = replies.length;
             <section class="forum-comments" aria-labelledby="forum-replies-heading">
               <header class="forum-comments__heading">
                 <h2 id="forum-replies-heading">
-                  Replies <span>({replyCount})</span>
+                  Community replies · {thread.footerTag}
+                  <span class="sr-only"> ({replyCount} posts)</span>
+                  <span aria-hidden="true"> ({replyCount})</span>
                 </h2>
                 <span>Archived discussion</span>
               </header>
@@ -81,8 +83,8 @@ const replyCount = replies.length;
 
             <p class="forum-thread-closed forum-thread-closed--footer" role="status">
               <Icon name="alert" size={15} aria-hidden="true" />
-              This thread is closed. For checkout or delivery help, use{' '}
-              <a href={ROUTES.support}>Support</a>.
+              This thread is closed. For checkout or delivery help, use the{' '}
+              <a href={ROUTES.support}>Support hub for orders</a>.
             </p>
 
             <div class="forum-post-actions forum-post-actions--detail mt-8">

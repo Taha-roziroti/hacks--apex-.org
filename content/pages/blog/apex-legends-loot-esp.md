@@ -7,7 +7,7 @@ schema: "BlogPosting"
 
 # Apex Legends Loot ESP
 
-Loot ESP closes out the ESP feature group on the [Apex Legends Cheats section](/products/#apex-legends-cheats). It is the only list item whose subject word is **Loot**, signaling that the published title concerns loot rather than enemy players, weapons, or skeleton-style framing. The products page names Loot ESP and places it after **[Skeleton ESP](/blog/apex-legends-skeleton-esp/)**; it does not enumerate weapon tiers, attachment types, or death box rules on-site.
+Loot ESP closes out the ESP feature group on the [Apex Legends Cheats section](/products/#apex-legends-cheats). It is the only list item whose subject word is **Loot**, signaling that the published title concerns loot rather than enemy players, weapons, or skeleton-style framing. The products page names Loot ESP and places it after **[Skeleton ESP feature guide](/blog/apex-legends-skeleton-esp/)**; it does not enumerate weapon tiers, attachment types, or death box rules on-site.
 
 ## Locating Loot ESP among the seven ESP labels
 
@@ -27,14 +27,14 @@ Loot ESP is the counterpoint to labels aimed at players and gunfights:
 
 | Feature | Subject hinted in the title |
 | --- | --- |
-| [Player ESP](/blog/apex-legends-player-esp/) | Players |
-| [Weapon ESP](/blog/apex-legends-weapon-esp/) | Weapons |
-| [Distance ESP](/blog/apex-legends-distance-esp/) | Distance |
+| [Player ESP feature guide](/blog/apex-legends-player-esp/) | Players |
+| [Weapon ESP feature guide](/blog/apex-legends-weapon-esp/) | Weapons |
+| [Distance ESP feature guide](/blog/apex-legends-distance-esp/) | Distance |
 | Loot ESP | Loot |
 
-The listing does not say loot information depends on enabling Player ESP first, or that Loot ESP replaces **[Box ESP](/blog/apex-legends-box-esp/)**. Treat them as separate rows in your purchase research.
+The listing does not say loot information depends on enabling Player ESP first, or that Loot ESP replaces **[Box ESP feature guide](/blog/apex-legends-box-esp/)**. Treat them as separate rows in your purchase research.
 
-**[Health Bar](/blog/apex-legends-health-bar/)** shares the ESP heading but uses different vocabulary—helpful when newcomers assume every line must end with “ESP.”
+**[Health Bar feature guide](/blog/apex-legends-health-bar/)** shares the ESP heading but uses different vocabulary—helpful when newcomers assume every line must end with “ESP.”
 
 ## Limits of the published Loot ESP description
 
@@ -53,22 +53,16 @@ If those details matter to your decision, wait for explicit product updates or s
 
 ## Pairing Loot ESP with No Recoil and Aimbot in research
 
-Loot ESP is about the **loot subject word** in the catalog. **[No Recoil](/blog/apex-legends-no-recoil/)** and Aimbot are filed under a different heading on the same Apex Legends section. Players planning loads often care about both loot knowledge and gun handling, but the products page still separates the headings—copy both names into your checklist without merging them into one imaginary feature.
+Loot ESP is about the **loot subject word** in the catalog. **[No Recoil feature guide](/blog/apex-legends-no-recoil/)** and Aimbot are filed under a different heading on the same Apex Legends section. Players planning loads often care about both loot knowledge and gun handling, but the products page still separates the headings—copy both names into your checklist without merging them into one imaginary feature.
 
-The [FAQ](/faq/) repeats the full ESP roll call, Loot ESP included, which is a quick audit when you have not opened the products markdown recently.
+The [Apex Hacks FAQ hub](/faq/) repeats the full ESP roll call, Loot ESP included, which is a quick audit when you have not opened the products markdown recently.
 
 ## Game Accounts, Cloud DMA, and checkout
 
-Loot ESP is part of Apex Legends Cheats, not the [Game Accounts](/products/#game-accounts) categories (ranked, leveled, starter). Account types are a different product block with rotating stock language.
+Loot ESP is part of Apex Legends Cheats, not the [Game Accounts product section](/products/#game-accounts) categories (ranked, leveled, starter). Account types are a different product block with rotating stock language.
 
-Cloud DMA infrastructure—single-PC Hyper-V provisioning, firmware virtualization, activation via service link—is documented under [Cloud DMA](/products/#cloud-dma). Read that section when your purchase path includes the infrastructure listing; Loot ESP bullets do not summarize it.
+Cloud DMA infrastructure—single-PC Hyper-V provisioning, firmware virtualization, activation via service link—is documented under [Cloud DMA product section](/products/#cloud-dma). Read that section when your purchase path includes the infrastructure listing; Loot ESP bullets do not summarize it.
 
-Checkout: confirm features on `/products/`, then use listing continue links or the [`/checkout/`](/checkout/) picker. Operational help routes through [Support](/support/) rather than forum posts when payment or delivery is involved.
+Checkout: confirm features on `/products/`, then use listing continue links or the [`/checkout/`](/checkout/) picker. Operational help routes through [Get Support for checkout issues](/support/) rather than forum posts when payment or delivery is involved.
 
-## Related guides
-
-- [Weapon ESP](/blog/apex-legends-weapon-esp/) when loadout weapons are the focus of your name comparison  
-- [Distance ESP](/blog/apex-legends-distance-esp/) for the distance-subject label  
-- [Game account types](/blog/game-account-types/) if you are shopping accounts instead of the Apex Legends feature bundle  
-
-Confirm the live title on the [Apex Legends product listing](/products/#apex-legends-cheats) before you treat any off-site summary as current.
+Before checkout, re-open the [Apex Legends product listing](/products/#apex-legends-cheats) so feature names match the live catalog.

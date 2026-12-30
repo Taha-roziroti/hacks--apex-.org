@@ -21,8 +21,8 @@ export const homeFeaturesSection = {
 
 export const homeFeatureBentoItems: HomeFeatureBentoItem[] = [
   {
-    title: 'Apex Legends products',
-    subtitle: 'Four listings on one page',
+    title: 'Four catalogs, one hub',
+    subtitle: 'Apex Legends Cheats plus utilities',
     desc: 'Apex Legends Cheats, Cloud DMA, Game Accounts, and HWID Spoofer each have a dedicated section with the supplied features, compatibility notes, and checkout links.',
     bullets: [
       'ESP features from Player ESP through Loot ESP, plus Aimbot and No Recoil',

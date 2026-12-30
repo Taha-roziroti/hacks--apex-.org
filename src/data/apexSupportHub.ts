@@ -2,12 +2,13 @@ import type { IconName } from '../components/icons/types';
 import { CHECKOUT_PICKER_PATH } from '../config/checkout';
 import { APEX_PRODUCT_HUB, SITE_URL } from '../config/site';
 import { ROUTES } from '../utils/path';
+import { siteExternalReferenceLinks } from '../config/externalLinks';
 
 export const apexSupportHubCopy = {
-  eyebrow: 'Support',
-  title: 'Apex Hacks Support — Products, HWID & Checkout Help',
+  eyebrow: 'Support hub',
+  title: 'Product help before checkout',
   subtitle:
-    'Self-serve answers first—FAQ, product pages, forum threads, and feature guides cover Windows requirements, Cloud DMA setup, and checkout questions.',
+    'Route yourself through FAQ, listings, forum archives, and feature guides without opening a ticket for basic listing questions.',
 } as const;
 
 export interface SupportChannelCard {
@@ -79,7 +80,7 @@ export interface SupportSitemapLink {
 }
 
 export const apexSupportSitemap = {
-  title: 'Shop Apex cheats & guides',
+  title: 'On-site shortcuts',
   columns: [
     [
       { label: 'Apex Legends Cheats section', href: `${APEX_PRODUCT_HUB}#apex-legends-cheats` },
@@ -102,6 +103,22 @@ export const apexSupportSitemap = {
 
 const supportShareUrl = encodeURIComponent(`${SITE_URL}/support/`);
 const supportShareText = encodeURIComponent('Apex Hacks Support — product help and checkout');
+
+const supportExternalLabels = [
+  'EA — Apex Legends overview',
+  'Steam — Apex Legends store page',
+  'Microsoft — Windows 11 requirements',
+  'Microsoft — Enable Hyper-V',
+] as const;
+
+export const apexSupportExternalLinks = {
+  title: 'Official game & platform references',
+  subtitle: 'Outbound links to publishers, stores, and Microsoft documentation cited in FAQ answers.',
+  links: siteExternalReferenceLinks.map((entry, index) => ({
+    ...entry,
+    label: supportExternalLabels[index] ?? entry.label,
+  })),
+} as const;
 
 export const apexSupportShare = {
   title: 'Share',

@@ -4,6 +4,7 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import SectionHeader from './SectionHeader.astro';
 import Icon from './icons/Icon.astro';
 import type { BreadcrumbItem } from '../utils/schema';
+import { postProcessRichHtml } from '../utils/markdownPostProcess';
 import {
   Accordion,
   AccordionContent,
@@ -158,7 +159,7 @@ const renderFilters = showFilters && filters.length > 1;
         data-faq-list
       >
         {items.map((faq, i) => (
-          <div data-faq-topic={faq.topic}>
+          <div id={faq.id} data-faq-topic={faq.topic} class="scroll-mt-28">
             <AccordionItem
               value={`faq-${i}`}
               class:list={[
@@ -188,7 +189,7 @@ const renderFilters = showFilters && filters.length > 1;
               >
                 <div
                   class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground"
-                  set:html={faq.aHtml ?? faq.a}
+                  set:html={postProcessRichHtml(faq.aHtml ?? faq.a)}
                 />
               </AccordionContent>
             </AccordionItem>

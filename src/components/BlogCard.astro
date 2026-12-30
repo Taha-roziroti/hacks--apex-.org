@@ -41,7 +41,7 @@ const href = blogPostPath(post.slug);
 const timestamp = getBlogPostTimestamp(post.date);
 const readMinutes = getBlogReadMinutes(post.readTime);
 const tagIcon: IconName = blogTagIcons[post.tag] ?? 'tag';
-const imageAlt = blogPostImageAlt(post.slug) ?? '';
+const imageAlt = blogPostImageAlt(post.slug) ?? `${post.title} — guide cover image`;
 const readCta = post.readLabel ?? t.blog.read;
 ---
 

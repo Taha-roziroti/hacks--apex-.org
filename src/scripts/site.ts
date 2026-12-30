@@ -54,6 +54,32 @@ function initInPageScroll() {
   });
 }
 
+function initExternalLinks() {
+  const origin = window.location.origin;
+
+  document.querySelectorAll<HTMLAnchorElement>('main a[href]').forEach((anchor) => {
+    const href = anchor.getAttribute('href') ?? '';
+    if (!/^https?:\/\//i.test(href)) return;
+
+    let external = true;
+    try {
+      external = new URL(href).origin !== origin;
+    } catch {
+      return;
+    }
+    if (!external) return;
+
+    if (!anchor.hasAttribute('target')) {
+      anchor.setAttribute('target', '_blank');
+    }
+
+    const relParts = new Set((anchor.getAttribute('rel') ?? '').split(/\s+/).filter(Boolean));
+    relParts.add('noopener');
+    relParts.add('noreferrer');
+    anchor.setAttribute('rel', [...relParts].join(' '));
+  });
+}
+
 function initSkipLink() {
   document.querySelectorAll<HTMLElement>('[data-skip-to-main]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -95,6 +121,7 @@ function bootSite() {
   initFaqFilters();
   initNavHighlight();
   initInPageScroll();
+  initExternalLinks();
   initSkipLink();
   initScrollReveal();
 }
@@ -106,5 +133,6 @@ if (document.readyState === 'loading') {
 }
 
 document.addEventListener('astro:after-swap', () => {
+  initExternalLinks();
   initScrollReveal();
 });

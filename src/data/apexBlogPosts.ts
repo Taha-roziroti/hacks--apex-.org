@@ -91,8 +91,11 @@ const blogFeatureImageAlts: Record<string, string> = {
   'game-account-types': productsSectionImageAlts.gameAccounts,
 };
 
-export function blogPostImageAlt(slug: string): string | undefined {
-  return blogFeatureImageAlts[slug];
+export function blogPostImageAlt(slug: string): string {
+  return (
+    blogFeatureImageAlts[slug] ??
+    `Apex Hacks guide illustration for ${slug.replace(/^apex-legends-/, '').replace(/-/g, ' ')}`
+  );
 }
 
 function toBlogPost(entry: ContentPageEntry): BlogPost | null {

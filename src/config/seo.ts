@@ -1,5 +1,6 @@
 import { t } from '../i18n';
 import { SITE_DOMAIN as INDEXNOW_HOST_NAME } from './site';
+import { siteSocialProfileUrls } from './externalLinks';
 import { getPageSeoEntry } from './pageSeo';
 import { APEX_IMAGE_PLACEHOLDER } from '../data/apexProductImages';
 
@@ -17,11 +18,11 @@ export const TWITTER_CREATOR = import.meta.env.PUBLIC_TWITTER_CREATOR as string 
 /** Comma-separated profile URLs (X, YouTube, etc.) for Organization sameAs. */
 export function getOrganizationSameAs(): string[] {
   const raw = import.meta.env.PUBLIC_ORG_SAME_AS as string | undefined;
-  if (!raw?.trim()) return [];
-  return raw
+  const fromEnv = (raw ?? '')
     .split(',')
     .map((entry) => entry.trim())
     .filter(Boolean);
+  return [...new Set([...fromEnv, ...siteSocialProfileUrls].filter(Boolean))];
 }
 
 export const INDEXNOW_KEY = import.meta.env.INDEXNOW_KEY as string | undefined;

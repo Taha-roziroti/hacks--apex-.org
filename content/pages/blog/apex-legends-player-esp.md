@@ -7,7 +7,7 @@ schema: "BlogPosting"
 
 # Apex Legends Player ESP
 
-Player ESP is the first ESP-style entry named on the [Apex Legends Cheats section](/products/#apex-legends-cheats). The label tells you the *subject* of the feature—other players—before you read any of the sibling lines in the same list. This guide walks through how that name appears on the products page, how it differs from the other ESP options, and what the listing does **not** spell out so you are not guessing at undocumented behavior.
+Player ESP is the first ESP-style entry named on the [Apex Legends Cheats section](/products/#apex-legends-cheats). The label tells you the *subject* of the feature—other players—before you read any of the sibling lines in the same list. This guide walks through how that name appears on the products page, how it differs from the other ESP options, and what the listing does **not** spell out so you are not guessing at undocumented behavior. For the base PC game itself, see the [Steam store page for Apex Legends](https://store.steampowered.com/app/1172470/Apex_Legends/) or the [official EA game page](https://www.ea.com/games/apex-legends).
 
 ## How to find Player ESP on the products page
 
@@ -31,20 +31,20 @@ The Apex Legends block lists seven ESP-related names. Player ESP is the only one
 
 | Feature name | What the name highlights |
 | --- | --- |
-| [Weapon ESP](/blog/apex-legends-weapon-esp/) | Weapons as the subject |
-| [Health Bar](/blog/apex-legends-health-bar/) | Health information (bar-style label) |
-| [Distance ESP](/blog/apex-legends-distance-esp/) | Distance as the subject |
-| [Box ESP](/blog/apex-legends-box-esp/) | Box-style labeling in the name |
-| [Skeleton ESP](/blog/apex-legends-skeleton-esp/) | Skeleton in the feature title |
-| [Loot ESP](/blog/apex-legends-loot-esp/) | Loot as the subject |
+| [Weapon ESP feature guide](/blog/apex-legends-weapon-esp/) | Weapons as the subject |
+| [Health Bar feature guide](/blog/apex-legends-health-bar/) | Health information (bar-style label) |
+| [Distance ESP feature guide](/blog/apex-legends-distance-esp/) | Distance as the subject |
+| [Box ESP feature guide](/blog/apex-legends-box-esp/) | Box-style labeling in the name |
+| [Skeleton ESP feature guide](/blog/apex-legends-skeleton-esp/) | Skeleton in the feature title |
+| [Loot ESP feature guide](/blog/apex-legends-loot-esp/) | Loot as the subject |
 
-Reading the list top to bottom is a quick sanity check: you are looking at **seven distinct labels**, not one feature repeated seven times. Player ESP is the anchor for “player-focused” wording; [Skeleton ESP](/blog/apex-legends-skeleton-esp/) and [Box ESP](/blog/apex-legends-box-esp/) are separate lines even though all three sit in the player-combat neighborhood of a match.
+Reading the list top to bottom is a quick sanity check: you are looking at **seven distinct labels**, not one feature repeated seven times. Player ESP is the anchor for “player-focused” wording; [Skeleton ESP feature guide (also linked above)](/blog/apex-legends-skeleton-esp/) and [Box ESP feature guide (also linked above)](/blog/apex-legends-box-esp/) are separate lines even though all three sit in the player-combat neighborhood of a match.
 
 **Health Bar** is listed among the ESP features but uses different wording—no “ESP” suffix—which is another reason to copy names verbatim from `/products/`.
 
 ## Cloud DMA, checkout, and where to go next
 
-**Cloud DMA** is documented in its own products section ([Cloud DMA](/products/#cloud-dma)): Hyper-V-based provisioning on one PC, firmware virtualization, RAM figures, and named setup products. That infrastructure listing is separate from the Apex Legends feature bullets. Before you continue to checkout, read both sections if your purchase path includes more than the game listing alone.
+**Cloud DMA** is documented in its own products section ([Cloud DMA product section](/products/#cloud-dma)): Hyper-V-based provisioning on one PC, firmware virtualization, RAM figures, and named setup products. That infrastructure listing is separate from the Apex Legends feature bullets. Before you continue to checkout, read both sections if your purchase path includes more than the game listing alone.
 
 On Apex Hacks, checkout routes through internal paths such as [`/checkout/`](/checkout/) and product-specific continue links on the products page; payment processing happens in the external flow described on-site, not on the blog.
 
@@ -52,6 +52,6 @@ Useful next stops:
 
 - Full feature inventory in the [FAQ entry for listed Apex Legends features](/faq/).
 - The [Apex Hacks support hub](/support/) for FAQ, forum, and guide links in one place.
-- Sibling guides such as [Weapon ESP](/blog/apex-legends-weapon-esp/) when you need the same “how to read the label” treatment for another line item.
+- Sibling guides such as [Weapon ESP feature guide (also linked above)](/blog/apex-legends-weapon-esp/) when you need the same “how to read the label” treatment for another line item.
 
 When your question is strictly “Is Player ESP named on the product page?” the answer is yes—open the [Apex Legends product details](/products/#apex-legends-cheats) and match the **Player ESP** heading under **ESP features**.

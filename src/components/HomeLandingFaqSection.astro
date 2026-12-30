@@ -1,26 +1,47 @@
 ---
-import FaqSection from './FaqSection.astro';
-import {
-  CONTEXTUAL_FAQ_SECTION_COPY,
-  faqFilterTopicsForItems,
-  getLandingFaqs,
-  SITE_FAQ_FILTER_TOPICS,
-  SITE_FAQ_TOPIC_LABELS,
-} from '../data/faq';
+import { Button } from '@/components/starwind/button';
+import Icon from './icons/Icon.astro';
+import { ROUTES } from '../utils/path';
 
-const landingFaqs = getLandingFaqs();
-const filterTopics = faqFilterTopicsForItems(landingFaqs);
+const topics = [
+  { label: 'Apex Legends feature names', href: `${ROUTES.faq}#apex-features` },
+  { label: 'Windows & Cloud DMA requirements', href: `${ROUTES.faq}#cloud-dma-system` },
+  { label: 'Checkout paths per product', href: `${ROUTES.faq}#checkout-flow` },
+];
 ---
 
-<FaqSection
+<section
   id="faq"
-  items={landingFaqs}
-  eyebrow={CONTEXTUAL_FAQ_SECTION_COPY.eyebrow}
-  title={CONTEXTUAL_FAQ_SECTION_COPY.title}
-  subtitle={CONTEXTUAL_FAQ_SECTION_COPY.subtitle}
-  titleId="faq-title"
-  showFilters
-  filterTopics={filterTopics.length > 1 ? filterTopics : SITE_FAQ_FILTER_TOPICS}
-  topicLabels={SITE_FAQ_TOPIC_LABELS}
-  centered
-/>
+  class="border-b border-border bg-background py-16 md:py-24"
+  aria-labelledby="home-faq-title"
+>
+  <div class="site-container mx-auto max-w-3xl text-center">
+    <p class="section-header__eyebrow">FAQ</p>
+    <h2 id="home-faq-title" class="section-header__title">Listing answers live on the FAQ page</h2>
+    <p class="section-header__subtitle mx-auto mt-3">
+      The homepage does not repeat full Q&amp;A blocks—open the FAQ for every compatibility, Cloud DMA, and checkout answer.
+    </p>
+  </div>
+
+  <ul class="mx-auto mt-10 flex max-w-xl flex-col gap-3 px-5">
+    {
+      topics.map((topic) => (
+        <li>
+          <a
+            href={topic.href}
+            class="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary"
+          >
+            {topic.label}
+            <Icon name="arrowRight" size={16} class="shrink-0 text-primary" aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-8 text-center">
+    <Button as="a" href={ROUTES.faq} variant="outline" class="rounded-xl">
+      Open full FAQ
+    </Button>
+  </p>
+</section>

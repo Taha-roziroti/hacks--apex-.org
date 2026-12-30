@@ -34,7 +34,7 @@ const productLinks = apexCatalogSidebarLinks();
   {
     toc.length > 0 && (
       <section class="blog-sidebar__block" aria-labelledby="blog-sidebar-toc-title">
-        <h2 id="blog-sidebar-toc-title" class="blog-sidebar__heading">
+        <p id="blog-sidebar-toc-title" class="blog-sidebar__heading" role="heading" aria-level="2">
           <Icon name="layers" size={14} class="text-primary" aria-hidden="true" />
           <span class="blog-sidebar__heading-text">In this article</span>
           {tocCount > 0 && (
@@ -42,7 +42,7 @@ const productLinks = apexCatalogSidebarLinks();
               {tocCount}
             </Badge>
           )}
-        </h2>
+        </p>
         <nav aria-label="Table of contents">
           <ul class="blog-sidebar__toc-list" data-blog-toc>
             {toc.map((item) => (
@@ -66,10 +66,10 @@ const productLinks = apexCatalogSidebarLinks();
   {
     related.length > 0 && (
       <section class="blog-sidebar__block" aria-labelledby="blog-sidebar-related-title">
-        <h2 id="blog-sidebar-related-title" class="blog-sidebar__heading">
+        <p id="blog-sidebar-related-title" class="blog-sidebar__heading" role="heading" aria-level="2">
           <Icon name="navBlog" size={14} class="text-primary" aria-hidden="true" />
-          Related guides
-        </h2>
+          More from the blog
+        </p>
         <ul class="blog-sidebar__list">
           {related.map((item) => (
             <li>
@@ -85,10 +85,10 @@ const productLinks = apexCatalogSidebarLinks();
   }
 
   <section class="blog-sidebar__block blog-sidebar__block--shop" aria-labelledby="blog-sidebar-products-title">
-    <h2 id="blog-sidebar-products-title" class="blog-sidebar__heading">
+    <p id="blog-sidebar-products-title" class="blog-sidebar__heading" role="heading" aria-level="2">
       <Icon name="navProducts" size={14} class="text-primary" aria-hidden="true" />
-      Our products
-    </h2>
+      Jump to product sections
+    </p>
     <ul class="blog-sidebar__list">
       {productLinks.map((link) => (
         <li>
