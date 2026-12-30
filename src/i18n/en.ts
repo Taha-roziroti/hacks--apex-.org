@@ -142,6 +142,8 @@ export const en: Translations = {
     latestTitle: 'Latest articles',
     latestSubtitle: 'Open the guide that matches the feature or product section you are researching.',
     filterAll: 'All articles',
+    filterFeatures: 'Features',
+    filterGuides: 'Guides',
     sortLabel: 'Sort by',
     sortNewest: 'Newest first',
     sortOldest: 'Oldest first',

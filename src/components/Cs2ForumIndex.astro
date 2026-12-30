@@ -8,6 +8,7 @@ import {
   apexForumHubCopy,
   type ApexForumThread,
 } from '../data/apexForum';
+import { SITE_DOMAIN } from '../config/site';
 import type { BreadcrumbItem } from '../utils/schema';
 import { ROUTES } from '../utils/path';
 
@@ -20,6 +21,7 @@ const { breadcrumbs, threads } = Astro.props;
 const { eyebrow, titleLead, titleAccent, subtitle, supportHref } = apexForumHubCopy;
 const discussionCount = threads.length;
 const topicCount = apexForumCategories.length;
+const year = new Date().getFullYear();
 ---
 
 <section class="forum-page py-8 md:py-12" data-forum-hub>
@@ -76,7 +78,7 @@ const topicCount = apexForumCategories.length;
           }
         </div>
 
-        <p class="forum-results-count" data-forum-results-count></p>
+        <p class="forum-results-count" data-forum-results-count aria-live="polite"></p>
 
         <div class="forum-post-list" data-forum-list>
           {
@@ -93,19 +95,38 @@ const topicCount = apexForumCategories.length;
                 data-discussed={thread.discussedScore}
                 data-upvotes={thread.upvotes}
               >
+                <div
+                  class="forum-vote"
+                  data-forum-card-slug={thread.slug}
+                  data-upvotes={thread.upvotes}
+                >
+                  <button type="button" data-vote-up aria-label="Upvote this discussion">
+                    <Icon name="chevronDown" size={18} />
+                  </button>
+                  <strong data-vote-count>{thread.upvotes}</strong>
+                  <button type="button" disabled aria-hidden="true" tabindex="-1">
+                    <Icon name="chevronDown" size={18} />
+                  </button>
+                </div>
                 <div class="forum-post-card__body">
                   <div class="forum-post-meta">
                     <span class={`forum-community-avatar tone-${thread.category.tone}`}>
                       <Icon name={thread.category.icon} size={15} />
                     </span>
                     <span class="forum-community-name">c/{thread.category.id}</span>
-                    <span>·</span>
+                    <span aria-hidden="true">·</span>
                     <span>{thread.author}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{thread.age}</span>
                   </div>
                   <a href={thread.href} class="forum-post-title">{thread.title}</a>
                   <p class="forum-post-excerpt">{thread.excerpt}</p>
                   <div class="forum-post-actions">
                     <span class={`forum-flair tone-${thread.category.tone}`}>{thread.footerTag}</span>
+                    <span class="forum-post-comments" aria-label={`${thread.commentsCount} comments`}>
+                      <Icon name="messageCircle" size={14} />
+                      {thread.commentsCount} comment{thread.commentsCount === 1 ? '' : 's'}
+                    </span>
                     <a href={thread.href}>
                       Read thread <Icon name="arrowRight" size={14} />
                     </a>
@@ -124,8 +145,8 @@ const topicCount = apexForumCategories.length;
           <div class="forum-side-card__banner" />
           <div class="forum-about__content">
             <div class="forum-about__title">
-              <span class="forum-community-avatar forum-community-avatar--brand tone-purple">AP</span>
-              <h2>Feature discussions</h2>
+              <span class="forum-community-avatar forum-community-avatar--brand tone-purple">AH</span>
+              <h2>Apex Hacks community</h2>
             </div>
             <p>
               Site-authored threads for each named Apex Legends feature, aligned with the products page
@@ -133,10 +154,10 @@ const topicCount = apexForumCategories.length;
             </p>
             <div class="forum-stats">
               <span>
-                <i /> <b>{discussionCount}</b> discussions
+                <i aria-hidden="true" /> <b>{discussionCount}</b> discussions
               </span>
               <span>
-                <i /> <b>{topicCount}</b> topics
+                <i aria-hidden="true" /> <b>{topicCount}</b> topics
               </span>
             </div>
             <a href={supportHref} class="forum-join">
@@ -158,7 +179,7 @@ const topicCount = apexForumCategories.length;
                     </span>
                     <span>
                       <b>{cat.label}</b>
-                      <small>c/{cat.id}</small>
+                      <small>c/{cat.id} · {cat.sublabel}</small>
                     </span>
                     <Icon name="chevronRight" size={16} />
                   </button>
@@ -179,10 +200,9 @@ const topicCount = apexForumCategories.length;
         </section>
 
         <p class="forum-sidebar-foot">
-          <a href={ROUTES.about}>About</a> · <a href={ROUTES.privacy}>Privacy</a> ·{' '}
-          <a href={ROUTES.terms}>Terms</a>
+          <a href={ROUTES.privacy}>Privacy</a> · <a href={ROUTES.terms}>Terms</a>
           <br />
-          CS Hacks reference forum
+          © {year} {SITE_DOMAIN}
         </p>
       </aside>
     </div>
@@ -210,5 +230,15 @@ const topicCount = apexForumCategories.length;
 
   .forum-community-list button:hover {
     background: var(--muted);
+  }
+
+  .forum-post-comments {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.42rem 0.62rem;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    font-weight: 700;
   }
 </style>

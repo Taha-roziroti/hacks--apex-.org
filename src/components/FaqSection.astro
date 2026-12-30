@@ -9,6 +9,12 @@ import {
   AccordionTrigger,
 } from '@/components/starwind/accordion';
 
+interface TopicsBlockCopy {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+}
+
 interface Props {
   items: SiteFaqItem[];
   eyebrow?: string;
@@ -23,6 +29,9 @@ interface Props {
   id?: string;
   class?: string;
   topicLabels?: Partial<Record<FaqTopic, string>>;
+  hubLayout?: boolean;
+  pageTitleTag?: 'h1' | 'h2';
+  topicsBlock?: TopicsBlockCopy;
 }
 
 const {
@@ -38,22 +47,28 @@ const {
   id: sectionId,
   class: className,
   topicLabels: topicLabelsOverride,
+  hubLayout = false,
+  pageTitleTag = 'h2',
+  topicsBlock,
 } = Astro.props;
 
 const defaultTopicLabels: Record<FaqTopic, string> = {
   all: 'All',
   plans: 'Plans',
-  esp: 'Map hack / ESP',
+  esp: 'ESP / Visuals',
   scripts: 'Scripts',
   safety: 'Safety',
   products: 'Products',
   blog: 'Blog',
   setup: 'Setup',
+  compatibility: 'Compatibility',
+  accounts: 'Accounts',
 };
 
 const topicLabels = { ...defaultTopicLabels, ...topicLabelsOverride };
 
 const filters = filterTopics ?? (['all', 'plans', 'esp', 'scripts', 'safety', 'products'] as FaqTopic[]);
+const renderFilters = showFilters && filters.length > 1;
 ---
 
 <section
@@ -63,63 +78,110 @@ const filters = filterTopics ?? (['all', 'plans', 'esp', 'scripts', 'safety', 'p
   data-faq-section={showFilters ? '' : undefined}
 >
   <div class="mx-auto max-w-6xl px-5">
-    <div class:list={[contentAlign === 'center' && 'mx-auto max-w-3xl', contentAlign === 'left' && 'product-detail__narrow max-w-3xl']}>
-    <SectionHeader
-      eyebrow={eyebrow}
-      title={title}
-      desc={subtitle}
-      titleId={titleId}
-      centered={centered}
-    />
+    <div
+      class:list={[
+        hubLayout && 'faq-page__inner',
+        !hubLayout && contentAlign === 'center' && 'mx-auto max-w-3xl',
+        !hubLayout && contentAlign === 'left' && 'product-detail__narrow max-w-3xl',
+      ]}
+    >
+      <SectionHeader
+        eyebrow={eyebrow}
+        title={title}
+        desc={subtitle}
+        titleId={titleId}
+        centered={centered && !hubLayout}
+        headingTag={pageTitleTag}
+        wide={hubLayout}
+      />
 
-    {
-      showFilters && (
-        <div
-          class:list={[
-            'mt-8 flex flex-wrap gap-2',
-            contentAlign === 'center' ? 'justify-center' : 'justify-start',
-          ]}
-          data-faq-filters
-        >
-          {filters.map((topic, i) => (
-            <button
-              type="button"
-              class:list={[
-                'faq-filter-chip rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground',
-                { 'is-active': i === 0 },
-              ]}
-              data-faq-filter={topic}
-            >
-              {topicLabels[topic]}
-            </button>
-          ))}
-        </div>
-      )
-    }
+      {
+        topicsBlock ? (
+          <div class="faq-page__topics mt-10 md:mt-12">
+            <SectionHeader
+              eyebrow={topicsBlock.eyebrow}
+              title={topicsBlock.title}
+              desc={topicsBlock.subtitle}
+              centered={false}
+              wide
+            />
+          </div>
+        ) : null
+      }
 
-    <Accordion type="single" collapsible class="faq-accordion mt-8 w-full space-y-3" data-faq-list>
-      {items.map((faq, i) => (
-        <div data-faq-topic={faq.topic}>
-          <AccordionItem
-            value={`faq-${i}`}
-            class="faq-accordion__item overflow-hidden rounded-xl border border-border bg-card shadow-sm"
+      {
+        renderFilters && (
+          <div
+            class:list={[
+              'flex flex-wrap gap-2',
+              topicsBlock ? 'mt-6' : 'mt-8',
+              contentAlign === 'center' && !hubLayout ? 'justify-center' : 'justify-start',
+            ]}
+            data-faq-filters
           >
-            <AccordionTrigger class="faq-accordion__trigger px-4 py-4 text-left hover:no-underline sm:px-5">
-              <span class="flex items-center gap-2">
-                <Icon name={faq.icon} size={16} class="shrink-0" />
-                <span>{faq.q}</span>
-              </span>
-            </AccordionTrigger>
-            <AccordionContent class="faq-accordion__content px-4 pb-5 sm:px-5">
-              <div
-                class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground"
-                set:html={faq.aHtml ?? faq.a}
-              />
-            </AccordionContent>
-          </AccordionItem>
-        </div>
-      ))}
-    </Accordion>
+            {filters.map((topic, i) => (
+              <button
+                type="button"
+                class:list={[
+                  'faq-filter-chip rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground',
+                  { 'is-active': i === 0 },
+                ]}
+                data-faq-filter={topic}
+              >
+                {topicLabels[topic]}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      <Accordion
+        type="single"
+        collapsible
+        class:list={[
+          'faq-accordion mt-8 w-full space-y-3',
+          hubLayout && 'faq-accordion--hub',
+        ]}
+        data-faq-list
+      >
+        {items.map((faq, i) => (
+          <div data-faq-topic={faq.topic}>
+            <AccordionItem
+              value={`faq-${i}`}
+              class:list={[
+                'faq-accordion__item overflow-hidden',
+                hubLayout
+                  ? ''
+                  : 'rounded-xl border border-border bg-card shadow-sm',
+              ]}
+            >
+              <AccordionTrigger
+                class:list={[
+                  'faq-accordion__trigger text-left hover:no-underline',
+                  hubLayout ? '' : 'px-4 py-4 sm:px-5',
+                ]}
+              >
+                <span class="flex w-full items-center gap-3 pr-2">
+                  <Icon
+                    name={faq.icon}
+                    size={18}
+                    class="shrink-0 text-muted-foreground"
+                  />
+                  <span class="min-w-0 flex-1 text-foreground">{faq.q}</span>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent
+                class:list={['faq-accordion__content', hubLayout ? '' : 'px-4 pb-5 sm:px-5']}
+              >
+                <div
+                  class="prose prose-sm dark:prose-invert max-w-none text-muted-foreground"
+                  set:html={faq.aHtml ?? faq.a}
+                />
+              </AccordionContent>
+            </AccordionItem>
+          </div>
+        ))}
+      </Accordion>
     </div>
   </div>
 </section>

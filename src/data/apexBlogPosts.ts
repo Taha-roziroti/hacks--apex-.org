@@ -11,6 +11,22 @@ import {
 
 const blogContentDir = path.join(process.cwd(), 'content/pages/blog');
 
+const PRODUCT_GUIDE_SLUGS = new Set(['cloud-dma-apex-legends', 'game-account-types']);
+
+/** Display dates for sort badges (newest first in listing). */
+const BLOG_DATE_ISO: Record<string, string> = {
+  'apex-legends-player-esp': '2026-12-25',
+  'apex-legends-weapon-esp': '2026-12-24',
+  'apex-legends-health-bar': '2026-12-23',
+  'apex-legends-distance-esp': '2026-12-22',
+  'apex-legends-box-esp': '2026-12-21',
+  'apex-legends-skeleton-esp': '2026-12-20',
+  'apex-legends-loot-esp': '2026-12-19',
+  'apex-legends-no-recoil': '2026-12-18',
+  'cloud-dma-apex-legends': '2026-12-17',
+  'game-account-types': '2026-12-16',
+};
+
 export interface ApexBlogPostMeta {
   tag: string;
   date: string;
@@ -28,6 +44,38 @@ function readTimeForSlug(slug: string, fallback: string): string {
   } catch {
     return fallback;
   }
+}
+
+function formatBlogDisplayDate(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+export function blogReadLabel(slug: string): string {
+  if (slug.startsWith('apex-legends-')) {
+    return `Read ${slug.slice('apex-legends-'.length)}`;
+  }
+  if (slug === 'cloud-dma-apex-legends') return 'Read cloud-dma';
+  if (slug === 'game-account-types') return 'Read accounts';
+  return `Read ${slug.replace(/-/g, ' ')}`;
+}
+
+function blogCardDescription(title: string, description: string): string {
+  const t = title.trim();
+  const d = description.trim();
+  if (!d) return 'Open the full guide for product and feature details.';
+  if (d === t) {
+    return 'Open the full guide for product and feature details.';
+  }
+  const titlePlain = t.replace(/\s*\|.*$/, '').trim();
+  if (titlePlain && d.startsWith(titlePlain)) {
+    return d.slice(titlePlain.length).replace(/^[:\s—-]+/, '').trim() || d;
+  }
+  return d;
 }
 
 const blogFeatureImageAlts: Record<string, string> = {
@@ -49,19 +97,21 @@ export function blogPostImageAlt(slug: string): string | undefined {
 
 function toBlogPost(entry: ContentPageEntry): BlogPost | null {
   const slug = blogArticleParamFromSlug(entry.data.slug);
-  const meta = apexBlogPostMeta[slug];
-  const isFeatureGuide = Boolean(blogFeatureImageAlts[slug]);
+  if (!slug) return null;
 
-  if (!meta && !isFeatureGuide) return null;
+  const meta = apexBlogPostMeta[slug];
+  const tag = meta?.tag ?? (PRODUCT_GUIDE_SLUGS.has(slug) ? 'Guides' : 'Features');
+  const dateIso = BLOG_DATE_ISO[slug] ?? '2026-12-01';
 
   return {
-    tag: meta?.tag ?? 'Feature guides',
+    tag,
     title: entry.data.title,
     slug,
     image: meta?.image ?? blogPostImages[slug] ?? APEX_IMAGE_PLACEHOLDER,
-    desc: entry.data.description,
-    date: meta?.date ?? '',
+    desc: blogCardDescription(entry.data.title, entry.data.description),
+    date: meta?.date ?? formatBlogDisplayDate(dateIso),
     readTime: readTimeForSlug(slug, meta?.readTime ?? '5 min read'),
+    readLabel: blogReadLabel(slug),
   };
 }
 

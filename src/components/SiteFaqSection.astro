@@ -12,6 +12,9 @@ interface FaqSectionCopy {
   eyebrow: string;
   title: string;
   subtitle: string;
+  topicsEyebrow?: string;
+  topicsTitle?: string;
+  topicsSubtitle?: string;
 }
 
 interface Props {
@@ -25,6 +28,9 @@ interface Props {
   copy?: FaqSectionCopy;
   topicLabels?: Partial<Record<FaqTopic, string>>;
   centered?: boolean;
+  /** Marathon-style /faq/ — topics block + flat accordion list */
+  hubLayout?: boolean;
+  pageTitleTag?: 'h1' | 'h2';
 }
 
 const {
@@ -37,6 +43,8 @@ const {
   copy: copyOverride,
   topicLabels,
   centered = false,
+  hubLayout = false,
+  pageTitleTag = 'h2',
 } = Astro.props;
 
 const copy =
@@ -57,5 +65,16 @@ const showFilters = filterTopics.length > 1;
   filterTopics={filterTopics}
   topicLabels={topicLabels}
   centered={centered}
-  class={className}
+  hubLayout={hubLayout}
+  pageTitleTag={pageTitleTag}
+  topicsBlock={
+    copy.topicsEyebrow && copy.topicsTitle
+      ? {
+          eyebrow: copy.topicsEyebrow,
+          title: copy.topicsTitle,
+          subtitle: copy.topicsSubtitle,
+        }
+      : undefined
+  }
+  class:list={[className, hubLayout && 'faq-page']}
 />

@@ -1,13 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContentMarkdownPage from '../components/ContentMarkdownPage.astro';
-import {
-  buildContentPageJsonLd,
-  getContentPageBySlug,
-  parseFaqFromMarkdown,
-} from '../utils/contentPages';
-import { renderContentPageHtml } from '../utils/pageMarkdownHtml';
-import { readPageMarkdownSource } from '../utils/supportPageContent';
+import Cs2FaqPage from '../components/Cs2FaqPage.astro';
+import { buildContentPageJsonLd, getContentPageBySlug } from '../utils/contentPages';
+import { apexFaqPlainPairs } from '../data/apexFaq';
 import type { BreadcrumbItem } from '../utils/schema';
 
 const page = await getContentPageBySlug('/faq/');
@@ -21,11 +16,10 @@ const breadcrumbs: BreadcrumbItem[] = [
   { name: 'FAQ', path: '/faq/' },
 ];
 
-const faqItems = parseFaqFromMarkdown(readPageMarkdownSource('faq.md'));
+const faqItems = apexFaqPlainPairs();
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs, faqItems });
-const bodyHtml = renderContentPageHtml('faq.md');
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
+  <Cs2FaqPage breadcrumbs={breadcrumbs} />
 </BaseLayout>

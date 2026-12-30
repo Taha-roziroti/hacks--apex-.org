@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SupportMarkdownPage from '../components/SupportMarkdownPage.astro';
+import Cs2SupportPage from '../components/Cs2SupportPage.astro';
 import {
   buildContentPageJsonLd,
   getAllContentPages,
@@ -25,5 +25,5 @@ const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <SupportMarkdownPage />
+  <Cs2SupportPage breadcrumbs={breadcrumbs} />
 </BaseLayout>

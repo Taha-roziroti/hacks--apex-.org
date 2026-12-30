@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContentMarkdownPage from '../../components/ContentMarkdownPage.astro';
+import Cs2BlogIndex from '../../components/Cs2BlogIndex.astro';
 import { buildContentPageJsonLd, getBlogHubPage } from '../../utils/contentPages';
-import { renderContentPageHtml } from '../../utils/pageMarkdownHtml';
+import { getApexBlogListingPosts } from '../../data/apexBlogPosts';
 import type { BreadcrumbItem } from '../../utils/schema';
 
 const page = await getBlogHubPage();
@@ -17,9 +17,17 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
-const bodyHtml = renderContentPageHtml('blog.md');
+const posts = await getApexBlogListingPosts();
+
+const hubTitle = 'Apex Legends Guides';
+const hubDescription = page.data.description;
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
+  <Cs2BlogIndex
+    breadcrumbs={breadcrumbs}
+    hubTitle={hubTitle}
+    hubDescription={hubDescription}
+    posts={posts}
+  />
 </BaseLayout>

@@ -2,7 +2,10 @@
 import '../styles/blog-pages.css';
 import Breadcrumbs from './Breadcrumbs.astro';
 import BlogCard from './BlogCard.astro';
+import BlogSortSelect from './BlogSortSelect.astro';
 import SectionHeader from './SectionHeader.astro';
+import Icon from './icons/Icon.astro';
+import { t } from '../i18n';
 import type { BlogPost } from '../i18n/types';
 import type { BreadcrumbItem } from '../utils/schema';
 
@@ -14,9 +17,14 @@ interface Props {
 }
 
 const { breadcrumbs, hubTitle, hubDescription, posts } = Astro.props;
+const b = t.blog;
 ---
 
-<section class="border-b border-border bg-background py-8 md:py-12" aria-labelledby="blog-index-title">
+<section
+  class="border-b border-border bg-background py-8 md:py-12"
+  aria-labelledby="blog-index-title"
+  data-blog-empty-msg={b.emptyFilter}
+>
   <div class="mx-auto max-w-6xl px-5">
     <Breadcrumbs items={breadcrumbs} />
 
@@ -29,12 +37,84 @@ const { breadcrumbs, hubTitle, hubDescription, posts } = Astro.props;
       wide
     />
 
-    <div id="blog-grid" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="blog-toolbar mt-10">
+      <div class="blog-filter-row" role="group" aria-label="Filter articles by topic">
+        <button type="button" class="blog-filter" data-blog-filter="all" aria-pressed="true">
+          <Icon name="layers" size={14} aria-hidden="true" />
+          {b.filterAll}
+        </button>
+        <button type="button" class="blog-filter" data-blog-filter="Features" aria-pressed="false">
+          <Icon name="layers" size={14} aria-hidden="true" />
+          {b.filterFeatures}
+        </button>
+        <button type="button" class="blog-filter" data-blog-filter="Guides" aria-pressed="false">
+          <Icon name="navBlog" size={14} aria-hidden="true" />
+          {b.filterGuides}
+        </button>
+      </div>
+      <BlogSortSelect />
+    </div>
+
+    <div id="blog-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         posts.map((post, index) => (
-          <BlogCard post={post} index={index} eager={index < 3} showDate />
+          <BlogCard post={post} index={index} eager={index < 3} showDate indexLayout />
         ))
       }
     </div>
+
+    <p id="blog-empty" class="mt-8 hidden text-sm text-muted-foreground" role="status"></p>
   </div>
 </section>
+
+<script>
+  import { initBlogIndexFilters } from '../scripts/blog-index.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-blog-empty-msg]');
+  const emptyMessage =
+    root?.getAttribute('data-blog-empty-msg') ?? 'No articles match this filter.';
+  initBlogIndexFilters(emptyMessage);
+</script>
+
+<style>
+  .blog-toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .blog-toolbar {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  .blog-filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .blog-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklch, var(--muted) 35%, transparent);
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .blog-filter:hover {
+    border-color: color-mix(in oklch, var(--primary) 30%, var(--border));
+    color: var(--foreground);
+  }
+</style>

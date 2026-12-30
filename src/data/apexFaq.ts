@@ -11,10 +11,14 @@ const cloudDma = link('Cloud DMA section', '/products/#cloud-dma');
 const gameAccounts = link('Game Accounts section', '/products/#game-accounts');
 const hwid = link('HWID Spoofer section', '/products/#hwid-spoofer');
 export const APEX_FAQ_PAGE_COPY = {
-  eyebrow: 'Apex Hacks — FAQ',
-  title: 'Straight answers about the listed products',
+  eyebrow: 'Apex Hacks help center',
+  title: 'Apex Hacks FAQ — Products, Setup & Compatibility',
   subtitle:
-    'Each answer stays within the features and compatibility details published on the products page.',
+    'Focused answers about Apex Legends features, Cloud DMA, Game Accounts, and HWID requirements before you open checkout or Support.',
+  topicsEyebrow: 'Apex topics',
+  topicsTitle: 'Browse answers by category',
+  topicsSubtitle:
+    'Filter Apex Legends features, Cloud DMA and HWID compatibility, and Game Accounts information.',
 } as const;
 
 export const APEX_FAQ_FILTER_TOPICS: FaqTopic[] = ['all', 'products', 'compatibility', 'accounts'];
@@ -29,21 +33,21 @@ export const apexSiteFaqs: SiteFaqItem[] = [
   {
     id: 'apex-features',
     topic: 'products',
-    icon: 'faqProductsPage',
+    icon: 'featureEsp',
     q: 'Which features are listed for Apex Legends?',
     a: `The listing names Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, Loot ESP, Aimbot, and No Recoil in one section. Review the ${apexSection} on the ${products}.`,
   },
   {
     id: 'apex-aimbot',
     topic: 'products',
-    icon: 'faqProductsPage',
+    icon: 'featureAimbot',
     q: 'Does the Apex Legends listing include Aimbot?',
     a: 'Yes. Aimbot is named alongside No Recoil and the individual ESP options on the Apex Legends product section.',
   },
   {
     id: 'apex-esp-list',
     topic: 'products',
-    icon: 'faqProductsPage',
+    icon: 'compareZoomHack',
     q: 'Which ESP features appear on the Apex Legends page?',
     a: 'Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, and Loot ESP each appear as separate items in the supplied feature list.',
   },

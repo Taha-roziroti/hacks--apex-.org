@@ -55,6 +55,8 @@ export interface BlogPost {
   desc: string;
   date: string;
   readTime: string;
+  /** Short CTA on index cards, e.g. "Read player-esp" */
+  readLabel?: string;
 }
 
 export interface FaqItem {
@@ -177,6 +179,8 @@ export interface Translations {
     latestTitle: string;
     latestSubtitle: string;
     filterAll: string;
+    filterFeatures: string;
+    filterGuides: string;
     sortLabel: string;
     sortNewest: string;
     sortOldest: string;

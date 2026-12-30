@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContentMarkdownPage from '../../components/ContentMarkdownPage.astro';
+import Cs2ForumIndex from '../../components/Cs2ForumIndex.astro';
 import { buildContentPageJsonLd, getForumHubPage } from '../../utils/contentPages';
-import { renderContentPageHtml } from '../../utils/pageMarkdownHtml';
+import { getApexForumThreads } from '../../data/apexForum';
 import type { BreadcrumbItem } from '../../utils/schema';
 
 const page = await getForumHubPage();
@@ -17,9 +17,9 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
-const bodyHtml = renderContentPageHtml('forum.md');
+const threads = await getApexForumThreads();
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
+  <Cs2ForumIndex breadcrumbs={breadcrumbs} threads={threads} />
 </BaseLayout>

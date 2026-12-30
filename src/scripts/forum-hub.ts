@@ -49,10 +49,11 @@ export function initForumHub(): void {
 
     if (empty) empty.hidden = visible > 0;
     if (resultsCount) {
+      const total = cards().length;
       resultsCount.textContent =
         normalized || category !== 'all'
           ? `${visible} discussion${visible === 1 ? '' : 's'} shown`
-          : '';
+          : `${total} discussion${total === 1 ? '' : 's'}`;
     }
   };
 
