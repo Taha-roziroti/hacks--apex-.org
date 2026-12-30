@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContentMarkdownPage from '../../components/ContentMarkdownPage.astro';
+import ProductsCatalogGrid from '../../components/ProductsCatalogGrid.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import { apexProductsOnProductsPage } from '../../data/apexProductsCatalog';
 import {
   buildContentPageJsonLd,
   getContentPageBySlug,
@@ -53,5 +56,17 @@ const jsonLd = [...buildContentPageJsonLd(page, { breadcrumbs }), productList];
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
+  <section class="border-b border-border bg-muted/20 py-10 md:py-14" aria-labelledby="products-catalog-title">
+    <div class="mx-auto max-w-6xl px-5">
+      <SectionHeader
+        eyebrow="Overview"
+        title="Choose a product"
+        desc="Each card matches a section below with the supplied features or compatibility information."
+        titleId="products-catalog-title"
+        wide
+      />
+      <ProductsCatalogGrid class="mt-10" products={apexProductsOnProductsPage} />
+    </div>
+  </section>
   <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
 </BaseLayout>

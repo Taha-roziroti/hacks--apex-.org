@@ -32,7 +32,7 @@ export const PURCHASE_PRODUCT_OPTIONS: {
   {
     product: 'apexMain',
     label: 'Apex Legends Cheats',
-    description: 'Main Apex Legends product on the partner store.',
+    description: 'Apex Legends Cheats listing with the named ESP, Aimbot, and No Recoil features.',
   },
   {
     product: 'cloudDma',
@@ -46,19 +46,19 @@ export const PURCHASE_PRODUCT_OPTIONS: {
   },
   {
     product: 'ugc',
-    label: 'UGC',
-    description: 'UGC product on the partner store.',
+    label: 'Game Accounts',
+    description: 'Game Accounts categories listed on the products page.',
   },
   {
     product: 'skinChanger',
     label: 'Skin Changer',
-    description: 'Skin Changer product on the partner store.',
+    description: 'Skin Changer option from the checkout picker.',
   },
 ];
 
 const BLOG_SLUG_TO_PRODUCT: Record<string, CheckoutProduct | 'picker'> = {
   'cloud-dma-apex-legends': 'cloudDma',
-  'game-account-types': 'picker',
+  'game-account-types': 'ugc',
 };
 
 const AFFILIATE_HREF_MAP: Record<string, string> = {
@@ -66,6 +66,7 @@ const AFFILIATE_HREF_MAP: Record<string, string> = {
   AFFILIATE_LINK_APEX_MAIN: 'apexMain',
   AFFILIATE_LINK_CLOUD_DMA: 'cloudDma',
   AFFILIATE_LINK_HWID_SPOOFER: 'hwidSpoofer',
+  AFFILIATE_LINK_GAME_ACCOUNTS: 'ugc',
   AFFILIATE_LINK_CHECKOUT: 'picker',
 };
 

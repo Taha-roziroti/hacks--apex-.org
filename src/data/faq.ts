@@ -1,6 +1,8 @@
 import {
   APEX_FAQ_FILTER_TOPICS,
   APEX_FAQ_PAGE_COPY,
+  CONTEXTUAL_HOME_FAQ_COPY,
+  apexFaqTopicLabels,
   apexSiteFaqs,
 } from './apexFaq';
 
@@ -10,12 +12,9 @@ export const siteFaqs = apexSiteFaqs;
 
 export const SITE_FAQ_FILTER_TOPICS = APEX_FAQ_FILTER_TOPICS;
 export const SITE_FAQ_SECTION_COPY = APEX_FAQ_PAGE_COPY;
+export const SITE_FAQ_TOPIC_LABELS = apexFaqTopicLabels;
 
-export const CONTEXTUAL_FAQ_SECTION_COPY = {
-  eyebrow: 'FAQ',
-  title: 'Quick answers',
-  subtitle: 'Common questions about the Apex Legends placeholder catalog.',
-};
+export const CONTEXTUAL_FAQ_SECTION_COPY = CONTEXTUAL_HOME_FAQ_COPY;
 
 export function faqFilterTopicsForItems(
   items: import('./faqTypes').SiteFaqItem[],

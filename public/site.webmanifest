@@ -1,7 +1,7 @@
 {
   "name": "Apex Hacks",
   "short_name": "Apex Hacks",
-  "description": "Apex Legends catalog placeholder on PC.",
+  "description": "Apex Legends product listings, guides, and support for Windows 10 and 11.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

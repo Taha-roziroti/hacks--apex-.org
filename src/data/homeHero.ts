@@ -19,19 +19,19 @@ export const homeHeroCopy = {
 } as const;
 
 export const homeHeroMetrics: { label: string; strong: string; icon: IconName }[] = [
-  { strong: 'Yes', label: 'Stream-safe', icon: 'streamProof' },
-  { strong: '<24h', label: 'Patch speed', icon: 'autoUpdates' },
-  { strong: 'Catalog', label: 'Products', icon: 'navProducts' },
+  { strong: '9', label: 'Named features', icon: 'featureEsp' },
+  { strong: '4', label: 'Product sections', icon: 'navProducts' },
+  { strong: '10', label: 'Guides', icon: 'navBlog' },
   { strong: '24/7', label: 'Support hub', icon: 'headphones' },
 ];
 
 const homeCompatPills: { label: string; icon: IconName }[] = [
-  { label: 'Season build', icon: 'rankedSafe' },
-  { label: 'Placeholder', icon: 'heroStatStream' },
+  { label: 'Player ESP', icon: 'espActive' },
+  { label: 'Cloud DMA', icon: 'cpu' },
   { label: 'Windows 10 & 11', icon: 'reqWindows' },
-  { label: 'EA App / Steam', icon: 'reqSteam' },
-  { label: 'Configs', icon: 'toolkitProfiles' },
-  { label: 'Discord support', icon: 'messageCircle' },
+  { label: 'Game Accounts', icon: 'users' },
+  { label: 'HWID Spoofer', icon: 'shieldCheck' },
+  { label: 'Guides & forum', icon: 'messageCircle' },
 ];
 
-export const homeHeroMarqueePills = [...heroStatusPills.slice(0, 4), ...homeCompatPills];
+export const homeHeroMarqueePills = [...heroStatusPills, ...homeCompatPills];

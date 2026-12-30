@@ -1,39 +1,39 @@
 export const homeWhyUs = {
-  eyebrow: 'Why us',
-  title: 'Apex-only rebuild in progress',
+  eyebrow: 'Why compare here',
+  title: 'One hub for every listed product',
   subtitle:
-    'Non-Apex games were removed from this project. Placeholder pages keep navigation working until Apex Legends product copy and assets ship.',
+    'Product details, guides, forum threads, and FAQ answers all trace back to the same four sections on the products page.',
   usLabel: 'Apex Hacks',
-  otherLabel: 'Mixed-game catalogs',
+  otherLabel: 'Scattered listings',
   rows: [
     {
-      title: 'Apex-focused routes',
-      desc: 'Product, blog, forum, and FAQ paths now reference Apex Legends placeholders only.',
+      title: 'Named features in one place',
+      desc: 'Apex Legends ESP options, Aimbot, and No Recoil stay together with Cloud DMA, Game Accounts, and HWID Spoofer on a single products page.',
     },
     {
-      title: 'Clean asset baseline',
-      desc: 'Counter-Strike screenshots and map art were deleted; `/images/apex/placeholder.svg` is used until new media arrives.',
+      title: 'Guides that match the listing',
+      desc: 'Each blog article covers one named feature or product topic so you are not reading duplicate summaries of the same bullet list.',
     },
     {
-      title: 'Structured support',
-      desc: 'FAQ, Support, and forum threads link to the same placeholder catalog so visitors are not sent to removed pages.',
+      title: 'Forum threads with a fixed scope',
+      desc: 'Discussions stick to site-authored feature topics and link back to the authoritative product section instead of invented replies.',
     },
   ],
   metrics: [
     {
-      value: '1',
-      title: 'Placeholder SKU',
-      desc: 'Main Apex listing at /apex-cheats/ while details are written.',
+      value: '4',
+      title: 'Product sections',
+      desc: 'Apex Legends Cheats, Cloud DMA, Game Accounts, and HWID Spoofer on /products/.',
     },
     {
-      value: '24/7',
-      title: 'Support hub',
-      desc: 'Self-service FAQ and Support pages remain available.',
+      value: '10',
+      title: 'Feature guides',
+      desc: 'Blog articles for ESP options, Cloud DMA, and Game Accounts categories.',
     },
     {
-      value: '0',
-      title: 'Non-Apex pages',
-      desc: 'CS2 and utility listings were removed from content and images.',
+      value: '8',
+      title: 'Forum topics',
+      desc: 'Threads aligned with individual Apex Legends features on the listing.',
     },
   ],
 } as const;

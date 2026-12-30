@@ -1,12 +1,19 @@
 ---
 import { t } from '../i18n';
 import { Separator } from '@/components/starwind/separator';
+import { apexAllCatalogProducts } from '../data/apexProductsCatalog';
+
+const productResourceLinks = apexAllCatalogProducts.map((product) => ({
+  href: product.href,
+  label: product.title,
+  ariaLabel: product.title,
+}));
 
 const resourceLinks = [
+  { href: '/products/', label: 'Products hub', ariaLabel: 'Products hub' },
+  ...productResourceLinks,
   { href: '/blog/', label: 'Blog archive', ariaLabel: 'Blog' },
   { href: '/forum/', label: 'Forum', ariaLabel: 'Forum' },
-  { href: '/products/#apex-legends-cheats', label: 'Apex Legends Cheats', ariaLabel: 'Apex Legends Cheats' },
-  { href: '/products/', label: 'Products', ariaLabel: 'Products' },
   { href: '/support/', label: t.footer.support },
 ];
 ---

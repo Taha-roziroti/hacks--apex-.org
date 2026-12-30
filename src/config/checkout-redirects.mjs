@@ -1,8 +1,8 @@
 /** External checkout destinations (server-side redirect targets only). */
 export const CHECKOUT_URLS = {
-  apexMain: 'https://zadeyo.com/go/TAHA',
-  cloudDma: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fcloud-dma',
-  hwidSpoofer: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fhwid-spoofer',
+  apexMain: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fapex-legends&sf=zadeyo',
+  cloudDma: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fcloud-dma&sf=zadeyo',
+  hwidSpoofer: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fhwid-spoofer&sf=zadeyo',
   ugc: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fugc&sf=zadeyo',
   skinChanger: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fskin-changer&sf=zadeyo',
 };

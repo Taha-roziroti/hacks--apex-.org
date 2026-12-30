@@ -1,6 +1,5 @@
 import type { IconName } from '../components/icons/types';
 import { apexProductHub } from './apexProductsCatalog';
-import { APEX_IMAGE_PLACEHOLDER } from './apexProductImages';
 
 export interface ProductSlide {
   src: string;
@@ -57,7 +56,7 @@ export interface ProductPage {
 }
 
 export const productRelatedBlogSlugs: Record<string, string[]> = {
-  'apex-cheats': ['apex-catalog-placeholder'],
+  'apex-legends-cheats': ['apex-legends-player-esp', 'cloud-dma-apex-legends'],
 };
 
 export const productPages: ProductPage[] = [];
@@ -75,14 +74,7 @@ export function getAllProductSlugs() {
   return [] as string[];
 }
 
-export const homeCatalogPlaceholder = {
-  src: APEX_IMAGE_PLACEHOLDER,
-  alt: 'Apex Legends placeholder',
-  caption: 'Apex Legends',
-  captionDesc: 'Catalog placeholder',
-};
-
 export const productsHubSection = {
   title: apexProductHub.title,
   subtitle: apexProductHub.subtitle,
-};
+} as const;

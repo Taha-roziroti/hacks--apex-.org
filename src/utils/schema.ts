@@ -28,7 +28,7 @@ export function websiteSchema() {
     url: `${SITE_ORIGIN}/`,
     inLanguage: 'en-US',
     description:
-      'Apex Legends catalog, guides, and support on PC — placeholder content while the site is rebuilt for Apex only.',
+      'Apex Legends product listings, feature guides, forum topics, and FAQ answers for Windows 10 and 11 on PC.',
   };
 }
 
@@ -201,7 +201,6 @@ export function productSchema(input: {
     offers: {
       '@type': 'Offer',
       url: offerUrl(input.offerUrl),
-      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       seller: {
         '@type': 'Organization',

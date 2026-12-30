@@ -8,7 +8,9 @@ export type FaqTopic =
   | 'safety'
   | 'products'
   | 'blog'
-  | 'setup';
+  | 'setup'
+  | 'compatibility'
+  | 'accounts';
 
 export interface SiteFaqItem {
   id: string;

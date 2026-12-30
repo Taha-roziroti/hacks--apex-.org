@@ -5,11 +5,11 @@ import {
 } from './apexProductsCatalog';
 
 export const homeUtilityProductsSection = {
-  eyebrow: 'Apex Hacks — Catalog',
-  title: 'Apex Legends listing (placeholder)',
+  eyebrow: 'Apex Hacks — Products',
+  title: 'Apex Legends products and utilities',
   subtitle:
-    'The catalog currently contains a single Apex-focused placeholder while former non-Apex products were removed.',
-  shopAllLabel: 'Shop all products',
+    'Open the full products page for every listed feature, or continue straight to checkout for the option you want.',
+  shopAllLabel: 'View all product details',
   shopAllHref: apexProductHub.path,
 } as const;
 

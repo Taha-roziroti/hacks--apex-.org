@@ -5,7 +5,7 @@ import { APEX_IMAGE_PLACEHOLDER } from '../data/apexProductImages';
 
 export const SITE_ORIGIN = `https://${t.site.domain}`;
 
-export const DEFAULT_OG_IMAGE = '/images/apex/hero/apex-steam-hero.jpg';
+export const DEFAULT_OG_IMAGE = '/images/apex/hero/hero-gameplay-esp-olympus.webp';
 
 export const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 

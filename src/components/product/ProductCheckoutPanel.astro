@@ -22,14 +22,14 @@ const { productSlug, buyUrl, title = 'Buy now' } = Astro.props;
       <div class="min-w-0 text-left">
         <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">Checkout</p>
         <h2 id={`checkout-${productSlug}`} class="text-base font-semibold leading-snug">
-          Partner store
+          Continue to checkout
         </h2>
       </div>
     </div>
 
     <div class="space-y-4 px-5 pb-5 pt-2">
       <p class="text-sm text-muted-foreground">
-        Plans and payment are completed on the partner store after you continue.
+        Checkout opens on the external flow for this product. Payment is not processed on Apex Hacks.
       </p>
 
       <Button as="a" href={buyUrl} variant="primary" size="lg" class="w-full rounded-xl">

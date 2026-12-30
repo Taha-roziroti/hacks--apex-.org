@@ -35,7 +35,7 @@ export function buildRssFeed(posts: BlogPost[]): string {
   <channel>
     <title>Apex Hacks Blog</title>
     <link>${SITE_ORIGIN}/blog/</link>
-    <description>Apex Legends placeholder guides and catalog updates from Apex Hacks.</description>
+    <description>Apex Legends feature guides and product articles from Apex Hacks.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />

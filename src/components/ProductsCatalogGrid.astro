@@ -1,0 +1,41 @@
+---
+import '../styles/product-cheat-page.css';
+import CatalogCard from './CatalogCard.astro';
+import type { ApexCatalogProduct } from '../data/apexProductsCatalog';
+
+interface Props {
+  products: ApexCatalogProduct[];
+  class?: string;
+  maxFeatures?: number;
+}
+
+const { products, class: className, maxFeatures = 5 } = Astro.props;
+---
+
+<div
+  class:list={[
+    'grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0',
+    className,
+  ]}
+>
+  {
+    products.map((product) => (
+      <CatalogCard
+        label={product.label}
+        title={product.title}
+        href={product.href}
+        image={product.image}
+        imageAlt={product.imageAlt}
+        buyUrl={product.buyUrl}
+        features={product.features}
+        more={product.more}
+        icon={product.icon}
+        badge={product.badge}
+        variant={product.variant}
+        buyLabel={product.buyLabel}
+        viewLabel={product.viewLabel}
+        maxFeatures={maxFeatures}
+      />
+    ))
+  }
+</div>

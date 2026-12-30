@@ -15,43 +15,43 @@ function slide(src: string, alt: string, caption = '', captionDesc = ''): ApexSl
 const hero = (file: string) => `${APEX_IMAGE_ROOT}/hero/${file}`;
 const product = (file: string) => `${APEX_IMAGE_ROOT}/products/${file}`;
 
-/** Six distinct hero frames — official art, world, ESP, aimbot, misc, and Steam header (no duplicate subjects back-to-back). */
+/** Six user-provided in-match gameplay frames — ESP, wallhack, boxes, aim lines, and combat. */
 export const homeHeroSlides: ApexSlide[] = [
   slide(
-    hero('apex-steam-hero.jpg'),
-    'Official Apex Legends Steam library hero artwork showing Legends in a battle royale scene',
-    'Apex Legends',
-    'Official Steam key art',
+    hero('hero-gameplay-esp-olympus.webp'),
+    'Apex Legends Olympus match with player ESP boxes, skeleton outlines, and distance labels on enemies',
+    'Player ESP',
+    'Olympus in-match overlay',
   ),
   slide(
-    hero('apex-world.webp'),
-    'Apex Legends gameplay screenshot highlighting the in-game world and environment',
-    'World',
-    'In-match environment view',
+    hero('hero-gameplay-wallhack.webp'),
+    'Apex Legends Kings Canyon area showing enemy silhouettes and glow outlines through cover',
+    'Wallhack',
+    'Enemies visible through geometry',
   ),
   slide(
-    hero('apex-visuals.webp'),
-    'Apex Legends cheat menu and player ESP overlay in a live match screenshot',
-    'Visuals',
-    'ESP and overlay preview',
+    hero('hero-gameplay-box-esp.webp'),
+    'Apex Legends outdoor fight with box ESP, shield bars, and knocked-state tags on squads',
+    'Box ESP',
+    'Squad info and status tags',
   ),
   slide(
-    hero('apex-aimbot.webp'),
-    'Apex Legends aimbot configuration and targeting overlay during combat',
-    'Aimbot',
-    'Aim assistance preview',
+    hero('hero-gameplay-aim-lines.webp'),
+    'Apex Legends firefight with enemy highlight glow and targeting lines from the crosshair',
+    'Targeting',
+    'Combat aim-line preview',
   ),
   slide(
-    hero('apex-misc.webp'),
-    'Apex Legends miscellaneous feature panel shown in a gameplay screenshot',
-    'Misc',
-    'Additional feature options',
+    hero('hero-gameplay-hemlok-ads.webp'),
+    'Apex Legends canyon engagement while aiming down sights with Hemlok burst rifle',
+    'In match',
+    'Down sights gunfight',
   ),
   slide(
-    hero('apex-steam-header.jpg'),
-    'Apex Legends Steam store header artwork with squad characters on a red banner',
-    'Legends roster',
-    'Steam header artwork',
+    hero('hero-gameplay-indoor-combat.webp'),
+    'Apex Legends close-quarters indoor firefight with muzzle flash and squad revive prompt',
+    'Combat',
+    'Indoor team fight',
   ),
 ];
 
@@ -111,14 +111,14 @@ export const apexProductGalleries: Record<string, ApexSlide[]> = {
 };
 
 export const blogPostImages: Record<string, string> = {
-  'apex-legends-player-esp': product('apex-legends-visuals.webp'),
-  'apex-legends-weapon-esp': hero('apex-world.webp'),
-  'apex-legends-health-bar': hero('apex-misc.webp'),
-  'apex-legends-distance-esp': hero('apex-world.webp'),
-  'apex-legends-box-esp': product('apex-legends-visuals.webp'),
+  'apex-legends-player-esp': hero('hero-gameplay-esp-olympus.webp'),
+  'apex-legends-weapon-esp': hero('hero-gameplay-wallhack.webp'),
+  'apex-legends-health-bar': hero('hero-gameplay-box-esp.webp'),
+  'apex-legends-distance-esp': hero('hero-gameplay-hemlok-ads.webp'),
+  'apex-legends-box-esp': hero('hero-gameplay-indoor-combat.webp'),
   'apex-legends-skeleton-esp': product('apex-legends-aimbot.webp'),
-  'apex-legends-loot-esp': hero('apex-world.webp'),
-  'apex-legends-no-recoil': product('apex-legends-aimbot.webp'),
+  'apex-legends-loot-esp': hero('hero-gameplay-aim-lines.webp'),
+  'apex-legends-no-recoil': product('apex-legends-visuals.webp'),
   'cloud-dma-apex-legends': product('cloud-dma.jpg'),
   'game-account-types': product('game-accounts.jpg'),
 };

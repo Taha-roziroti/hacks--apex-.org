@@ -1,10 +1,11 @@
 ---
 import FaqSection from './FaqSection.astro';
 import {
+  CONTEXTUAL_FAQ_SECTION_COPY,
   faqFilterTopicsForItems,
   getLandingFaqs,
   SITE_FAQ_FILTER_TOPICS,
-  SITE_FAQ_SECTION_COPY,
+  SITE_FAQ_TOPIC_LABELS,
 } from '../data/faq';
 
 const landingFaqs = getLandingFaqs();
@@ -14,11 +15,12 @@ const filterTopics = faqFilterTopicsForItems(landingFaqs);
 <FaqSection
   id="faq"
   items={landingFaqs}
-  eyebrow={SITE_FAQ_SECTION_COPY.eyebrow}
-  title="Questions about this page"
-  subtitle="Answers tied to what you are reading—visit the FAQ page for every topic."
+  eyebrow={CONTEXTUAL_FAQ_SECTION_COPY.eyebrow}
+  title={CONTEXTUAL_FAQ_SECTION_COPY.title}
+  subtitle={CONTEXTUAL_FAQ_SECTION_COPY.subtitle}
   titleId="faq-title"
   showFilters
   filterTopics={filterTopics.length > 1 ? filterTopics : SITE_FAQ_FILTER_TOPICS}
+  topicLabels={SITE_FAQ_TOPIC_LABELS}
   centered
 />

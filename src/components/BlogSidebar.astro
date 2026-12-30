@@ -5,7 +5,7 @@ import { blogPostPath, productPath, ROUTES } from '../utils/path';
 import { t } from '../i18n';
 import type { BlogPost } from '../i18n/types';
 import type { MarkdownHeading } from '../utils/markdownOutline';
-import type { IconName } from './icons/types';
+import { apexCatalogSidebarLinks } from '../data/apexProductsCatalog';
 import { Badge } from '@/components/starwind/badge';
 import { Button } from '@/components/starwind/button';
 
@@ -21,10 +21,7 @@ const { toc, related, checkoutHref, checkoutLabel, class: className } = Astro.pr
 
 const tocCount = toc.filter((item) => item.level === 'h2').length;
 
-const productLinks: { label: string; href: string; icon: IconName }[] = [
-  { label: 'Products hub', href: ROUTES.products, icon: 'sidebarHub' },
-  { label: 'Apex Legends Cheats', href: '/products/#apex-legends-cheats', icon: 'sidebarElite' },
-];
+const productLinks = apexCatalogSidebarLinks();
 ---
 
 <aside

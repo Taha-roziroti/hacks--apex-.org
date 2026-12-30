@@ -1,7 +1,7 @@
 ---
 import '../styles/product-cheat-page.css';
 import Breadcrumbs from './Breadcrumbs.astro';
-import CatalogCard from './CatalogCard.astro';
+import ProductsCatalogGrid from './ProductsCatalogGrid.astro';
 import type { ApexCatalogProduct } from '../data/apexProductsCatalog';
 import type { BreadcrumbItem } from '../utils/schema';
 
@@ -26,34 +26,15 @@ const { hubTitle, hubSubtitle, products, breadcrumbs } = Astro.props;
     </div>
 
     <p class="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      Start with the
-      <a href="/apex-cheats/" class="font-medium text-primary hover:underline">Apex Legends listing placeholder</a>,
-      read the
-      <a href="/faq/" class="font-medium text-primary hover:underline">FAQ</a>,
-      or open the
-      <a href="/blog/apex-catalog-placeholder/" class="font-medium text-primary hover:underline">catalog placeholder guide</a>
-      while copy is being written.
+      Each card links to the matching section on this page. Read the
+      <a href="/faq/" class="font-medium text-primary hover:underline">FAQ</a>
+      or
+      <a href="/support/" class="font-medium text-primary hover:underline">support hub</a>
+      for cross-links to guides and forum threads.
     </p>
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
-      {
-        products.map((product) => (
-          <CatalogCard
-            label={product.label}
-            title={product.title}
-            href={product.href}
-            buyUrl={product.buyUrl}
-            features={product.features}
-            more={product.more}
-            icon={product.icon}
-            badge={product.badge}
-            variant={product.variant}
-            buyLabel={product.buyLabel}
-            viewLabel={product.viewLabel}
-            maxFeatures={5}
-          />
-        ))
-      }
+    <div class="mt-10">
+      <ProductsCatalogGrid products={products} />
     </div>
   </div>
 </section>

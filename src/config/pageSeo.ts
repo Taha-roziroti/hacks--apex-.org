@@ -9,29 +9,33 @@ export interface PageSeoEntry {
 
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   '/': {
-    title: 'Apex Hacks | Apex Legends Catalog Placeholder',
+    title: 'Apex Hacks | Apex Legends Cheats',
     description:
-      'Apex Legends–focused catalog placeholder on PC. Non-Apex content was removed while new product pages are prepared.',
+      'Explore Apex hacks for Windows 10 and 11. Review the listed Apex Legends features and browse the other products on the site.',
   },
   '/products/': {
-    title: 'Apex Products | Catalog Placeholder',
-    description: 'Browse the Apex Legends placeholder listing with reserved checkout and imagery.',
+    title: 'Apex Legends Products | Apex Hacks',
+    description:
+      'Review Apex Legends Cheats, Cloud DMA, Game Accounts, and HWID Spoofer. See the supplied feature and compatibility details in one place.',
   },
   '/blog/': {
-    title: 'Apex Guides | Placeholder Articles',
-    description: 'Apex-only guides replace former non-Apex blog content.',
+    title: 'Apex Legends Guides | Apex Hacks',
+    description:
+      'Browse focused Apex Legends feature guides, Cloud DMA information, and articles about the Game Accounts categories listed on Apex Hacks.',
   },
   '/forum/': {
-    title: 'Apex Hacks Forum | Placeholder Threads',
-    description: 'Reference discussions for the Apex Legends catalog placeholder.',
+    title: 'Apex Hacks Forum | Apex Legends Discussions',
+    description:
+      'Browse focused, site-authored discussion topics about Apex Legends product features and the product information listed on Apex Hacks.',
   },
   '/faq/': {
-    title: 'FAQ | Apex Catalog Placeholder',
-    description: 'Answers about the Apex rebuild, placeholder routes, and removed non-Apex content.',
+    title: 'Apex Hacks FAQ | Apex Legends Product Answers',
+    description:
+      'Read answers about Apex Legends features, Windows compatibility, Cloud DMA system details, Game Accounts, and HWID Spoofer compatibility.',
   },
   '/terms/': {
     title: 'Terms & Conditions | Apex Hacks',
-    description: 'Purchase terms, license use, and refund policy for Apex Hacks catalog products.',
+    description: 'Purchase and use terms for Apex Hacks catalog products.',
   },
   '/privacy/': {
     title: 'Privacy Policy | Apex Hacks',
@@ -39,11 +43,13 @@ export const PAGE_SEO: Record<string, PageSeoEntry> = {
   },
   '/about/': {
     title: 'About Apex Hacks',
-    description: 'What Apex Hacks publishes: Apex Legends catalog placeholders, guides, and forum references.',
+    description:
+      'Apex Hacks publishes Apex Legends product details, feature guides, forum topics, and FAQ answers for Windows PC players.',
   },
   '/support/': {
-    title: 'Support | Apex Hacks',
-    description: 'Get help with product navigation and placeholder catalog questions.',
+    title: 'Apex Hacks Support | Product Information',
+    description:
+      'Find Apex Hacks product details, answers to common questions, forum discussions, and guides from one central page.',
   },
 };
 

@@ -92,7 +92,7 @@ The listing describes the accounts as ready-made options and states that stock i
 
 The source listing covers Game Accounts generally. Confirm the exact game and account details shown for each available item before adding game-specific descriptions.
 
-[View Game Accounts](AFFILIATE_LINK_CHECKOUT)
+[View Game Accounts](AFFILIATE_LINK_GAME_ACCOUNTS)
 
 ## HWID Spoofer
 

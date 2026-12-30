@@ -17,46 +17,43 @@ export interface ApexForumCategory {
 export const apexForumHubCopy = {
   eyebrow: 'Apex Hacks community',
   titleLead: 'Apex Forum —',
-  titleAccent: 'Placeholder discussions',
+  titleAccent: 'feature discussions',
   subtitle:
-    'Reference threads for Apex Legends catalog pages. Non-Apex forum content was removed; new threads will be Apex-only.',
+    'Site-authored threads about each named Apex Legends feature and the product details published on the products page.',
   supportHref: '/support/',
 } as const;
 
 export const apexForumCategories: ApexForumCategory[] = [
-  { id: 'catalog', label: 'Catalog', icon: 'navProducts', tone: 'purple' },
+  { id: 'features', label: 'Features', icon: 'featureEsp', tone: 'purple' },
 ];
 
 export const apexForumGuidelines: string[] = [
-  'Threads are site-authored references—not live chat.',
-  'Product pages are authoritative once published.',
-  'Use Support for navigation help while placeholders are active.',
+  'Each thread covers one listed feature or product topic.',
+  'Product sections on /products/ are the authoritative source.',
+  'Use Support to jump between FAQ, guides, and forum links.',
 ];
 
 interface ThreadMeta {
   categoryId: ApexForumCategory['id'];
-  author: string;
-  age: string;
-  commentsCount: number;
-  upvotes: number;
   footerTag: string;
-  popularScore: number;
-  latestTs: number;
-  discussedScore: number;
+  sortTitle: string;
 }
 
+const defaultThreadMeta: ThreadMeta = {
+  categoryId: 'features',
+  footerTag: 'Feature topic',
+  sortTitle: '',
+};
+
 const threadMeta: Record<string, ThreadMeta> = {
-  'getting-started': {
-    categoryId: 'catalog',
-    author: 'apex_team',
-    age: 'Today',
-    commentsCount: 0,
-    upvotes: 12,
-    footerTag: 'Placeholder',
-    popularScore: 40,
-    latestTs: Date.parse('2026-12-30'),
-    discussedScore: 10,
-  },
+  'apex-legends-player-esp': { ...defaultThreadMeta, footerTag: 'Player ESP', sortTitle: 'Player ESP' },
+  'apex-legends-weapon-esp': { ...defaultThreadMeta, footerTag: 'Weapon ESP', sortTitle: 'Weapon ESP' },
+  'apex-legends-health-bar': { ...defaultThreadMeta, footerTag: 'Health Bar', sortTitle: 'Health Bar' },
+  'apex-legends-distance-esp': { ...defaultThreadMeta, footerTag: 'Distance ESP', sortTitle: 'Distance ESP' },
+  'apex-legends-box-esp': { ...defaultThreadMeta, footerTag: 'Box ESP', sortTitle: 'Box ESP' },
+  'apex-legends-skeleton-esp': { ...defaultThreadMeta, footerTag: 'Skeleton ESP', sortTitle: 'Skeleton ESP' },
+  'apex-legends-loot-esp': { ...defaultThreadMeta, footerTag: 'Loot ESP', sortTitle: 'Loot ESP' },
+  'apex-legends-no-recoil': { ...defaultThreadMeta, footerTag: 'No Recoil', sortTitle: 'No Recoil' },
 };
 
 export interface ApexForumThread {
@@ -65,11 +62,15 @@ export interface ApexForumThread {
   excerpt: string;
   href: string;
   category: ApexForumCategory;
+  footerTag: string;
+  /** Display-only; forum content is site-authored (no live profiles). */
   author: string;
   age: string;
   commentsCount: number;
   upvotes: number;
-  footerTag: string;
+  popularScore: number;
+  latestTs: number;
+  discussedScore: number;
 }
 
 function categoryById(id: string): ApexForumCategory {
@@ -78,8 +79,7 @@ function categoryById(id: string): ApexForumCategory {
 
 function entryToThread(entry: ContentPageEntry): ApexForumThread | null {
   const slug = forumThreadParamFromSlug(entry.data.slug);
-  const meta = threadMeta[slug];
-  if (!meta) return null;
+  const meta = threadMeta[slug] ?? defaultThreadMeta;
 
   return {
     slug,
@@ -87,11 +87,14 @@ function entryToThread(entry: ContentPageEntry): ApexForumThread | null {
     excerpt: entry.data.description,
     href: entry.data.slug,
     category: categoryById(meta.categoryId),
-    author: meta.author,
-    age: meta.age,
-    commentsCount: meta.commentsCount,
-    upvotes: meta.upvotes,
     footerTag: meta.footerTag,
+    author: 'Apex Hacks',
+    age: '',
+    commentsCount: 0,
+    upvotes: 0,
+    popularScore: 0,
+    latestTs: 0,
+    discussedScore: 0,
   };
 }
 
@@ -100,5 +103,5 @@ export async function getApexForumThreads(): Promise<ApexForumThread[]> {
   return pages
     .map(entryToThread)
     .filter((thread): thread is ApexForumThread => thread != null)
-    .sort((a, b) => threadMeta[b.slug]!.latestTs - threadMeta[a.slug]!.latestTs);
+    .sort((a, b) => a.title.localeCompare(b.title));
 }

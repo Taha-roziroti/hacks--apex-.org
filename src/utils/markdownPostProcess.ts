@@ -13,6 +13,7 @@ export function postProcessPageHtml(html: string): string {
     'AFFILIATE_LINK_APEX_MAIN',
     'AFFILIATE_LINK_CLOUD_DMA',
     'AFFILIATE_LINK_HWID_SPOOFER',
+    'AFFILIATE_LINK_GAME_ACCOUNTS',
     'AFFILIATE_LINK_CHECKOUT',
   ] as const;
 
