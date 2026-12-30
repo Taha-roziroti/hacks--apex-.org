@@ -11,6 +11,7 @@ import {
 } from '@/components/starwind/sheet';
 import Icon from './icons/Icon.astro';
 import SlideRevealButton from './SlideRevealButton.astro';
+import { ThemeToggle } from '@/components/starwind/theme-toggle';
 
 import type { IconName } from './icons/types';
 
@@ -44,14 +45,20 @@ const buyNowHref = PRIMARY_CHECKOUT_PATH;
         loading="eager"
         decoding="async"
       />
-      <span class="truncate">{t.site.name}</span>
+      <span class="truncate">
+        {t.hero.titleLine1}
+        <span class="text-primary"> {t.hero.titleLine2}</span>
+      </span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+    <nav
+      class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 lg:flex"
+      aria-label="Primary"
+    >
       {t.nav.map((link) => (
         <a
           href={link.href}
-          class="nav-link inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/60 hover:text-primary"
+          class="nav-link inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
           data-nav-link
           {...(link.scrollTarget ? { 'data-scroll-target': link.scrollTarget } : {})}
         >
@@ -62,6 +69,7 @@ const buyNowHref = PRIMARY_CHECKOUT_PATH;
     </nav>
 
     <div class="flex items-center gap-2">
+      <ThemeToggle size="sm" class="hidden sm:inline-flex" ariaLabel="Toggle light and dark theme" />
       <div class="hidden items-center sm:flex">
         <SlideRevealButton href={buyNowHref} class="hidden lg:inline-flex" ariaLabel={t.ui.checkoutAria}>
           {t.ui.browseCheats}

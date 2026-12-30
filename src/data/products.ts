@@ -1,5 +1,6 @@
 import type { IconName } from '../components/icons/types';
-import { cs2ProductHub } from './cs2ProductsCatalog';
+import { apexProductHub } from './apexProductsCatalog';
+import { APEX_IMAGE_PLACEHOLDER } from './apexProductImages';
 
 export interface ProductSlide {
   src: string;
@@ -56,11 +57,7 @@ export interface ProductPage {
 }
 
 export const productRelatedBlogSlugs: Record<string, string[]> = {
-  'cs2-faceit-cheats': ['cs2-aimbot-controls', 'cs2-player-esp', 'cs2-faceit-version'],
-  'cloud-dma': ['cloud-dma-hyper-v', 'cloud-dma-requirements'],
-  'hwid-spoofer': ['cs2-hwid-spoofer-overview'],
-  'skin-changer': ['cs2-player-esp'],
-  ugc: ['cs2-faceit-version'],
+  'apex-cheats': ['apex-catalog-placeholder'],
 };
 
 export const productPages: ProductPage[] = [];
@@ -78,20 +75,14 @@ export function getAllProductSlugs() {
   return [] as string[];
 }
 
-export function getAllCheatSlugs() {
-  return [] as string[];
-}
+export const homeCatalogPlaceholder = {
+  src: APEX_IMAGE_PLACEHOLDER,
+  alt: 'Apex Legends placeholder',
+  caption: 'Apex Legends',
+  captionDesc: 'Catalog placeholder',
+};
 
-export const heroSlides: ProductSlide[] = [
-  {
-    src: '/images/cs2/dust2-ak-firefight.webp',
-    alt: 'CS2 gameplay',
-    caption: 'CS2 FACEIT build',
-    captionDesc: 'Aimbot, Visuals and Misc on the catalog listing.',
-  },
-];
-
-export const productHub = {
-  title: cs2ProductHub.title,
-  subtitle: cs2ProductHub.subtitle,
+export const productsHubSection = {
+  title: apexProductHub.title,
+  subtitle: apexProductHub.subtitle,
 };

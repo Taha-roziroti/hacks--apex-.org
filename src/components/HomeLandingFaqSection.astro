@@ -1,0 +1,24 @@
+---
+import FaqSection from './FaqSection.astro';
+import {
+  faqFilterTopicsForItems,
+  getLandingFaqs,
+  SITE_FAQ_FILTER_TOPICS,
+  SITE_FAQ_SECTION_COPY,
+} from '../data/faq';
+
+const landingFaqs = getLandingFaqs();
+const filterTopics = faqFilterTopicsForItems(landingFaqs);
+---
+
+<FaqSection
+  id="faq"
+  items={landingFaqs}
+  eyebrow={SITE_FAQ_SECTION_COPY.eyebrow}
+  title="Questions about this page"
+  subtitle="Answers tied to what you are reading—visit the FAQ page for every topic."
+  titleId="faq-title"
+  showFilters
+  filterTopics={filterTopics.length > 1 ? filterTopics : SITE_FAQ_FILTER_TOPICS}
+  centered
+/>

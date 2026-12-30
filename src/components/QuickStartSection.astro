@@ -1,0 +1,47 @@
+---
+import '../styles/quick-start.css';
+import Icon from './icons/Icon.astro';
+import { t } from '../i18n';
+import type { IconName } from './icons/types';
+
+const q = t.quickStart;
+const stepIcons: IconName[] = ['acqPackage', 'acqSettings', 'acqCheck'];
+---
+
+<section
+  id="quick-start"
+  class="quick-start border-y border-border bg-muted/20 py-16 md:py-24"
+  aria-labelledby="quick-start-title"
+>
+  <div class="mx-auto max-w-6xl px-5 md:px-6">
+    <header class="quick-start__header">
+      <p class="quick-start__eyebrow">{q.eyebrow}</p>
+      <div class="quick-start__intro">
+        <h2 id="quick-start-title" class="quick-start__title">{q.title}</h2>
+        <p class="quick-start__subtitle">{q.subtitle}</p>
+      </div>
+    </header>
+
+    <ol class="quick-start__grid list-none p-0">
+      {
+        q.steps.map((step, index) => (
+          <li class="quick-start__card">
+            <div class="quick-start__card-top">
+              <span class="quick-start__icon" aria-hidden="true">
+                <Icon name={stepIcons[index] ?? 'acqCheck'} size={18} />
+              </span>
+              <span class="quick-start__num" aria-hidden="true">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="quick-start__card-title">{step.title}</h3>
+            <p class="quick-start__card-desc">{step.desc}</p>
+            <a class="quick-start__link" href={step.linkHref}>
+              {step.linkLabel}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

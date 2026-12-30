@@ -2,11 +2,11 @@
 import Breadcrumbs from './Breadcrumbs.astro';
 import SiteFaqSection from './SiteFaqSection.astro';
 import {
-  CS2_FAQ_FILTER_TOPICS,
-  CS2_FAQ_PAGE_COPY,
-  cs2FaqTopicLabels,
-  cs2SiteFaqs,
-} from '../data/cs2Faq';
+  APEX_FAQ_FILTER_TOPICS,
+  APEX_FAQ_PAGE_COPY,
+  apexFaqTopicLabels,
+  apexSiteFaqs,
+} from '../data/apexFaq';
 import type { BreadcrumbItem } from '../utils/schema';
 
 interface Props {
@@ -22,11 +22,11 @@ const { breadcrumbs } = Astro.props;
   </div>
   <SiteFaqSection
     id="faq"
-    items={cs2SiteFaqs}
+    items={apexSiteFaqs}
     variant="full"
-    filterTopics={CS2_FAQ_FILTER_TOPICS}
-    copy={CS2_FAQ_PAGE_COPY}
-    topicLabels={cs2FaqTopicLabels}
+    filterTopics={APEX_FAQ_FILTER_TOPICS}
+    copy={APEX_FAQ_PAGE_COPY}
+    topicLabels={apexFaqTopicLabels}
     centered
     class="border-t border-border bg-muted/10"
   />

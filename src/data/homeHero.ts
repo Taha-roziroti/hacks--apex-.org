@@ -1,32 +1,37 @@
 import type { IconName } from '../components/icons/types';
 import { heroStatusPills } from './sectionIcons';
+import { APEX_PRODUCT_HUB } from '../config/site';
 
 export const homeHeroCopy = {
-  eyebrow: 'Counter-Strike 2',
-  title: 'CS2 Hacks',
+  statusLabel: 'Windows 10 & 11 | Apex Legends',
+  statusHref: '/products/',
+  title: 'Apex Hacks',
+  tagline: 'Apex Legends cheats for Windows 10 and 11',
   subtitle:
-    'Buy CS2 FACEIT Cheats with aimbot, player ESP and stream-proof visuals—30-day or lifetime access on Windows 10 and 11. Shop Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts from one catalog with secure checkout.',
-  ctaPrimary: 'View products',
-  productsHref: '/products/',
-  ctaCheckout: 'Buy now',
+    'Review the listed Apex Legends features and browse Cloud DMA, Game Accounts, and HWID Spoofer on the products page.',
+  ctaCheckout: 'View Apex Legends Cheats',
+  compareHref: APEX_PRODUCT_HUB,
+  compareLabel: 'All products',
+  guideHref: '/blog/',
+  guideLabel: 'Guides',
+  supportHref: '/support/',
+  supportLabel: 'Support hub',
 } as const;
 
 export const homeHeroMetrics: { label: string; strong: string; icon: IconName }[] = [
-  { strong: 'Steam', label: 'PC client', icon: 'reqSteam' },
-  { strong: 'Windows', label: '10 & 11 64-bit', icon: 'reqWindows' },
-  { strong: 'Visuals', label: 'Overlay ESP', icon: 'featureMinimap' },
-  { strong: 'Configs', label: 'Save & load', icon: 'toolkitProfiles' },
+  { strong: 'Yes', label: 'Stream-safe', icon: 'streamProof' },
+  { strong: '<24h', label: 'Patch speed', icon: 'autoUpdates' },
+  { strong: 'Catalog', label: 'Products', icon: 'navProducts' },
+  { strong: '24/7', label: 'Support hub', icon: 'headphones' },
 ];
 
 const homeCompatPills: { label: string; icon: IconName }[] = [
-  { label: 'CS2 on PC', icon: 'heroStatStream' },
-  { label: 'FACEIT build', icon: 'rankedSafe' },
-  { label: 'Stream proof', icon: 'streamProof' },
-  { label: 'Bone ESP', icon: 'boneSelect' },
-  { label: 'Soft aim', icon: 'softAim' },
-  { label: 'Auto updates', icon: 'autoUpdates' },
-  { label: 'Cloud DMA', icon: 'dmaHardware' },
-  { label: 'Skin Changer', icon: 'compareSkinChanger' },
+  { label: 'Season build', icon: 'rankedSafe' },
+  { label: 'Placeholder', icon: 'heroStatStream' },
+  { label: 'Windows 10 & 11', icon: 'reqWindows' },
+  { label: 'EA App / Steam', icon: 'reqSteam' },
+  { label: 'Configs', icon: 'toolkitProfiles' },
+  { label: 'Discord support', icon: 'messageCircle' },
 ];
 
-export const homeHeroMarqueePills = [...heroStatusPills.slice(0, 8), ...homeCompatPills];
+export const homeHeroMarqueePills = [...heroStatusPills.slice(0, 4), ...homeCompatPills];

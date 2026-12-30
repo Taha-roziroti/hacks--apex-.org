@@ -1,40 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cs2ProductsHub from '../../components/Cs2ProductsHub.astro';
+import ContentMarkdownPage from '../../components/ContentMarkdownPage.astro';
 import {
-  cs2AllCatalogProducts,
-  cs2ProductHub,
-} from '../../data/cs2ProductsCatalog';
-import { breadcrumbSchema, collectionPageSchema, itemListSchema } from '../../utils/schema';
+  buildContentPageJsonLd,
+  getContentPageBySlug,
+} from '../../utils/contentPages';
+import { renderContentPageHtml } from '../../utils/pageMarkdownHtml';
+import { itemListProductSchema } from '../../utils/schema';
+import type { BreadcrumbItem } from '../../utils/schema';
 
-const breadcrumbs = [
+const page = await getContentPageBySlug('/products/');
+
+if (!page) {
+  throw new Error('Missing content page: content/pages/products.md');
+}
+
+const path = '/products/';
+const breadcrumbs: BreadcrumbItem[] = [
   { name: 'Home', path: '/' },
-  { name: 'Products', path: cs2ProductHub.path },
+  { name: 'Products', path },
 ];
+
+const bodyHtml = renderContentPageHtml('products.md');
+
+const productList = itemListProductSchema([
+  {
+    name: 'Apex Legends Cheats',
+    description:
+      'Apex Legends Cheats listing with Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, Loot ESP, Aimbot, and No Recoil for Windows 10 and Windows 11.',
+    url: `${path}#apex-legends-cheats`,
+  },
+  {
+    name: 'Cloud DMA',
+    description:
+      'Hyper-V-based virtual environment on one gaming PC with the system requirements listed on the products page.',
+    url: `${path}#cloud-dma`,
+  },
+  {
+    name: 'Game Accounts',
+    description:
+      'Ready-made ranked, leveled, and starter game accounts with Windows 10 and Windows 11 compatibility.',
+    url: `${path}#game-accounts`,
+  },
+  {
+    name: 'HWID Spoofer',
+    description: 'HWID Spoofer listing with TPM 2.0 support and Windows 10/11 (64-bit).',
+    url: `${path}#hwid-spoofer`,
+  },
+]);
+
+const jsonLd = [...buildContentPageJsonLd(page, { breadcrumbs }), productList];
 ---
 
-<BaseLayout
-  title={cs2ProductHub.seoTitle}
-  description={cs2ProductHub.seoDescription}
-  jsonLd={[
-    collectionPageSchema({
-      name: cs2ProductHub.title,
-      description: cs2ProductHub.seoDescription,
-      url: cs2ProductHub.path,
-    }),
-    breadcrumbSchema(breadcrumbs),
-    itemListSchema(
-      cs2AllCatalogProducts.map((product) => ({
-        name: product.title,
-        url: product.href,
-      })),
-    ),
-  ]}
->
-  <Cs2ProductsHub
-    hubTitle={cs2ProductHub.title}
-    hubSubtitle={cs2ProductHub.subtitle}
-    products={cs2AllCatalogProducts}
-    breadcrumbs={breadcrumbs}
-  />
+<BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
+  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
 </BaseLayout>

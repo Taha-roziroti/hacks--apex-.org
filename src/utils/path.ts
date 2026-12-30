@@ -1,16 +1,10 @@
-import { CS2_PRODUCT_HUB } from '../config/site';
+import { APEX_PRODUCT_HUB } from '../config/site';
 
 const PRODUCT_PATHS: Record<string, string> = {
-  elite: '/cs2-faceit-cheats/',
-  lite: '/cs2-faceit-cheats/',
-  pro: '/cs2-faceit-cheats/',
-  'cs2-faceit-cheats': '/cs2-faceit-cheats/',
-  'cloud-dma': '/cloud-dma/',
-  'hwid-spoofer': '/hwid-spoofer/',
-  'skin-changer': '/skin-changer/',
-  'unlock-all': '/skin-changer/',
-  ugc: '/ugc/',
-  'account-recovery': '/ugc/',
+  'apex-cheats': '/apex-cheats/',
+  elite: '/apex-cheats/',
+  lite: '/apex-cheats/',
+  pro: '/apex-cheats/',
 };
 
 /** Normalize internal paths to match trailingSlash: 'always' and canonical URLs. */
@@ -24,16 +18,30 @@ export function withTrailingSlash(path: string): string {
 }
 
 export const LEGACY_PATH_MAP: Record<string, string> = {
-  '/cheats': CS2_PRODUCT_HUB,
-  '/cheats/': CS2_PRODUCT_HUB,
-  '/cheats/lite': CS2_PRODUCT_HUB,
-  '/cheats/lite/': CS2_PRODUCT_HUB,
-  '/cheats/pro': CS2_PRODUCT_HUB,
-  '/cheats/pro/': CS2_PRODUCT_HUB,
-  '/cheats/elite': CS2_PRODUCT_HUB,
-  '/cheats/elite/': CS2_PRODUCT_HUB,
-  '/cheats/compare': '/blog/cs2-faceit-version/',
-  '/cheats/compare/': '/blog/cs2-faceit-version/',
+  '/cheats': APEX_PRODUCT_HUB,
+  '/cheats/': APEX_PRODUCT_HUB,
+  '/cheats/lite': APEX_PRODUCT_HUB,
+  '/cheats/lite/': APEX_PRODUCT_HUB,
+  '/cheats/pro': APEX_PRODUCT_HUB,
+  '/cheats/pro/': APEX_PRODUCT_HUB,
+  '/cheats/elite': APEX_PRODUCT_HUB,
+  '/cheats/elite/': APEX_PRODUCT_HUB,
+  '/cheats/compare': '/blog/apex-catalog-placeholder/',
+  '/cheats/compare/': '/blog/apex-catalog-placeholder/',
+  '/cs2-faceit-cheats': '/apex-cheats/',
+  '/cs2-faceit-cheats/': '/apex-cheats/',
+  '/cs2-aimbot': '/apex-cheats/',
+  '/cs2-aimbot/': '/apex-cheats/',
+  '/cs2-esp': '/apex-cheats/',
+  '/cs2-esp/': '/apex-cheats/',
+  '/cloud-dma': APEX_PRODUCT_HUB,
+  '/cloud-dma/': APEX_PRODUCT_HUB,
+  '/skin-changer': APEX_PRODUCT_HUB,
+  '/skin-changer/': APEX_PRODUCT_HUB,
+  '/hwid-spoofer': APEX_PRODUCT_HUB,
+  '/hwid-spoofer/': APEX_PRODUCT_HUB,
+  '/ugc': APEX_PRODUCT_HUB,
+  '/ugc/': APEX_PRODUCT_HUB,
   '/contact': '/support/',
   '/contact/': '/support/',
 };
@@ -57,7 +65,7 @@ export const ROUTES = {
   home: '/',
   blog: '/blog/',
   forum: '/forum/',
-  products: CS2_PRODUCT_HUB,
+  products: APEX_PRODUCT_HUB,
   faq: '/faq/',
   terms: '/terms/',
   about: '/about/',

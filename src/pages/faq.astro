@@ -1,17 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Cs2FaqPage from '../components/Cs2FaqPage.astro';
+import ContentMarkdownPage from '../components/ContentMarkdownPage.astro';
 import {
   buildContentPageJsonLd,
-  getAllContentPages,
-  normalizePageSlug,
+  getContentPageBySlug,
+  parseFaqFromMarkdown,
 } from '../utils/contentPages';
-import { cs2FaqItemsForSchema } from '../data/cs2Faq';
+import { renderContentPageHtml } from '../utils/pageMarkdownHtml';
+import { readPageMarkdownSource } from '../utils/supportPageContent';
 import type { BreadcrumbItem } from '../utils/schema';
 
-const page = (await getAllContentPages()).find(
-  (entry) => normalizePageSlug(entry.data.slug) === '/faq/',
-);
+const page = await getContentPageBySlug('/faq/');
 
 if (!page) {
   throw new Error('Missing content page: content/pages/faq.md');
@@ -22,12 +21,11 @@ const breadcrumbs: BreadcrumbItem[] = [
   { name: 'FAQ', path: '/faq/' },
 ];
 
-const jsonLd = buildContentPageJsonLd(page, {
-  breadcrumbs,
-  faqItems: cs2FaqItemsForSchema(),
-});
+const faqItems = parseFaqFromMarkdown(readPageMarkdownSource('faq.md'));
+const jsonLd = buildContentPageJsonLd(page, { breadcrumbs, faqItems });
+const bodyHtml = renderContentPageHtml('faq.md');
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <Cs2FaqPage breadcrumbs={breadcrumbs} />
+  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
 </BaseLayout>

@@ -8,7 +8,7 @@
 }
 
 html:not(.dark) .workflow-section {
-  background: #fdfaf7;
+  background: color-mix(in oklch, var(--card) 70%, var(--muted) 30%);
 }
 
 .workflow-section__inner {

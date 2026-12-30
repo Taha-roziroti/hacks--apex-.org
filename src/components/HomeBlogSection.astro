@@ -1,0 +1,29 @@
+---
+import BlogCard from './BlogCard.astro';
+import { t } from '../i18n';
+import { getApexBlogListingPosts } from '../data/apexBlogPosts';
+import { Button } from '@/components/starwind/button';
+
+const posts = (await getApexBlogListingPosts()).slice(0, 3);
+const b = t.blog;
+---
+
+<section id="blog" class="border-y border-border bg-muted/20 py-16 md:py-24" aria-labelledby="blog-title">
+  <div class="mx-auto max-w-6xl px-5">
+    <header class="section-header section-header--wide section-header--center space-y-0">
+      <p class="section-header__eyebrow">{b.eyebrow}</p>
+      <h2 id="blog-title" class="section-header__title">{b.title}</h2>
+      <p class="section-header__subtitle">{b.subtitle}</p>
+    </header>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-10">
+      {posts.map((post, index) => <BlogCard post={post} index={index} eager={index === 0} showDate />)}
+    </div>
+
+    <p class="mt-10 text-center">
+      <Button as="a" href="/blog/" variant="outline" class="rounded-xl">
+        {b.viewAll}
+      </Button>
+    </p>
+  </div>
+</section>

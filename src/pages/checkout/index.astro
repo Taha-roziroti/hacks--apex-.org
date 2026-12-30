@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CheckoutProductPicker from '../../components/CheckoutProductPicker.astro';
+import { breadcrumbSchema, webPageSchema } from '../../utils/schema';
+
+const title = 'Choose a product | Apex Hacks';
+const description =
+  'Select Apex Legends Cheats, Cloud DMA, HWID Spoofer, UGC, or Skin Changer. Plans and checkout continue on the partner store.';
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Checkout', path: '/checkout/' },
+];
+
+const jsonLd = [
+  webPageSchema({ name: title, description, url: '/checkout/' }),
+  breadcrumbSchema(breadcrumbs),
+];
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd} noindex>
+  <CheckoutProductPicker breadcrumbs={breadcrumbs} />
+</BaseLayout>

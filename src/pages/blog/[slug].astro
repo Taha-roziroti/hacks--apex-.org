@@ -12,7 +12,7 @@ import {
 } from '../../utils/contentPages';
 import fs from 'node:fs';
 import path from 'node:path';
-import { getRelatedCs2BlogPosts } from '../../data/cs2BlogPosts';
+import { getRelatedApexBlogPosts } from '../../data/apexBlogPosts';
 import { countMarkdownWords, formatBlogReadTime } from '../../utils/blogReadTime';
 import { blogSidebarCheckout } from '../../utils/blogCheckout';
 import { markdownHeadingOutline } from '../../utils/markdownOutline';
@@ -53,7 +53,7 @@ try {
 }
 
 const toc = markdownSource ? markdownHeadingOutline(markdownSource) : [];
-const related = await getRelatedCs2BlogPosts(slug, 3);
+const related = await getRelatedApexBlogPosts(slug, 3);
 const { href: checkoutHref, label: checkoutLabel } = blogSidebarCheckout(slug);
 ---
 

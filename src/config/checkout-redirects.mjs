@@ -1,6 +1,6 @@
 /** External checkout destinations (server-side redirect targets only). */
 export const CHECKOUT_URLS = {
-  cs2Faceit: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fcs2-faceit&sf=zadeyo',
+  apexMain: 'https://zadeyo.com/go/TAHA',
   cloudDma: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fcloud-dma',
   hwidSpoofer: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fhwid-spoofer',
   ugc: 'https://zadeyo.com/go/TAHA?to=%2Fproducts%2Fugc&sf=zadeyo',
@@ -12,7 +12,7 @@ const go = (slug) => [`/go/${slug}`, `/go/${slug}/`];
 /** Checkout paths → external product URLs (used by Node serve + Astro middleware). */
 export const CHECKOUT_PATH_REDIRECTS = new Map(
   [
-    ['cs2-faceit', CHECKOUT_URLS.cs2Faceit],
+    ['apex-main', CHECKOUT_URLS.apexMain],
     ['cloud-dma', CHECKOUT_URLS.cloudDma],
     ['hwid-spoofer', CHECKOUT_URLS.hwidSpoofer],
     ['ugc', CHECKOUT_URLS.ugc],

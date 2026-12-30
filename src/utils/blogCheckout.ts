@@ -1,16 +1,20 @@
-import { checkoutPath, type CheckoutProduct } from '../config/checkout';
-import { cs2AllCatalogProducts } from '../data/cs2ProductsCatalog';
-
-/** Map a CS2 blog slug to the most relevant catalog checkout product. */
-export function checkoutProductForBlogSlug(slug: string): CheckoutProduct {
-  if (slug.startsWith('cloud-dma')) return 'cloudDma';
-  if (slug.includes('hwid')) return 'hwidSpoofer';
-  return 'cs2Faceit';
-}
+import {
+  checkoutHrefForProduct,
+  checkoutProductForBlogSlug,
+} from '../config/checkout';
 
 export function blogSidebarCheckout(slug: string): { href: string; label: string } {
   const product = checkoutProductForBlogSlug(slug);
-  const href = checkoutPath(product);
-  const catalog = cs2AllCatalogProducts.find((item) => item.buyUrl === href);
-  return { href, label: catalog?.buyLabel ?? 'Buy now' };
+  const href = checkoutHrefForProduct(product);
+  const labels: Record<string, string> = {
+    cloudDma: 'Continue to Cloud DMA',
+    picker: 'Choose a product',
+    apexMain: 'Continue to Apex Legends Cheats',
+  };
+  const label =
+    product === 'picker'
+      ? labels.picker!
+      : labels[product] ?? 'Continue to checkout';
+
+  return { href, label };
 }

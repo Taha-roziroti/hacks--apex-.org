@@ -11,6 +11,7 @@ export interface SupportSegment {
 export interface SupportCardColumn {
   labelHtml: string;
   cardHtml: string;
+  footerHtml?: string;
 }
 
 export interface SupportPageLayout {
@@ -44,12 +45,31 @@ function supportCardInnerToMarkdown(inner: string): string {
     .join('\n');
 }
 
-export function parseSupportPageSegments(): SupportSegment[] {
-  const filePath = path.join(projectRoot(), 'content/pages/support.md');
-  const raw = readFileSync(filePath, 'utf8');
-  const body = stripFrontmatter(raw);
-  const segments: SupportSegment[] = [];
-  const re = /<card>\s*([\s\S]*?)\s*<\/card>/g;
+function parseSupportCardAttributes(raw: string): Record<string, string> {
+  const attrs: Record<string, string> = {};
+  const re = /(\w+)="([^"]*)"/g;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(raw))) {
+    attrs[match[1]!] = match[2]!;
+  }
+  return attrs;
+}
+
+function supportCardAttrsToMarkdown(attrs: Record<string, string>): string {
+  const title = attrs.title ?? '';
+  const description = attrs.description ?? '';
+  const link = attrs.link ?? '/';
+  const linkText = attrs.linkText ?? 'Open';
+  return `> **${title}**\n>\n> ${description}\n>\n> [${linkText}](${link})`;
+}
+
+type BodyToken =
+  | { kind: 'markdown'; source: string }
+  | { kind: 'card'; html: string };
+
+function tokenizeSupportBody(body: string): BodyToken[] {
+  const tokens: BodyToken[] = [];
+  const re = /<support-card\s+([^/]*)\/>|<card>\s*([\s\S]*?)\s*<\/card>/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
@@ -57,22 +77,44 @@ export function parseSupportPageSegments(): SupportSegment[] {
     if (match.index > lastIndex) {
       const markdown = body.slice(lastIndex, match.index).trim();
       if (markdown) {
-        segments.push({ kind: 'markdown', html: renderPageMarkdown(markdown) });
+        tokens.push({ kind: 'markdown', source: markdown });
       }
     }
-    segments.push({
-      kind: 'card',
-      html: renderPageMarkdown(supportCardInnerToMarkdown(match[1] ?? '')),
-    });
+
+    if (match[1] !== undefined) {
+      const attrs = parseSupportCardAttributes(match[1]);
+      tokens.push({
+        kind: 'card',
+        html: renderPageMarkdown(supportCardAttrsToMarkdown(attrs)),
+      });
+    } else {
+      tokens.push({
+        kind: 'card',
+        html: renderPageMarkdown(supportCardInnerToMarkdown(match[2] ?? '')),
+      });
+    }
+
     lastIndex = re.lastIndex;
   }
 
   const tail = body.slice(lastIndex).trim();
   if (tail) {
-    segments.push({ kind: 'markdown', html: renderPageMarkdown(tail) });
+    tokens.push({ kind: 'markdown', source: tail });
   }
 
-  return segments;
+  return tokens;
+}
+
+export function parseSupportPageSegments(): SupportSegment[] {
+  const filePath = path.join(projectRoot(), 'content/pages/support.md');
+  const raw = readFileSync(filePath, 'utf8');
+  const body = stripFrontmatter(raw);
+
+  return tokenizeSupportBody(body).map((token) =>
+    token.kind === 'card'
+      ? { kind: 'card', html: token.html }
+      : { kind: 'markdown', html: renderPageMarkdown(token.source) },
+  );
 }
 
 /** Groups intro markdown, horizontal card columns (h2 + card), and footer markdown. */
@@ -83,7 +125,7 @@ export function layoutSupportPageSegments(segments: SupportSegment[]): SupportPa
   let pendingLabelHtml = '';
 
   for (let i = 0; i < segments.length; i += 1) {
-    const segment = segments[i];
+    const segment = segments[i]!;
     const next = segments[i + 1];
 
     if (segment.kind === 'markdown' && next?.kind === 'card') {
@@ -103,7 +145,18 @@ export function layoutSupportPageSegments(segments: SupportSegment[]): SupportPa
     }
 
     if (segment.kind === 'card') {
-      columns.push({ labelHtml: pendingLabelHtml, cardHtml: segment.html });
+      let footerHtml: string | undefined;
+      const following = segments[i + 1];
+      if (following?.kind === 'markdown' && !isH2OnlyHtml(following.html)) {
+        footerHtml = following.html;
+        i += 1;
+      }
+
+      columns.push({
+        labelHtml: pendingLabelHtml,
+        cardHtml: segment.html,
+        footerHtml,
+      });
       pendingLabelHtml = '';
       continue;
     }

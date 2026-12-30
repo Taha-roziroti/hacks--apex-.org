@@ -1,63 +1,56 @@
 ---
-title: "CS2 Cheats Guides | Articles & Product Features"
-description: "Read CS2 guides covering aimbot settings, player ESP, overlays, configurations, hotkeys and Cloud DMA."
+title: "Apex Legends Guides | Apex Hacks"
+description: "Browse focused Apex Legends feature guides, Cloud DMA information, and articles about the Game Accounts categories listed on Apex Hacks."
 slug: "/blog/"
-schema:
-  - Blog
-  - CollectionPage
-  - BreadcrumbList
+schema: "CollectionPage"
 ---
 
-# CS2 Cheats Guides
+# Apex Legends Guides
 
-The CS2 Cheats Guides section contains articles about the features listed in the CS2 FACEIT product and the related Cloud DMA setup.
+The Apex Legends guides section contains individual articles about the features and product information listed on this site. Each article has one subject, so you can open the guide that matches the feature or product detail you're looking for.
 
-Each article has a specific subject. The aimbot guides cover the available controls, while the visual guides explain the individual options listed under Visuals. Other articles cover configuration controls and the Cloud DMA product.
+## Apex Legends feature guides
 
-## Aimbot guides
+- [Apex Legends Player ESP](/blog/apex-legends-player-esp/)
 
-The aimbot articles focus on the controls listed in the CS2 FACEIT product.
+  An article about the Player ESP feature named in the Apex Legends product listing.
 
-[CS2 aimbot settings: FOV, smooth aim and bone selection](/blog/cs2-aimbot-controls/)
+- [Apex Legends Weapon ESP](/blog/apex-legends-weapon-esp/)
 
-## Player visual guides
+  A focused guide to the Weapon ESP feature.
 
-The visual articles cover the individual options listed under Visuals. Each page focuses on a particular feature.
+- [Apex Legends Health Bar](/blog/apex-legends-health-bar/)
 
-[What is CS2 player ESP? Boxes, skeleton and health](/blog/cs2-player-esp/)
+  An article about the Health Bar option in the product feature list.
 
-[CS2 stream-proof overlay explained](/blog/cs2-stream-proof-overlay/)
+- [Apex Legends Distance ESP](/blog/apex-legends-distance-esp/)
 
-[CS2 skeleton ESP and bone highlights](/blog/cs2-skeleton-bone-esp/)
+  A guide focused on the Distance ESP listing.
 
-## Configuration guides
+- [Apex Legends Box ESP](/blog/apex-legends-box-esp/)
 
-These articles cover configuration and keyboard control options listed in the product's Misc section.
+  An article about the separately named Box ESP feature.
 
-[CS2 cheat config save and load controls](/blog/cs2-config-save-load/)
+- [Apex Legends Skeleton ESP](/blog/apex-legends-skeleton-esp/)
 
-[CS2 cheat hotkeys overview](/blog/cs2-cheat-hotkeys/)
+  A focused article covering Skeleton ESP.
 
-## FACEIT product information
+- [Apex Legends Loot ESP](/blog/apex-legends-loot-esp/)
 
-The FACEIT article explains the named CS2 product version and the details available on its listing.
+  A guide to the Loot ESP option named on the product page.
 
-[What is the CS2 FACEIT version?](/blog/cs2-faceit-version/)
+- [Apex Legends No Recoil](/blog/apex-legends-no-recoil/)
 
-## Cloud DMA guides
+  An article about the No Recoil feature listed for Apex Legends.
 
-The Cloud DMA articles cover the product's Hyper-V environment and its listed system requirements.
+## Product information guides
 
-[Cloud DMA and Hyper-V explained](/blog/cloud-dma-hyper-v/)
+- [Cloud DMA for Apex Legends](/blog/cloud-dma-apex-legends/)
 
-[Cloud DMA system requirements](/blog/cloud-dma-requirements/)
+  An article about the single-PC Hyper-V environment and the system details listed for Cloud DMA.
 
-## Windows compatibility
+- [Ranked, Leveled, and Starter Game Accounts](/blog/game-account-types/)
 
-[CS2 product compatibility with Windows 10 and 11](/blog/cs2-windows-compatibility/)
+  An explanation of the three account categories named on the Game Accounts listing.
 
-## Catalog utilities
-
-[CS2 HWID Spoofer overview](/blog/cs2-hwid-spoofer-overview/)
-
-For the full list of product features and access options, visit the [CS2 FACEIT product page](/cs2-faceit-cheats/).
+For the complete feature list and product information, visit the [Apex Legends products page](/products/).

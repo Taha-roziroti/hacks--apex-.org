@@ -135,6 +135,18 @@ export interface Translations {
     ctaSecondaryHref: string;
     steps: StepItem[];
   };
+  quickStart: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    steps: {
+      num: string;
+      title: string;
+      desc: string;
+      linkLabel: string;
+      linkHref: string;
+    }[];
+  };
   compatibility: {
     eyebrow: string;
     title: string;

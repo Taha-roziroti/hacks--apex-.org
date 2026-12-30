@@ -13,12 +13,10 @@ function redirectHtml(targetUrl) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta http-equiv="refresh" content="0;url=${safe}" />
-    <title>Redirecting…</title>
+    <title></title>
     <script>location.replace(${JSON.stringify(targetUrl)})</script>
   </head>
-  <body>
-    <p>Redirecting to checkout… <a href="${safe}">Continue</a></p>
-  </body>
+  <body></body>
 </html>
 `;
 }

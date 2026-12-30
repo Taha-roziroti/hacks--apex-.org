@@ -4,17 +4,18 @@ import Breadcrumbs from './Breadcrumbs.astro';
 import Cs2PageGallery from './Cs2PageGallery.astro';
 import ProductCheckoutPanel from './product/ProductCheckoutPanel.astro';
 import { Prose } from '@/components/starwind/prose';
-import type { Cs2Slide } from '../data/cs2ProductImages';
+import type { ApexSlide } from '../data/apexProductImages';
 import type { BreadcrumbItem } from '../utils/schema';
 
 interface Props {
   breadcrumbs?: BreadcrumbItem[];
   eyebrow?: string;
   class?: string;
-  galleryImages?: Cs2Slide[];
+  galleryImages?: ApexSlide[];
   galleryId?: string;
   checkoutProductSlug?: string;
   checkoutBuyUrl?: string;
+  bodyHtml?: string;
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   galleryId,
   checkoutProductSlug,
   checkoutBuyUrl,
+  bodyHtml,
 } = Astro.props;
 
 const showCheckoutPanel = Boolean(checkoutProductSlug && checkoutBuyUrl);
@@ -62,8 +64,9 @@ const proseMaxWidth = showCheckoutPanel ? 'max-w-none' : 'max-w-none';
           proseMaxWidth,
           showCheckoutPanel ? '' : eyebrow || breadcrumbs || galleryImages?.length ? 'mt-0' : '',
         ]}
+        set:html={bodyHtml}
       >
-        <slot />
+        {!bodyHtml && <slot />}
       </Prose>
       {
         showCheckoutPanel && (

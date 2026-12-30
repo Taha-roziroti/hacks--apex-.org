@@ -1,0 +1,51 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './icons/Icon.astro';
+import { Button } from '@/components/starwind/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/starwind/card';
+import { PURCHASE_PRODUCT_OPTIONS, checkoutPath } from '../config/checkout';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { breadcrumbs } = Astro.props;
+---
+
+<section class="border-b border-border bg-muted/10 py-10 md:py-14">
+  <div class="mx-auto max-w-3xl px-5">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="mt-6 space-y-2 text-left">
+      <h1 class="text-3xl font-bold tracking-tight">Choose a product</h1>
+      <p class="text-sm leading-relaxed text-muted-foreground md:text-base">
+        Select which product you want on the partner store. Subscription options and payment are
+        handled there—not on this site.
+      </p>
+    </div>
+
+    <ul class="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2">
+      {
+        PURCHASE_PRODUCT_OPTIONS.map((option) => (
+          <li class="min-w-0">
+            <Card class="flex h-full flex-col">
+              <CardHeader>
+                <CardTitle class="text-lg normal-case">{option.label}</CardTitle>
+              </CardHeader>
+              <CardContent class="flex-1">
+                <p class="text-sm text-muted-foreground">{option.description}</p>
+              </CardContent>
+              <CardFooter>
+                <Button as="a" href={checkoutPath(option.product)} variant="primary" class="w-full">
+                  Continue
+                  <Icon name="arrowRight" size={17} />
+                </Button>
+              </CardFooter>
+            </Card>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cs2ForumIndex from '../../components/Cs2ForumIndex.astro';
-import { getCs2ForumThreads } from '../../data/cs2Forum';
+import ContentMarkdownPage from '../../components/ContentMarkdownPage.astro';
 import { buildContentPageJsonLd, getForumHubPage } from '../../utils/contentPages';
+import { renderContentPageHtml } from '../../utils/pageMarkdownHtml';
 import type { BreadcrumbItem } from '../../utils/schema';
 
 const page = await getForumHubPage();
@@ -11,16 +11,15 @@ if (!page) {
   throw new Error('Missing content page: content/pages/forum.md');
 }
 
-const threads = await getCs2ForumThreads();
-
 const breadcrumbs: BreadcrumbItem[] = [
   { name: 'Home', path: '/' },
   { name: 'Forum', path: '/forum/' },
 ];
 
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
+const bodyHtml = renderContentPageHtml('forum.md');
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <Cs2ForumIndex breadcrumbs={breadcrumbs} threads={threads} />
+  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
 </BaseLayout>

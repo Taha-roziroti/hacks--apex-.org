@@ -32,8 +32,7 @@ const {
 } = Astro.props;
 
 const isRaster = /\.(png|jpe?g|webp)$/i.test(src);
-/** Single-file CS2 screenshots live under /images/cs2/ without width suffix variants. */
-const hasResponsiveVariants = isRaster && !src.includes('/images/cs2/');
+const hasResponsiveVariants = isRaster && !src.includes('placeholder.svg');
 const srcSet = hasResponsiveVariants ? responsiveSrcSet(src, widths) : undefined;
 const imgSrc = desktopOnly
   ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'

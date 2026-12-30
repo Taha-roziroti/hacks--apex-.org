@@ -1,60 +1,48 @@
 ---
-title: "CS2 Cheats Forum | Product Discussions"
-description: "Browse CS2 discussions about the FACEIT version, aimbot, ESP, configurations, hotkeys and Cloud DMA."
+title: "Apex Hacks Forum | Apex Legends Discussions"
+description: "Browse focused, site-authored discussion topics about Apex Legends product features and the product information listed on Apex Hacks."
 slug: "/forum/"
-schema:
-  - CollectionPage
-  - BreadcrumbList
+schema: "CollectionPage"
 ---
 
-# CS2 Cheats Forum
+# Apex Hacks Forum
 
-The CS Hacks forum organizes discussions around the CS2 FACEIT product, its listed features and the related Cloud DMA setup.
+The Apex Hacks forum contains focused discussion topics about the features and product information published on this site. Each thread has a defined subject and stays within the facts available for that topic.
 
-Each discussion has a separate subject so you can find information about the specific product option you're interested in.
+Threads are site-authored unless genuine user contributions are added later. Do not display invented usernames, customer replies, testimonials, voting totals, or activity counts. Add publication dates through the publishing system rather than creating dates or activity history.
 
-The threads are site-authored reference discussions. They organize confirmed product information and link back to product and guide pages.
+## Apex Legends feature discussions
 
-## CS2 FACEIT version
+- [Questions about Apex Legends Player ESP](/forum/apex-legends-player-esp/)
 
-The FACEIT version discussion covers the product build, its feature categories and the listed Windows requirements.
+  A focused discussion topic about Player ESP as named in the product feature list.
 
-[Read the CS2 FACEIT version discussion](/forum/faceit-version/)
+- [Apex Legends Weapon ESP questions](/forum/apex-legends-weapon-esp/)
 
-## Aimbot controls
+  A thread about the Weapon ESP option.
 
-The aimbot discussion covers smooth aim, FOV control, bone selection and visible check.
+- [Apex Legends Health Bar questions](/forum/apex-legends-health-bar/)
 
-[Explore the aimbot controls discussion](/forum/aimbot-controls/)
+  A thread covering the Health Bar feature.
 
-## ESP and visual features
+- [Apex Legends Distance ESP questions](/forum/apex-legends-distance-esp/)
 
-The visual features discussion covers player ESP, skeleton, box and health options.
+  A focused discussion about Distance ESP.
 
-[Open the CS2 ESP discussion](/forum/esp-visuals/)
+- [Apex Legends Box ESP questions](/forum/apex-legends-box-esp/)
 
-## Stream-proof overlay
+  A thread covering the Box ESP option.
 
-The overlay discussion covers the separately listed stream-proof overlay feature.
+- [Apex Legends Skeleton ESP questions](/forum/apex-legends-skeleton-esp/)
 
-[View the stream-proof overlay thread](/forum/stream-proof-overlay/)
+  A discussion topic about Skeleton ESP.
 
-## Configurations
+- [Apex Legends Loot ESP questions](/forum/apex-legends-loot-esp/)
 
-The configuration discussion covers the config save and load option listed under Misc.
+  A thread about the Loot ESP feature.
 
-[Explore the configuration discussion](/forum/config-save-load/)
+- [Apex Legends No Recoil questions](/forum/apex-legends-no-recoil/)
 
-## Hotkeys
+  A focused discussion about the No Recoil option.
 
-The hotkey discussion focuses on the keyboard-control option listed in the CS2 FACEIT product.
-
-[Read the CS2 hotkey discussion](/forum/hotkeys/)
-
-## Cloud DMA
-
-The Cloud DMA discussion covers its single-PC Hyper-V environment, activation information and system requirements.
-
-[Open the Cloud DMA discussion](/forum/cloud-dma-setup/)
-
-For additional subject-specific reading, visit the [CS2 product guides library](/blog/).
+The [Apex Legends product listing](/products/) contains the supplied feature details referenced by these topics.

@@ -131,6 +131,11 @@ export function buildContentPageJsonLd(
   const types = schemaTypes(entry);
   const graphs: Record<string, unknown>[] = [];
 
+  const hasBreadcrumbType = types.includes('BreadcrumbList');
+  if (!hasBreadcrumbType && breadcrumbs.length > 0) {
+    graphs.push(breadcrumbSchema(breadcrumbs));
+  }
+
   for (const type of types) {
     if (type === 'WebPage') {
       graphs.push(
@@ -181,7 +186,9 @@ export function buildContentPageJsonLd(
       );
     }
     if (type === 'BlogPosting') {
-      const published = parseBlogDate(entry.data.datePublished ?? '');
+      const rawPublished = entry.data.datePublished?.trim() ?? '';
+      const published =
+        rawPublished.length > 0 ? parseBlogDate(rawPublished) : undefined;
       graphs.push(
         articleSchema({
           name: entry.data.title,
@@ -197,12 +204,4 @@ export function buildContentPageJsonLd(
   return graphs;
 }
 
-export const STATIC_CONTENT_PAGE_SLUGS = [
-  '/cs2-faceit-cheats/',
-  '/cloud-dma/',
-  '/hwid-spoofer/',
-  '/ugc/',
-  '/skin-changer/',
-  '/cs2-aimbot/',
-  '/cs2-esp/',
-] as const;
+export const STATIC_CONTENT_PAGE_SLUGS = [] as const;

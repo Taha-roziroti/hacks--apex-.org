@@ -1,94 +1,60 @@
 ---
-title: "CS2 Cheats FAQ | Product Questions"
-description: "Find answers about the CS2 FACEIT product, other catalog listings and where to read their individual details."
+title: "Apex Hacks FAQ | Apex Legends Product Answers"
+description: "Read answers about Apex Legends features, Windows compatibility, Cloud DMA system details, Game Accounts, and HWID Spoofer compatibility."
 slug: "/faq/"
-schema: FAQPage
+schema: "FAQPage"
 ---
 
-# CS2 Cheats FAQ
+# Apex Hacks FAQ
 
-This FAQ explains how the CS Hacks product catalog is organized and where to find the details for each listing.
+This FAQ answers questions about the features and compatibility details listed on the Apex Hacks products page. Each answer stays within the information supplied for the relevant product.
 
-## Which product is listed for Counter-Strike 2?
+## Which features are listed for Apex Legends?
 
-The main Counter-Strike 2 product has a dedicated page titled CS2 FACEIT Cheats. Visit that page for its product version, feature categories, requirements and access information.
+The Apex Legends listing names Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, Loot ESP, Aimbot, and No Recoil. The product details page keeps these features together in one section.
 
-[Open the CS2 FACEIT listing](/cs2-faceit-cheats/)
+You can review the full listing on the [Apex Legends product section](/products/#apex-legends-cheats).
 
-## Where can I read about the aimbot controls?
+## Does the Apex Legends listing include Aimbot?
 
-The CS2 Aimbot page has its own section for the controls listed in the product information.
+Yes. Aimbot is named as one of the Apex Legends product features. The same listing also names No Recoil and the individual ESP options.
 
-It covers smooth aim, FOV control, bone selection and visible check.
+## Which ESP features are named on the Apex Legends page?
 
-[View the aimbot information](/cs2-aimbot/)
+The listing names Player ESP, Weapon ESP, Health Bar, Distance ESP, Box ESP, Skeleton ESP, and Loot ESP. Each appears as a separate item in the supplied feature list.
 
-## Where are the CS2 visual features listed?
+## Which Windows versions are listed for Apex Legends Cheats?
 
-The CS2 ESP page is dedicated to the Visuals category. It covers the visual feature names supplied on the product page.
+The Apex Legends product listing specifies Windows 10 and Windows 11.
 
-[Open the visual features page](/cs2-esp/)
+## What is Cloud DMA?
 
-## Where can I find the Windows requirements?
+The Cloud DMA listing describes it as an infrastructure layer that provisions a Hyper-V-based virtual environment on one gaming PC. The installer provisions that environment on the same machine and completes activation through a service link.
 
-Each product has its own page containing the requirements supplied for that listing.
+The Apex Legends listing also states that Cloud DMA is needed for full functionality on supported builds. More details are in the [Cloud DMA product section](/products/#cloud-dma).
 
-For the Counter-Strike 2 product, use the main CS2 FACEIT page. For Cloud DMA, use the dedicated Cloud DMA page.
+## What system details are listed for Cloud DMA?
 
-[Find the CS2 requirements](/cs2-faceit-cheats/)
+The Cloud DMA listing specifies Windows 10 or Windows 11 (64-bit), CPU virtualization enabled in firmware, and the ability to enable the Hyper-V role during setup.
 
-## What is the Cloud DMA product page for?
+It lists 8 GB as the minimum system RAM and 16 GB as the recommended amount. Stable broadband internet is also listed for activation and ongoing service connectivity.
 
-The Cloud DMA page contains the product's setup description, Hyper-V information, Windows requirements and listed additional components.
+The listing recommends Windows Pro, Enterprise, or Education for the Hyper-V setup and refers to the installer notes for the Windows edition being used.
 
-[Read the Cloud DMA details](/cloud-dma/)
+## Which other products are named in the Cloud DMA setup information?
 
-## Where can I read about Skin Changer?
+The listing names Greenward, Static Server, and AWS as separate requirements. It also makes clear that Static Server and AWS are distinct products.
 
-Skin Changer has a dedicated catalog page covering its cosmetic categories, Windows requirements and available access options.
+These names are included here as they appear in the Cloud DMA product information. The full details are in the [Cloud DMA section](/products/#cloud-dma).
 
-[Open the Skin Changer listing](/skin-changer/)
+## What types of accounts are listed under Game Accounts?
 
-## Where can I find HWID Spoofer information?
+The Game Accounts listing names ranked, leveled, and starter account options. It describes these as ready-made game accounts.
 
-The HWID Spoofer page contains its listed hardware spoofer features, cleaner information, TPM 2.0 support and system requirements.
+The source listing covers Game Accounts generally. Check the available item details for the exact game and account information.
 
-[View HWID Spoofer details](/hwid-spoofer/)
+## Does the HWID Spoofer listing mention TPM 2.0?
 
-## What does the UGC product listing contain?
+Yes. The HWID Spoofer listing specifies TPM 2.0 support. It also names Windows 10 and Windows 11 (64-bit) in its system requirements.
 
-The supplied UGC link currently opens the Game Accounts product page. That listing contains ranked, leveled and starter account categories.
-
-[Browse Game Accounts](/ugc/)
-
-## Where are the available access options shown?
-
-Access options are displayed on the relevant product page. The catalog does not use a separate pricing page.
-
-Open the individual product listing to review its stated access options.
-
-## Where can I find longer product guides and discussions?
-
-The blog contains longer product and feature articles. The forum contains individual topic discussions.
-
-You can also use the Support page to find the four main resource sections.
-
-[Browse CS2 product guides](/blog/)
-
-[Visit the CS Hacks forum](/forum/)
-
-## How do I compare all five products at once?
-
-Use the Products hub for CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts in one grid.
-
-[Open the Products hub](/products/)
-
-## Where are config save/load and hotkeys explained?
-
-The blog includes Misc articles for configuration profiles and hotkey bindings listed with the FACEIT product.
-
-[Read the config guide](/blog/cs2-config-save-load/)
-
-## How do I start checkout?
-
-Use the Checkout button on the product card or detail page for the listing you want. The Products hub and header Buy Now link cover the same flows for the main FACEIT plan and utilities.
+The supplied compatibility details are listed in the [HWID Spoofer section](/products/#hwid-spoofer).

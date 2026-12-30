@@ -3,11 +3,11 @@ import '../styles/product-cheat-page.css';
 import SectionHeader from './SectionHeader.astro';
 import CatalogCard from './CatalogCard.astro';
 import Icon from './icons/Icon.astro';
-import { cs2AllCatalogProducts } from '../data/cs2ProductsCatalog';
+import { apexAllCatalogProducts } from '../data/apexProductsCatalog';
 import { homeUtilityProductsSection } from '../data/homeUtilityProducts';
 ---
 
-<section id="products" class="border-y border-border bg-background py-16 md:py-24" aria-labelledby="products-title">
+<section id="products" class="py-16 md:py-24" aria-labelledby="products-title">
   <div class="mx-auto max-w-6xl px-5">
     <SectionHeader
       eyebrow={homeUtilityProductsSection.eyebrow}
@@ -20,11 +20,13 @@ import { homeUtilityProductsSection } from '../data/homeUtilityProducts';
 
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
       {
-        cs2AllCatalogProducts.map((product) => (
+        apexAllCatalogProducts.map((product) => (
           <CatalogCard
             label={product.label}
             title={product.title}
             href={product.href}
+            image={product.image}
+            imageAlt={product.imageAlt}
             buyUrl={product.buyUrl}
             features={product.features}
             more={product.more}

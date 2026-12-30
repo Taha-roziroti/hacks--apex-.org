@@ -3,14 +3,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import FeatureBentoSection from '../components/FeatureBentoSection.astro';
 import HomeUtilityProductsSection from '../components/HomeUtilityProductsSection.astro';
 import WhyCompareSection from '../components/WhyCompareSection.astro';
-import { homeWhyUs } from '../data/homeWhyUs';
 import HomeHeroSection from '../components/HomeHeroSection.astro';
-import HomeResourcesSection from '../components/HomeResourcesSection.astro';
+import QuickStartSection from '../components/QuickStartSection.astro';
+import WorkflowSection from '../components/WorkflowSection.astro';
+import HomeBlogSection from '../components/HomeBlogSection.astro';
+import HomeLandingFaqSection from '../components/HomeLandingFaqSection.astro';
 import {
   homeFeatureBentoItems,
   homeFeaturesSection,
 } from '../data/homeFeatures';
-import { homeHeroSlides } from '../data/cs2ProductImages';
+import { homeHeroSlides } from '../data/apexProductImages';
+import { homeWhyUs } from '../data/homeWhyUs';
 import {
   buildContentPageJsonLd,
   getAllContentPages,
@@ -29,12 +32,12 @@ if (!page) {
 
 const breadcrumbs = [{ name: 'Home', path: '/' }];
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
-const heroLcp = homeHeroSlides[0]?.src;
+const heroLcp = '/images/apex/hero/apex-steam-hero-640.webp';
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
   {
-    heroLcp && (
+    (
       <link
         slot="head"
         rel="preload"
@@ -52,6 +55,7 @@ const heroLcp = homeHeroSlides[0]?.src;
     subtitle={homeFeaturesSection.subtitle}
     items={homeFeatureBentoItems}
   />
+  <QuickStartSection />
   <HomeUtilityProductsSection />
   <WhyCompareSection
     eyebrow={homeWhyUs.eyebrow}
@@ -62,5 +66,7 @@ const heroLcp = homeHeroSlides[0]?.src;
     rows={[...homeWhyUs.rows]}
     metrics={[...homeWhyUs.metrics]}
   />
-  <HomeResourcesSection />
+  <WorkflowSection />
+  <HomeBlogSection />
+  <HomeLandingFaqSection />
 </BaseLayout>

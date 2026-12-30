@@ -3,23 +3,23 @@ import '../styles/forum.css';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Icon from './icons/Icon.astro';
 import {
-  cs2ForumCategories,
-  cs2ForumGuidelines,
-  cs2ForumHubCopy,
-  type Cs2ForumThread,
-} from '../data/cs2Forum';
+  apexForumCategories,
+  apexForumGuidelines,
+  apexForumHubCopy,
+  type ApexForumThread,
+} from '../data/apexForum';
 import type { BreadcrumbItem } from '../utils/schema';
 import { ROUTES } from '../utils/path';
 
 interface Props {
   breadcrumbs: BreadcrumbItem[];
-  threads: Cs2ForumThread[];
+  threads: ApexForumThread[];
 }
 
 const { breadcrumbs, threads } = Astro.props;
-const { eyebrow, titleLead, titleAccent, subtitle, supportHref } = cs2ForumHubCopy;
+const { eyebrow, titleLead, titleAccent, subtitle, supportHref } = apexForumHubCopy;
 const discussionCount = threads.length;
-const topicCount = cs2ForumCategories.length;
+const topicCount = apexForumCategories.length;
 ---
 
 <section class="forum-page py-8 md:py-12" data-forum-hub>
@@ -67,7 +67,7 @@ const topicCount = cs2ForumCategories.length;
             All topics
           </button>
           {
-            cs2ForumCategories.map((cat) => (
+            apexForumCategories.map((cat) => (
               <button type="button" data-forum-category={cat.id}>
                 <Icon name={cat.icon} size={14} />
                 {cat.label}
@@ -149,8 +149,8 @@ const topicCount = cs2ForumCategories.length;
               <h2>Reference community</h2>
             </div>
             <p>
-              Curated threads for CS2 FACEIT features, Misc controls and Cloud DMA—aligned with catalog
-              pages and CS2 guides.
+              Curated threads for the Apex Legends placeholder catalog—aligned with product pages and
+              guides.
             </p>
             <div class="forum-stats">
               <span>
@@ -171,7 +171,7 @@ const topicCount = cs2ForumCategories.length;
           <h2 class="forum-side-heading">Communities</h2>
           <ul class="forum-community-list">
             {
-              cs2ForumCategories.map((cat) => (
+              apexForumCategories.map((cat) => (
                 <li>
                   <button type="button" data-forum-category={cat.id} class="w-full text-left">
                     <span class={`forum-community-avatar tone-${cat.tone}`}>
@@ -192,7 +192,7 @@ const topicCount = cs2ForumCategories.length;
         <section class="forum-side-card forum-rules">
           <h2 class="forum-side-heading">Community guidelines</h2>
           <ol>
-            {cs2ForumGuidelines.map((rule) => <li>{rule}</li>)}
+            {apexForumGuidelines.map((rule) => <li>{rule}</li>)}
           </ol>
           <a href={supportHref} class="forum-rules__link forum-text-link">
             Need official help? <Icon name="arrowRight" size={14} />

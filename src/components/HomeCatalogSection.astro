@@ -2,7 +2,7 @@
 import '../styles/product-cheat-page.css';
 import SectionHeader from './SectionHeader.astro';
 import CatalogCard from './CatalogCard.astro';
-import { cs2AllCatalogProducts } from '../data/cs2ProductsCatalog';
+import { apexAllCatalogProducts } from '../data/apexProductsCatalog';
 import { homeCatalogSection } from '../data/homeFeatures';
 ---
 
@@ -19,7 +19,7 @@ import { homeCatalogSection } from '../data/homeFeatures';
 
     <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
       {
-        cs2AllCatalogProducts.map((product) => (
+        apexAllCatalogProducts.map((product) => (
           <CatalogCard
             label={product.label}
             title={product.title}

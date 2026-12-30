@@ -49,12 +49,12 @@ const lastRowIndex = rows.length - 1;
 const tableLabel = `${usLabel} compared with ${otherLabel}`;
 ---
 
-<section id={sectionId} class="border-y border-border bg-muted/10 py-16 md:py-24" aria-labelledby={titleId}>
+<section id={sectionId} class="py-16 md:py-24" aria-labelledby={titleId}>
   <div class="mx-auto max-w-6xl px-5">
     <header
       class:list={[
         'section-header section-header--wide',
-        centered && 'mx-auto text-center lg:text-center',
+        centered && 'section-header--center',
       ]}
     >
       <p class="section-header__eyebrow">{eyebrow}</p>

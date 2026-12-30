@@ -4,15 +4,19 @@ import sitemap from '@astrojs/sitemap';
 import { sitemapSerialize } from './src/config/sitemap.ts';
 
 export default defineConfig({
-  site: 'https://hacks-cs.org',
+  site: 'https://hacks-apex.org',
   trailingSlash: 'always',
   redirects: {
     '/cheats/': '/products/',
     '/cheats/lite/': '/products/',
     '/cheats/pro/': '/products/',
     '/cheats/elite/': '/products/',
-    '/cheats/compare/': '/blog/cs2-faceit-version/',
+    '/cheats/compare/': '/blog/',
     '/contact/': '/support/',
+    '/about/': '/support/',
+    '/privacy/': '/support/',
+    '/terms/': '/support/',
+    '/apex-cheats/': '/products/#apex-legends-cheats',
   },
   compressHTML: true,
   prefetch: {

@@ -1,58 +1,62 @@
 ---
-title: "CS Hacks Support | Product Details, FAQ & Guides"
-description: "Find CS Hacks product information, common answers, forum discussions and guides in one self-service resource center."
+title: "Apex Hacks Support | Product Information"
+description: "Find Apex Hacks product details, answers to common questions, forum discussions, and guides from one central page."
 slug: "/support/"
-schema:
-  - WebPage
-  - BreadcrumbList
+schema: "WebPage"
 ---
 
-# CS Hacks Support
+# Apex Hacks Support
 
-**CS2 FACEIT Cheats** is the core listing: CS2 FACEIT Version with Aimbot (smooth aim, FOV, bone selection, visible check), Visuals (player ESP, skeleton, box, health, stream-proof overlay) and Misc (config save/load, hotkeys). Windows 10 and Windows 11 are required, with HVCI, Core Isolation, TPM and Secure Boot enabled on supported builds. Access options on the product page are **30-day ($35)** and **lifetime ($150)**.
+The Apex Hacks support page brings the site's main information sections together. Use it to find product details, read answers to common questions, browse forum topics, or open a guide.
 
-The catalog also includes **Cloud DMA** (single-PC Hyper-V setup), **Skin Changer**, **HWID Spoofer** (cleaner and TPM 2.0 called out on the listing) and **Game Accounts (UGC)**. Open the card that matches the product you are buying or troubleshooting.
+There are four sections below. Each card leads to the part of the site that covers that subject.
 
 ## Product Details
 
-<card>
-**View Product Details**
+<support-card
+  title="Product Details"
+  description="Review the Apex Legends Cheats, Cloud DMA, Game Accounts, and HWID Spoofer listings. Each product has its own section with the supplied features or compatibility information."
+  link="/products/"
+  linkText="Review product details"
+/>
 
-Find the product page for the listing you're interested in. The catalog includes CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts.
+The products page is the main reference for the four supplied listings. It keeps the Apex Legends features together and gives Cloud DMA, Game Accounts, and HWID Spoofer their own sections.
 
-[Browse all product details](/cs2-faceit-cheats/)
-</card>
+## FAQs
 
-## Frequently Asked Questions
+<support-card
+  title="FAQs"
+  description="Read direct answers about the Apex Legends feature list, Windows compatibility, Cloud DMA system details, and the account categories named in the Game Accounts listing."
+  link="/faq/"
+  linkText="Read common questions"
+/>
 
-<card>
-**Read the FAQ**
+The FAQ is arranged around questions that can be answered from the supplied product information. It links back to the relevant product section where more detail is available.
 
-The FAQ collects common questions about the product catalog and directs you to the individual pages containing the relevant information.
+## Forums
 
-[Open the CS Hacks FAQ](/faq/)
-</card>
+<support-card
+  title="Forums"
+  description="Browse focused discussion topics covering individual Apex Legends features and the product information published on this site."
+  link="/forum/"
+  linkText="Open forum discussions"
+/>
 
-## Forum
-
-<card>
-**Visit the Forum**
-
-The forum organizes discussions by subject. Find the relevant thread for the CS2 FACEIT version, product features, configurations or Cloud DMA.
-
-[Browse forum discussions](/forum/)
-</card>
+Forum topics are published as site-authored discussions. They are not presented as customer testimonials or as replies from users who have not contributed content.
 
 ## Guides
 
-<card>
-**Explore the Guides**
+<support-card
+  title="Guides"
+  description="Read focused articles about the listed Apex Legends features, Cloud DMA's single-PC Hyper-V setup, and the Game Accounts categories."
+  link="/blog/"
+  linkText="Browse product guides"
+/>
 
-The guides section contains longer articles about the listed product features and related topics. Each article focuses on its assigned subject and links to relevant product details.
+Each guide has its own subject. Open the article that matches the product feature or information you want to understand.
 
-[Browse the CS2 guides library](/blog/)
-</card>
+## Choosing a section
 
-## Before you open a ticket
+Use Product Details when you want to review the four listings themselves. Choose FAQs when you have a specific question about a feature or a stated system requirement. Forums contain the site's discussion topics, while Guides collect the longer articles.
 
-Confirm which catalog product your question applies to (FACEIT build vs Cloud DMA vs a utility). Note your Windows version and whether security settings match the [CS2 FACEIT requirements](/cs2-faceit-cheats/). For checkout or access-length questions, include the product name and whether you chose monthly or lifetime access.
+The four sections are also linked from the main site navigation, so you can return to this page whenever you need the central directory.

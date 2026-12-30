@@ -1,18 +1,18 @@
 import {
-  cs2ProductHub,
-  cs2UtilityCatalogProducts,
-  type Cs2CatalogProduct,
-} from './cs2ProductsCatalog';
+  apexProductHub,
+  apexAllCatalogProducts,
+  type ApexCatalogProduct,
+} from './apexProductsCatalog';
 
 export const homeUtilityProductsSection = {
-  eyebrow: 'CS Hacks — Products',
-  title: 'Cloud DMA, spoofer & skin tools beside the main plan',
+  eyebrow: 'Apex Hacks — Catalog',
+  title: 'Apex Legends listing (placeholder)',
   subtitle:
-    'CS2 FACEIT Cheats is the core Counter-Strike 2 build. The four listings below are separate catalog products with their own pages, Windows requirements and checkout through CS Hacks on Steam for PC.',
+    'The catalog currently contains a single Apex-focused placeholder while former non-Apex products were removed.',
   shopAllLabel: 'Shop all products',
-  shopAllHref: cs2ProductHub.path,
+  shopAllHref: apexProductHub.path,
 } as const;
 
-export type HomeUtilityProductCard = Cs2CatalogProduct;
+export type HomeUtilityProductCard = ApexCatalogProduct;
 
-export const homeUtilityProducts = cs2UtilityCatalogProducts;
+export const homeUtilityProducts = apexAllCatalogProducts;

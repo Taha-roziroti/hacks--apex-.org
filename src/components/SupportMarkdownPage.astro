@@ -45,6 +45,12 @@ const { before, columns, after } = layoutSupportPageSegments(parseSupportPageSeg
                   )}
                 </div>
                 <SupportMarkdownCard html={column.cardHtml} />
+                {column.footerHtml ? (
+                  <Prose
+                    class="support-page-cards__footer mt-3 max-w-none text-left text-sm text-muted-foreground"
+                    set:html={column.footerHtml}
+                  />
+                ) : null}
               </li>
             ))}
           </ul>

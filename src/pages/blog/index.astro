@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cs2BlogIndex from '../../components/Cs2BlogIndex.astro';
-import { getCs2BlogListingPosts } from '../../data/cs2BlogPosts';
+import ContentMarkdownPage from '../../components/ContentMarkdownPage.astro';
 import { buildContentPageJsonLd, getBlogHubPage } from '../../utils/contentPages';
+import { renderContentPageHtml } from '../../utils/pageMarkdownHtml';
 import type { BreadcrumbItem } from '../../utils/schema';
 
 const page = await getBlogHubPage();
@@ -11,28 +11,15 @@ if (!page) {
   throw new Error('Missing content page: content/pages/blog.md');
 }
 
-const posts = await getCs2BlogListingPosts();
-
-const EXPECTED_CS2_BLOG_POSTS = 11;
-if (posts.length !== EXPECTED_CS2_BLOG_POSTS) {
-  console.warn(`Expected ${EXPECTED_CS2_BLOG_POSTS} CS2 blog posts, found ${posts.length}.`);
-}
-
 const breadcrumbs: BreadcrumbItem[] = [
   { name: 'Home', path: '/' },
   { name: 'Blog', path: '/blog/' },
 ];
 
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
-const hubTitle = 'Guides, setup notes and product features';
-const hubDescription = page.data.description;
+const bodyHtml = renderContentPageHtml('blog.md');
 ---
 
 <BaseLayout title={page.data.title} description={page.data.description} jsonLd={jsonLd}>
-  <Cs2BlogIndex
-    breadcrumbs={breadcrumbs}
-    hubTitle={hubTitle}
-    hubDescription={hubDescription}
-    posts={posts}
-  />
+  <ContentMarkdownPage breadcrumbs={breadcrumbs} bodyHtml={bodyHtml} />
 </BaseLayout>

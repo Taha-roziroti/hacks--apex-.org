@@ -12,13 +12,13 @@ import {
   checkoutPath,
   checkoutProductForPagePath,
 } from '../config/checkout';
-import { cs2AllCatalogProducts } from '../data/cs2ProductsCatalog';
-import { cs2GalleryForPath } from '../data/cs2ProductImages';
+import { apexAllCatalogProducts } from '../data/apexProductsCatalog';
+import { apexGalleryForPath } from '../data/apexProductImages';
 import type { BreadcrumbItem } from '../utils/schema';
 
 export async function getStaticPaths() {
   const pages = await getAllContentPages();
-  const reserved = new Set(['/', '/faq/', '/support/', '/blog/', '/forum/']);
+  const reserved = new Set(['/', '/faq/', '/support/', '/blog/', '/forum/', '/products/']);
 
   return pages
     .filter((page) => {
@@ -54,13 +54,13 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 const { Content } = await render(page);
 const jsonLd = buildContentPageJsonLd(page, { breadcrumbs });
-const galleryImages = cs2GalleryForPath(path);
+const galleryImages = apexGalleryForPath(path);
 const galleryId = `product-gallery-${slug}`;
 
 const checkoutProduct = checkoutProductForPagePath(path);
 const catalogMatch =
   checkoutProduct &&
-  cs2AllCatalogProducts.find((item) => item.buyUrl === checkoutPath(checkoutProduct));
+  apexAllCatalogProducts.find((item) => item.buyUrl === checkoutPath(checkoutProduct));
 const checkoutBuyUrl =
   catalogMatch?.buyUrl ?? (checkoutProduct ? checkoutPath(checkoutProduct) : undefined);
 const checkoutProductSlug = checkoutProduct

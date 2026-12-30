@@ -9,13 +9,13 @@ const w = t.workflow;
 <section id="workflow" class="workflow-section" aria-labelledby="workflow-title">
   <div class="workflow-section__inner mx-auto max-w-6xl px-5">
     <div class="workflow-section__lead">
-      <header class="section-header section-header--wide">
+      <header class="section-header section-header--wide section-header--center">
         <p class="section-header__eyebrow">{w.eyebrow}</p>
-        <h1 id="workflow-title" class="section-header__title">
+        <h2 id="workflow-title" class="section-header__title">
           {w.titleBefore}{' '}
           <span class="workflow-section__title-accent">{w.titleHighlight}</span>
           {w.titleAfter ? ` ${w.titleAfter}` : null}
-        </h1>
+        </h2>
         <p class="section-header__subtitle">{w.subtitle}</p>
       </header>
       <p class="workflow-section__badge">{w.badge}</p>

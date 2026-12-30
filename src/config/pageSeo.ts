@@ -9,46 +9,41 @@ export interface PageSeoEntry {
 
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   '/': {
-    title: 'CS2 Hacks | FACEIT Cheats, Cloud DMA & Utilities',
+    title: 'Apex Hacks | Apex Legends Catalog Placeholder',
     description:
-      'CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts—catalog features, Windows requirements and product guides.',
+      'Apex Legends–focused catalog placeholder on PC. Non-Apex content was removed while new product pages are prepared.',
   },
   '/products/': {
-    title: 'CS2 Products | FACEIT Cheats, Cloud DMA & Utilities',
-    description:
-      'Browse CS2 FACEIT Cheats, Cloud DMA, Skin Changer, HWID Spoofer and Game Accounts (UGC)—features, requirements and checkout for each catalog listing.',
+    title: 'Apex Products | Catalog Placeholder',
+    description: 'Browse the Apex Legends placeholder listing with reserved checkout and imagery.',
   },
   '/blog/': {
-    title: 'CS2 Guides | Setup, Features & Product Notes',
-    description:
-      'Long-form guides for CS2 FACEIT features, Cloud DMA requirements, ESP, aimbot controls, configs and Windows compatibility.',
+    title: 'Apex Guides | Placeholder Articles',
+    description: 'Apex-only guides replace former non-Apex blog content.',
   },
   '/forum/': {
-    title: 'CS Hacks Forum | Product & Setup Reference',
-    description:
-      'Reference discussions for the CS2 FACEIT build, Visuals, Misc controls and Cloud DMA—aligned with catalog product pages.',
+    title: 'Apex Hacks Forum | Placeholder Threads',
+    description: 'Reference discussions for the Apex Legends catalog placeholder.',
   },
   '/faq/': {
-    title: 'FAQ | CS2 Products, Checkout & Setup',
-    description:
-      'Answers on CS2 FACEIT features, utilities, checkout, Windows requirements, and where to find each catalog listing.',
+    title: 'FAQ | Apex Catalog Placeholder',
+    description: 'Answers about the Apex rebuild, placeholder routes, and removed non-Apex content.',
   },
   '/terms/': {
-    title: 'Terms & Conditions | CS Hacks',
-    description: 'Purchase terms, license use, and refund policy for CS Hacks catalog products.',
+    title: 'Terms & Conditions | Apex Hacks',
+    description: 'Purchase terms, license use, and refund policy for Apex Hacks catalog products.',
   },
   '/privacy/': {
-    title: 'Privacy Policy | CS Hacks',
+    title: 'Privacy Policy | Apex Hacks',
     description: 'How this site uses analytics, cookies, and contact data when you browse or request support.',
   },
   '/about/': {
-    title: 'About CS Hacks',
-    description:
-      'What CS Hacks publishes: CS2 FACEIT product coverage, utilities, guides, and community reference threads.',
+    title: 'About Apex Hacks',
+    description: 'What Apex Hacks publishes: Apex Legends catalog placeholders, guides, and forum references.',
   },
   '/support/': {
-    title: 'Support | CS Hacks',
-    description: 'Get help with product navigation, checkout, Windows requirements, and catalog questions.',
+    title: 'Support | Apex Hacks',
+    description: 'Get help with product navigation and placeholder catalog questions.',
   },
 };
 

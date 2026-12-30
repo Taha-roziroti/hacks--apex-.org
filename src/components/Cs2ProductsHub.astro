@@ -2,13 +2,13 @@
 import '../styles/product-cheat-page.css';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CatalogCard from './CatalogCard.astro';
-import type { Cs2CatalogProduct } from '../data/cs2ProductsCatalog';
+import type { ApexCatalogProduct } from '../data/apexProductsCatalog';
 import type { BreadcrumbItem } from '../utils/schema';
 
 interface Props {
   hubTitle: string;
   hubSubtitle: string;
-  products: Cs2CatalogProduct[];
+  products: ApexCatalogProduct[];
   breadcrumbs: BreadcrumbItem[];
 }
 
@@ -27,12 +27,12 @@ const { hubTitle, hubSubtitle, products, breadcrumbs } = Astro.props;
 
     <p class="mt-5 max-w-3xl text-sm leading-relaxed text-muted-foreground">
       Start with the
-      <a href="/cs2-faceit-cheats/" class="font-medium text-primary hover:underline">CS2 FACEIT product page</a>
-      for aimbot and ESP details, or read the
-      <a href="/faq/" class="font-medium text-primary hover:underline">CS2 product FAQ</a>
-      and
-      <a href="/blog/cs2-faceit-version/" class="font-medium text-primary hover:underline">FACEIT version guide</a>
-      before checkout.
+      <a href="/apex-cheats/" class="font-medium text-primary hover:underline">Apex Legends listing placeholder</a>,
+      read the
+      <a href="/faq/" class="font-medium text-primary hover:underline">FAQ</a>,
+      or open the
+      <a href="/blog/apex-catalog-placeholder/" class="font-medium text-primary hover:underline">catalog placeholder guide</a>
+      while copy is being written.
     </p>
 
     <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
