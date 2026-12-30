@@ -1,8 +1,7 @@
 ---
-import { render } from 'astro:content';
 import '../../styles/forum.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ContentForumThread from '../../components/ContentForumThread.astro';
+import ForumThreadDetail from '../../components/ForumThreadDetail.astro';
 import {
   buildContentPageJsonLd,
   forumThreadParamFromSlug,
@@ -10,6 +9,7 @@ import {
   getForumThreadPages,
   normalizePageSlug,
 } from '../../utils/contentPages';
+import { getForumThreadContent } from '../../data/apexForumThreadContent';
 
 export async function getStaticPaths() {
   const markdownThreads = await getForumThreadPages();
@@ -20,8 +20,9 @@ export async function getStaticPaths() {
 
 const { slug } = Astro.params;
 const markdownPage = await getContentPageBySlug(`/forum/${slug}/`);
+const thread = slug ? getForumThreadContent(slug) : undefined;
 
-if (!markdownPage) {
+if (!markdownPage || !thread) {
   return Astro.redirect('/forum/');
 }
 
@@ -29,20 +30,16 @@ const markdownPath = normalizePageSlug(markdownPage.data.slug);
 const markdownBreadcrumbs = [
   { name: 'Home', path: '/' },
   { name: 'Forum', path: '/forum/' },
-  { name: markdownPage.data.title, path: markdownPath },
+  { name: thread.title, path: markdownPath },
 ];
 
-const rendered = await render(markdownPage);
-const MarkdownContent = rendered.Content;
 const markdownJsonLd = buildContentPageJsonLd(markdownPage, { breadcrumbs: markdownBreadcrumbs });
 ---
 
 <BaseLayout
   title={markdownPage.data.title}
-  description={markdownPage.data.description}
+  description={thread.posts[0]?.body.slice(0, 155) ?? markdownPage.data.description}
   jsonLd={markdownJsonLd}
 >
-  <ContentForumThread breadcrumbs={markdownBreadcrumbs}>
-    <MarkdownContent />
-  </ContentForumThread>
+  <ForumThreadDetail breadcrumbs={markdownBreadcrumbs} thread={thread} />
 </BaseLayout>

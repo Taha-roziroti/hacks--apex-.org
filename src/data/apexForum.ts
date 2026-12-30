@@ -4,6 +4,7 @@ import {
   getForumThreadPages,
   type ContentPageEntry,
 } from '../utils/contentPages';
+import { getForumThreadContent } from './apexForumThreadContent';
 
 export type ApexForumCategoryTone = 'purple' | 'blue' | 'green' | 'orange';
 
@@ -69,34 +70,14 @@ const threadMeta: Record<string, ThreadMeta> = {
   'apex-legends-no-recoil': { categoryId: 'combat', footerTag: 'No Recoil' },
 };
 
-const THREAD_PUBLISHED_ISO: Record<string, string> = {
-  'apex-legends-player-esp': '2026-12-24',
-  'apex-legends-weapon-esp': '2026-12-23',
-  'apex-legends-health-bar': '2026-12-22',
-  'apex-legends-distance-esp': '2026-12-21',
-  'apex-legends-box-esp': '2026-12-20',
-  'apex-legends-skeleton-esp': '2026-12-19',
-  'apex-legends-loot-esp': '2026-12-18',
-  'apex-legends-no-recoil': '2026-12-17',
-};
-
-function hashSlug(slug: string): number {
-  let h = 0;
-  for (let i = 0; i < slug.length; i += 1) {
-    h = (Math.imul(31, h) + slug.charCodeAt(i)) >>> 0;
-  }
-  return h;
-}
-
-function formatThreadAge(iso: string): string {
-  const published = new Date(`${iso}T12:00:00Z`);
-  const now = new Date('2026-12-30T12:00:00Z');
-  const diffMs = now.getTime() - published.getTime();
+function formatThreadAge(ts: number): string {
+  const now = Date.parse('2026-12-30T12:00:00Z');
+  const diffMs = now - ts;
   const days = Math.max(0, Math.floor(diffMs / 86_400_000));
   if (days === 0) return 'Today';
   if (days === 1) return '1 day ago';
   if (days < 14) return `${days} days ago`;
-  return published.toLocaleDateString('en-US', {
+  return new Date(ts).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -104,16 +85,18 @@ function formatThreadAge(iso: string): string {
   });
 }
 
-function threadEngagement(slug: string) {
-  const h = hashSlug(slug);
-  const upvotes = 22 + (h % 38);
-  const commentsCount = 1 + (h % 5);
+function threadEngagementFromPosts(
+  slug: string,
+  replyCount: number,
+  latestTs: number,
+  upvoteBase: number,
+) {
   return {
-    upvotes,
-    commentsCount,
-    popularScore: upvotes + commentsCount * 3,
-    discussedScore: commentsCount * 10 + (h % 7),
-    latestTs: Date.parse(`${THREAD_PUBLISHED_ISO[slug] ?? '2026-12-01'}T12:00:00Z`),
+    upvotes: upvoteBase,
+    commentsCount: replyCount,
+    popularScore: upvoteBase + replyCount * 4,
+    discussedScore: replyCount * 12,
+    latestTs,
   };
 }
 
@@ -137,29 +120,29 @@ function categoryById(id: string): ApexForumCategory {
   return apexForumCategories.find((c) => c.id === id) ?? apexForumCategories[0]!;
 }
 
-function forumCardExcerpt(title: string, description: string): string {
-  const d = description.trim();
-  if (d && d !== title.trim()) return d;
-  return 'Open the thread for the full discussion overview and links to the product listing.';
-}
-
 function entryToThread(entry: ContentPageEntry): ApexForumThread | null {
   const slug = forumThreadParamFromSlug(entry.data.slug);
   if (!slug) return null;
 
+  const content = getForumThreadContent(slug);
+  if (!content) return null;
+
   const meta = threadMeta[slug] ?? { categoryId: 'esp' as const, footerTag: 'Feature topic' };
-  const iso = THREAD_PUBLISHED_ISO[slug] ?? '2026-12-01';
-  const engagement = threadEngagement(slug);
+  const question = content.posts[0];
+  const replies = content.posts.slice(1);
+  const latestTs = replies.at(-1)?.postedTs ?? question?.postedTs ?? content.closedTs;
+  const upvoteBase = 18 + (slug.length % 40);
+  const engagement = threadEngagementFromPosts(slug, replies.length, latestTs, upvoteBase);
 
   return {
     slug,
-    title: entry.data.title,
-    excerpt: forumCardExcerpt(entry.data.title, entry.data.description),
+    title: content.title,
+    excerpt: question?.body.slice(0, 180) ?? entry.data.description,
     href: entry.data.slug,
     category: categoryById(meta.categoryId),
-    footerTag: meta.footerTag,
-    author: 'u/apex-hacks',
-    age: formatThreadAge(iso),
+    footerTag: content.footerTag,
+    author: question?.author ?? 'u/apex-hacks',
+    age: formatThreadAge(question?.postedTs ?? latestTs),
     ...engagement,
   };
 }

@@ -1,0 +1,181 @@
+---
+import '../styles/forum.css';
+import Breadcrumbs from './Breadcrumbs.astro';
+import Icon from './icons/Icon.astro';
+import type { ApexForumThreadDetail } from '../data/apexForumThreadContent';
+import { ROUTES } from '../utils/path';
+import type { BreadcrumbItem } from '../utils/schema';
+
+interface Props {
+  breadcrumbs: BreadcrumbItem[];
+  thread: ApexForumThreadDetail;
+}
+
+const { breadcrumbs, thread } = Astro.props;
+const [question, ...replies] = thread.posts;
+const replyCount = replies.length;
+---
+
+<section class="forum-page py-8 md:py-12">
+  <div class="site-container w-full min-w-0">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <div class="forum-layout forum-layout--detail forum-layout--single mt-6">
+      <main class="forum-main w-full min-w-0">
+        <p class="forum-thread-closed" role="status">
+          <Icon name="shieldCheck" size={16} aria-hidden="true" />
+          <span>
+            <strong>Thread closed</strong>
+            · No new replies since {thread.closedLabel}
+          </span>
+        </p>
+
+        <article class="forum-detail-card forum-detail-card--article mt-4">
+          <div class="forum-detail-content forum-detail-content--article">
+            <div class="forum-thread-op">
+              <div class="forum-post-meta forum-thread-op__meta">
+                <span class={`forum-community-avatar tone-${thread.categoryTone}`}>
+                  {question.authorInitials}
+                </span>
+                <span class="forum-community-name">{question.author}</span>
+                <span aria-hidden="true">·</span>
+                <span>{question.postedLabel}</span>
+                <span class="forum-thread-op__tag">{thread.footerTag}</span>
+              </div>
+              <h1 class="forum-thread-op__title">{thread.title}</h1>
+              <p class="forum-thread-op__body">{question.body}</p>
+            </div>
+
+            <section class="forum-comments" aria-labelledby="forum-replies-heading">
+              <header class="forum-comments__heading">
+                <h2 id="forum-replies-heading">
+                  Replies <span>({replyCount})</span>
+                </h2>
+                <span>Archived discussion</span>
+              </header>
+
+              <ul class="forum-comments__list">
+                  {
+                    replies.map((post, index) => (
+                      <li class="forum-comment">
+                        <div class="forum-comment__rail" aria-hidden="true">
+                          <span class="forum-comment__avatar">{post.authorInitials}</span>
+                          {index < replies.length - 1 ? <span class="forum-comment__line" /> : null}
+                        </div>
+                        <div class="forum-comment__body">
+                            <p class="forum-comment__meta">
+                              <b>{post.author}</b>
+                              <span aria-hidden="true">·</span>
+                              <span>{post.postedLabel}</span>
+                              {post.kind === 'answer' ? (
+                                <span class="forum-comment__badge">Answer</span>
+                              ) : null}
+                            </p>
+                            <p>{post.body}</p>
+                          </div>
+                      </li>
+                    ))
+                  }
+                </ul>
+            </section>
+
+            <p class="forum-thread-closed forum-thread-closed--footer" role="status">
+              <Icon name="alert" size={15} aria-hidden="true" />
+              This thread is closed. For checkout or delivery help, use{' '}
+              <a href={ROUTES.support}>Support</a>.
+            </p>
+
+            <div class="forum-post-actions forum-post-actions--detail mt-8">
+              <a href={ROUTES.forum}>
+                <Icon name="messageCircle" size={16} />
+                Back to forum
+              </a>
+              <a href={ROUTES.blog}>
+                <Icon name="navBlog" size={15} />
+                Apex Legends guides
+              </a>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+</section>
+
+<style>
+  .forum-thread-closed {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid color-mix(in oklch, var(--primary) 35%, var(--border));
+    border-radius: var(--radius-lg);
+    background: color-mix(in oklch, var(--primary) 8%, var(--card));
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  .forum-thread-closed strong {
+    color: var(--foreground);
+  }
+
+  .forum-thread-closed--footer {
+    margin-top: 1.5rem;
+    border-style: dashed;
+    background: color-mix(in oklch, var(--muted) 35%, transparent);
+  }
+
+  .forum-thread-closed a {
+    color: var(--primary-accent);
+    font-weight: 600;
+  }
+
+  .forum-thread-op__meta {
+    margin-bottom: 0.65rem;
+  }
+
+  .forum-thread-op__title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--foreground);
+  }
+
+  .forum-thread-op__body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: color-mix(in oklch, var(--foreground) 85%, var(--muted-foreground));
+  }
+
+  .forum-thread-op__tag {
+    margin-left: 0.35rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--primary) 12%, transparent);
+    color: var(--primary-accent);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .forum-comments__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .forum-comment__badge {
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    background: color-mix(in oklch, var(--muted) 70%, transparent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+</style>

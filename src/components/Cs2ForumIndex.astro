@@ -123,6 +123,7 @@ const year = new Date().getFullYear();
                   <p class="forum-post-excerpt">{thread.excerpt}</p>
                   <div class="forum-post-actions">
                     <span class={`forum-flair tone-${thread.category.tone}`}>{thread.footerTag}</span>
+                    <span class="forum-flair tone-orange">Closed</span>
                     <span class="forum-post-comments" aria-label={`${thread.commentsCount} comments`}>
                       <Icon name="messageCircle" size={14} />
                       {thread.commentsCount} comment{thread.commentsCount === 1 ? '' : 's'}

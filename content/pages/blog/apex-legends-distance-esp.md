@@ -7,32 +7,59 @@ schema: "BlogPosting"
 
 # Apex Legends Distance ESP
 
-Apex Legends Distance ESP is a named feature in the supplied Apex Legends product listing. The term identifies a distance-related ESP feature. This guide explains the wording and its place in the product information.
+Distance ESP is the fourth ESP-named line on the [Apex Legends Cheats section](/products/#apex-legends-cheats). The title pairs the word **Distance**—a measure of how far away something is—with **ESP**, the shared category label used across most entries in that subsection. Apex Hacks publishes the name and placement; it does not attach a numeric range, unit text, or filter list to Distance ESP on the products page. This guide explains how to use the listing as a reference and how Distance ESP fits among the other distance-neutral ESP siblings.
 
-## What Distance ESP means
+## Finding Distance ESP on the products hub
 
-The word "distance" refers to how far away something is. In a feature name, it identifies distance as the subject of the information associated with that option.
+Under **Apex Legends Cheats**, expand mentally to two feature areas:
 
-ESP is the feature category used in the product listing. Together, the words form the specific name Distance ESP.
+- **ESP features** (seven named items, including Distance ESP)  
+- **Aim and recoil features** (Aimbot and No Recoil)
 
-The Apex Legends product page includes Distance ESP as an individual entry. Keeping the full name together matters because it distinguishes this feature from a broader reference to ESP.
+Distance ESP belongs exclusively to the first group. Visually, it follows **[Health Bar](/blog/apex-legends-health-bar/)** and precedes **[Box ESP](/blog/apex-legends-box-esp/)** in the supplied ordering.
 
-## Finding Distance ESP in the feature list
+Copy the heading exactly when you cite the product. The [Distance ESP forum discussion](/forum/apex-legends-distance-esp/) is scoped to that full phrase so readers can match thread titles with `/products/` copy.
 
-The supplied product listing names Distance ESP directly. It appears in the Apex Legends feature section and can be found by looking for that exact wording.
+## What the supplied copy confirms—and omits
 
-When reviewing a product page, exact feature names are useful reference points. They make it easier to confirm which options are included in the listing and keep descriptions consistent between the product page and related guides.
+Confirmed facts from the listing:
 
-For this feature, use the full phrase Distance ESP. Avoid shortening the label when the subject is specifically this entry.
+- Distance ESP appears as its **own** feature name.  
+- It is part of the Apex Legends Cheats ESP bundle as published on-site.  
+- The broader product lists **Windows 10** and **Windows 11**.
 
-## Reading the feature name in context
+Not stated on the products page (and therefore out of scope for this guide):
 
-Distance ESP identifies a distance-related feature. The name itself gives the reader the category and subject without needing a longer product heading.
+- Whether distance is shown for players, loot, or both  
+- Meters versus feet, rounding rules, or maximum draw distance  
+- Per-mode behavior in ranked versus public lists  
 
-The Apex Legends listing is the source for confirming that the feature is included. Its written feature section provides the named option, while the wider product page contains the rest of the product information.
+Treat Distance ESP as a **label to verify before checkout**, not as a promise of specific in-game presentation. Post-purchase documentation from the seller flow is the right place for behavior detail if it exists.
 
-Keeping these pieces separate makes the description easier to follow. The feature name identifies the subject, and the product page gives the overall context.
+## Practical comparisons with other ESP names
 
-## Review the original product details
+Distance ESP is one subject word away from **[Player ESP](/blog/apex-legends-player-esp/)** and **[Weapon ESP](/blog/apex-legends-weapon-esp/)**, which highlight *who* or *what weapon context* rather than *how far*. **[Loot ESP](/blog/apex-legends-loot-esp/)** uses loot as its subject. The listing does not say Distance ESP duplicates those features; it simply adds a distance-oriented title to the set.
 
-Distance ESP is listed on the Apex Legends product page. Visit the [Apex Legends feature list](/products/#apex-legends-cheats) to see the exact name in its original context.
+Structural labels **[Box ESP](/blog/apex-legends-box-esp/)** and **[Skeleton ESP](/blog/apex-legends-skeleton-esp/)** describe different wording patterns (box and skeleton in the name). A buyer comparing engagement planning might read Distance ESP next to Box ESP to see which **words** the product authors chose, even though the page does not define visual relationships between them.
+
+Health Bar sits in the same ESP list without an “ESP” suffix—another reminder to search by **exact** feature title, not only by the substring “ESP.”
+
+## Reading Distance ESP alongside Aimbot and No Recoil
+
+Aimbot and No Recoil share the Apex Legends section but not the ESP heading. If your checklist is “everything related to gunfights,” you will naturally open **[No Recoil](/blog/apex-legends-no-recoil/)** as well as Distance ESP—but the products page still keeps recoil features in their own subsection. Use headings as your table of contents rather than merging categories in notes.
+
+The [site FAQ](/faq/) enumerates all ESP names in one answer, which is helpful when you want to confirm Distance ESP has not been renamed in a site update.
+
+## Cloud DMA, checkout, and support paths
+
+Infrastructure requirements for Hyper-V, RAM, and broadband are documented under [Cloud DMA](/products/#cloud-dma), separate from the Distance ESP line. Buyers stacking products should read both `#apex-legends-cheats` and `#cloud-dma` before continuing to checkout.
+
+Checkout flows through listing links and [`/checkout/`](/checkout/); feature guides link toward Apex Legends Cheats checkout where configured. For operational questions (delivery, access length), use [Support](/support/) rather than public forum posts, per site guidance.
+
+## Suggested next reads
+
+- [Player ESP](/blog/apex-legends-player-esp/) for the player-subject label at the top of the ESP list  
+- [Loot ESP](/blog/apex-legends-loot-esp/) for loot-subject naming  
+- [Cloud DMA for Apex Legends](/blog/cloud-dma-apex-legends/) when virtualization copy matters to your setup  
+
+Return to the [Apex Legends feature list](/products/#apex-legends-cheats) whenever you need the authoritative **Distance ESP** heading in context with the other supplied names.
