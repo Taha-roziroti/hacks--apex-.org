@@ -1,12 +1,7 @@
-import { CHECKOUT_URLS } from './checkout-redirects.mjs';
 import { normalizeSeoPath } from './pageSeo';
 
-/**
- * External checkout URLs — server-side redirect targets only (never use as visible href).
- */
-export const CHECKOUT = CHECKOUT_URLS;
-
-export type CheckoutProduct = keyof typeof CHECKOUT;
+/** Internal checkout product keys (external URLs live in checkout-redirects.mjs only). */
+export type CheckoutProduct = 'apexMain' | 'cloudDma' | 'hwidSpoofer' | 'ugc' | 'skinChanger';
 
 /** URL slug for /go/[slug]/ checkout redirect pages. */
 export const CHECKOUT_SLUGS: Record<CheckoutProduct, string> = {
@@ -21,7 +16,7 @@ export const CHECKOUT_SLUG_TO_PRODUCT = Object.fromEntries(
   Object.entries(CHECKOUT_SLUGS).map(([product, slug]) => [slug, product as CheckoutProduct]),
 ) as Record<string, CheckoutProduct>;
 
-/** Site page where visitors choose a product (no plan/subscription selection). */
+/** Site page where visitors choose a product (no plan selection on-site). */
 export const CHECKOUT_PICKER_PATH = '/checkout/';
 
 export const PURCHASE_PRODUCT_OPTIONS: {
@@ -105,7 +100,7 @@ export function checkoutHrefForProduct(product: CheckoutProduct | 'picker'): str
   return product === 'picker' ? CHECKOUT_PICKER_PATH : checkoutPath(product);
 }
 
-/** Resolve markdown affiliate tokens and legacy href values to internal checkout paths. */
+/** Resolve markdown affiliate tokens to internal checkout paths. */
 export function resolveCheckoutHref(href: string): string {
   const mapped = AFFILIATE_HREF_MAP[href];
   if (mapped === 'picker') return CHECKOUT_PICKER_PATH;
@@ -116,12 +111,6 @@ export function resolveCheckoutHref(href: string): string {
       return href.endsWith('/') ? href : `${href}/`;
     }
     return href.startsWith('/') ? href : `/${href}`;
-  }
-
-  for (const [product, url] of Object.entries(CHECKOUT) as [CheckoutProduct, string][]) {
-    if (href === url || href.startsWith(`${url}?`) || href.startsWith(`${url}&`)) {
-      return checkoutPath(product);
-    }
   }
 
   return href;

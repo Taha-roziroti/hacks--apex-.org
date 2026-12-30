@@ -35,7 +35,7 @@ export const PAGE_SEO: Record<string, PageSeoEntry> = {
   },
   '/terms/': {
     title: 'Terms & Conditions | Apex Hacks',
-    description: 'Purchase and use terms for Apex Hacks catalog products.',
+    description: 'Terms of use and support expectations for Apex Hacks visitors.',
   },
   '/privacy/': {
     title: 'Privacy Policy | Apex Hacks',

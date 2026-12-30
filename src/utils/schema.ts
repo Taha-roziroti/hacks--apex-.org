@@ -214,7 +214,7 @@ export function productSchemaWithOffers(input: {
   name: string;
   description: string;
   url: string;
-  offers: { price: string; priceCurrency: string; description: string }[];
+  offers: { description: string }[];
   image?: string;
   sku?: string;
 }) {
@@ -233,8 +233,6 @@ export function productSchemaWithOffers(input: {
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
     offers: input.offers.map((offer) => ({
       '@type': 'Offer',
-      price: offer.price,
-      priceCurrency: offer.priceCurrency,
       description: offer.description,
       url: canonicalUrl(input.url),
       availability: 'https://schema.org/InStock',

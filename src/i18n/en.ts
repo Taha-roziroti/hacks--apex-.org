@@ -304,7 +304,7 @@ export const en: Translations = {
         {
           heading: 'What you purchase',
           paragraphs: [
-            'We sell access to Apex Legends listings described on each product page. Feature names and access lengths are shown on the catalog at purchase time.',
+            'We publish Apex Legends listings described on each product page. Feature names and compatibility notes are shown on the products page before you continue to checkout.',
           ],
         },
         {

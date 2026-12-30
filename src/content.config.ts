@@ -5,8 +5,6 @@ import { glob } from 'astro/loaders';
 const pagesContentBase = new URL('../content/pages/', import.meta.url);
 
 const offerSchema = z.object({
-  price: z.string(),
-  priceCurrency: z.string(),
   description: z.string(),
 });
 
