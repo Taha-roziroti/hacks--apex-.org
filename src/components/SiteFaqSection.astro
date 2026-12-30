@@ -1,6 +1,7 @@
 ---
 import type { SiteFaqItem, FaqTopic } from '../data/faq';
 import FaqSection from './FaqSection.astro';
+import type { BreadcrumbItem } from '../utils/schema';
 import {
   SITE_FAQ_FILTER_TOPICS,
   SITE_FAQ_SECTION_COPY,
@@ -31,6 +32,7 @@ interface Props {
   /** Marathon-style /faq/ — topics block + flat accordion list */
   hubLayout?: boolean;
   pageTitleTag?: 'h1' | 'h2';
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -45,6 +47,7 @@ const {
   centered = false,
   hubLayout = false,
   pageTitleTag = 'h2',
+  breadcrumbs,
 } = Astro.props;
 
 const copy =
@@ -67,6 +70,7 @@ const showFilters = filterTopics.length > 1;
   centered={centered}
   hubLayout={hubLayout}
   pageTitleTag={pageTitleTag}
+  breadcrumbs={breadcrumbs}
   topicsBlock={
     copy.topicsEyebrow && copy.topicsTitle
       ? {

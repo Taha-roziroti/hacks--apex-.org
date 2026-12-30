@@ -1,7 +1,9 @@
 ---
 import type { SiteFaqItem, FaqTopic } from '../data/faq';
+import Breadcrumbs from './Breadcrumbs.astro';
 import SectionHeader from './SectionHeader.astro';
 import Icon from './icons/Icon.astro';
+import type { BreadcrumbItem } from '../utils/schema';
 import {
   Accordion,
   AccordionContent,
@@ -32,6 +34,7 @@ interface Props {
   hubLayout?: boolean;
   pageTitleTag?: 'h1' | 'h2';
   topicsBlock?: TopicsBlockCopy;
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 const {
@@ -50,7 +53,10 @@ const {
   hubLayout = false,
   pageTitleTag = 'h2',
   topicsBlock,
+  breadcrumbs,
 } = Astro.props;
+
+const headerCentered = centered || hubLayout;
 
 const defaultTopicLabels: Record<FaqTopic, string> = {
   all: 'All',
@@ -77,20 +83,27 @@ const renderFilters = showFilters && filters.length > 1;
   aria-labelledby={titleId}
   data-faq-section={showFilters ? '' : undefined}
 >
-  <div class="mx-auto max-w-6xl px-5">
+  <div class="site-container">
     <div
       class:list={[
         hubLayout && 'faq-page__inner',
-        !hubLayout && contentAlign === 'center' && 'mx-auto max-w-3xl',
-        !hubLayout && contentAlign === 'left' && 'product-detail__narrow max-w-3xl',
+        !hubLayout && contentAlign === 'center' && 'mx-auto max-w-3xl w-full min-w-0',
+        !hubLayout && contentAlign === 'left' && 'product-detail__narrow max-w-3xl w-full min-w-0',
       ]}
     >
+      {
+        breadcrumbs && breadcrumbs.length > 0 && hubLayout && (
+          <div class="mb-6 text-left">
+            <Breadcrumbs items={breadcrumbs} />
+          </div>
+        )
+      }
       <SectionHeader
         eyebrow={eyebrow}
         title={title}
         desc={subtitle}
         titleId={titleId}
-        centered={centered && !hubLayout}
+        centered={headerCentered}
         headingTag={pageTitleTag}
         wide={hubLayout}
       />
@@ -102,7 +115,7 @@ const renderFilters = showFilters && filters.length > 1;
               eyebrow={topicsBlock.eyebrow}
               title={topicsBlock.title}
               desc={topicsBlock.subtitle}
-              centered={false}
+              centered={headerCentered}
               wide
             />
           </div>
@@ -115,7 +128,7 @@ const renderFilters = showFilters && filters.length > 1;
             class:list={[
               'flex flex-wrap gap-2',
               topicsBlock ? 'mt-6' : 'mt-8',
-              contentAlign === 'center' && !hubLayout ? 'justify-center' : 'justify-start',
+              headerCentered ? 'justify-center' : 'justify-start',
             ]}
             data-faq-filters
           >

@@ -1,6 +1,5 @@
 ---
 import '../styles/faq-page.css';
-import Breadcrumbs from './Breadcrumbs.astro';
 import SiteFaqSection from './SiteFaqSection.astro';
 import {
   APEX_FAQ_FILTER_TOPICS,
@@ -18,9 +17,6 @@ const { breadcrumbs } = Astro.props;
 ---
 
 <div class="faq-page bg-background">
-  <div class="mx-auto max-w-6xl px-5 pt-8 pb-4 md:pt-10">
-    <Breadcrumbs items={breadcrumbs} />
-  </div>
   <SiteFaqSection
     id="faq"
     items={apexSiteFaqs}
@@ -30,6 +26,7 @@ const { breadcrumbs } = Astro.props;
     topicLabels={apexFaqTopicLabels}
     hubLayout
     pageTitleTag="h1"
-    class="border-t border-border pt-10 md:pt-14"
+    breadcrumbs={breadcrumbs}
+    class="border-b border-border pt-10 md:pt-14"
   />
 </div>
